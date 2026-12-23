@@ -348,7 +348,7 @@ export default function DashboardPage() {
             icon={<FiSettings />}
             variant="ghost"
             size="sm"
-            onClick={() => navigate("/dashboard/insights")}
+            onClick={() => navigate("/app/dashboard/insights")}
           />
         </HStack>
       </HStack>
@@ -369,7 +369,7 @@ export default function DashboardPage() {
           transform: "scale(1.01)",
           bg: colorMode === "light" ? "gray.100" : "gray.600",
         }}
-        onClick={() => navigate("/transactions?type=income")}
+        onClick={() => navigate("/app/transactions?type=income")}
       >
         <HStack justify="space-between">
           <Heading size="sm">Inkomen deze maand</Heading>
@@ -425,7 +425,7 @@ export default function DashboardPage() {
                 to: to,
               });
 
-              navigate(`/transactions?${params.toString()}`);
+              navigate(`/app/transactions?${params.toString()}`);
             }}
           />
         </InsightsCarousel>

@@ -185,7 +185,7 @@ export function CreateTransactionForm({
         onClose?.();
 
         setTimeout(() => {
-          window.location.href = "/transactions?refresh=" + Date.now();
+          window.location.href = "/app/transactions?refresh=" + Date.now();
         }, 1500);
       },
       onError: (err) => {
@@ -215,7 +215,7 @@ export function CreateTransactionForm({
       onClose?.();
 
       setTimeout(() => {
-        window.location.href = "/transactions?refresh=" + Date.now();
+        window.location.href = "/app/transactions?refresh=" + Date.now();
       }, 1500);
     } catch (err) {
       toast({

@@ -108,7 +108,7 @@ export default function TransactionsPage() {
               icon={<FiSettings />}
               variant="ghost"
               size="sm"
-              onClick={() => navigate("/transactions/settings")}
+              onClick={() => navigate("/app/transactions/settings")}
               _hover={{ color: neonBlue }}
             />
           </Tooltip>

@@ -161,7 +161,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
                       onClick={() =>
                         category_id !== -1 &&
                         navigate(
-                          `/transactions?category=${category_id}&from=${range.from.toISOString()}&to=${range.to.toISOString()}`,
+                          `/app/transactions?category=${category_id}&from=${range.from.toISOString()}&to=${range.to.toISOString()}`,
                         )
                       }
                       style={{
@@ -278,7 +278,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
                     onClick={() =>
                       item.category_id !== -1 &&
                       navigate(
-                        `/transactions?category=${item.category_id}&from=${range.from.toISOString()}&to=${range.to.toISOString()}`,
+                        `/app/transactions?category=${item.category_id}&from=${range.from.toISOString()}&to=${range.to.toISOString()}`,
                       )
                     }
                     style={{

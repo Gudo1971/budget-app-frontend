@@ -37,9 +37,9 @@ export function Header() {
   const theme = useTheme();
   const location = useLocation();
 
-  const isDashboard = location.pathname === "/";
-  const isTransactions = location.pathname === "/transactions";
-  const isBudgets = location.pathname.startsWith("/budget");
+  const isDashboard = location.pathname === "/app";
+  const isTransactions = location.pathname === "/app/transactions";
+  const isBudgets = location.pathname.startsWith("/app/budget");
 
   // Huidige maand voor budget link
   const currentBudgetPath = useMemo(() => {
@@ -49,15 +49,15 @@ export function Header() {
     console.log("Header: Huidige datum:", now);
     console.log("Header: Year:", year, "Month:", month);
     console.log("Header: Budget path:", `/budget/${year}/${month}`);
-    return `/budget/${year}/${month}`;
+    return `/app/budget/${year}/${month}`;
   }, []);
 
   // Desktop: alles onder /receipts is actief
-  const isReceipts = location.pathname.startsWith("/receipts");
+  const isReceipts = location.pathname.startsWith("/app/receipts");
 
   // Mobile: onderscheid tussen overzicht en archief
-  const isReceiptsOverview = location.pathname === "/receipts";
-  const isReceiptsArchive = location.pathname === "/receipts/archive";
+  const isReceiptsOverview = location.pathname === "/app/receipts";
+  const isReceiptsArchive = location.pathname === "/app/receipts/archive";
 
   const text =
     colorMode === "light" ? theme.colors.light.text : theme.colors.dark.text;
@@ -92,7 +92,7 @@ export function Header() {
           <HStack spacing={6} align="center">
             {/* Dashboard */}
             <Link
-              to="/"
+              to="/app"
               style={{
                 pointerEvents: isDashboard ? "none" : "auto",
                 opacity: isDashboard ? 0.5 : 1,
@@ -105,7 +105,7 @@ export function Header() {
 
             {/* Transactions */}
             <Link
-              to="/transactions"
+              to="/app/transactions"
               style={{
                 pointerEvents: isTransactions ? "none" : "auto",
                 opacity: isTransactions ? 0.5 : 1,
@@ -143,11 +143,11 @@ export function Header() {
               </MenuButton>
 
               <MenuList bg={surface} borderColor={border}>
-                <MenuItem as={Link} to="/receipts">
+                <MenuItem as={Link} to="/app/receipts">
                   Overzicht
                 </MenuItem>
 
-                <MenuItem as={Link} to="/receipts/archive">
+                <MenuItem as={Link} to="/app/receipts/archive">
                   Archief
                 </MenuItem>
               </MenuList>
@@ -180,7 +180,7 @@ export function Header() {
             <VStack align="start" spacing={4} mt={4}>
               {/* Dashboard */}
               <Link
-                to="/"
+                to="/app"
                 onClick={isDashboard ? undefined : onClose}
                 style={{
                   pointerEvents: isDashboard ? "none" : "auto",
@@ -194,7 +194,7 @@ export function Header() {
 
               {/* Transactions */}
               <Link
-                to="/transactions"
+                to="/app/transactions"
                 onClick={isTransactions ? undefined : onClose}
                 style={{
                   pointerEvents: isTransactions ? "none" : "auto",
@@ -241,7 +241,7 @@ export function Header() {
                   <AccordionPanel pb={2} pl={4}>
                     <VStack align="start" spacing={2}>
                       <Link
-                        to="/receipts"
+                        to="/app/receipts"
                         onClick={() => {
                           if (!isReceiptsOverview) onClose();
                         }}
@@ -256,7 +256,7 @@ export function Header() {
                       </Link>
 
                       <Link
-                        to="/receipts/archive"
+                        to="/app/receipts/archive"
                         onClick={() => {
                           if (!isReceiptsArchive) onClose();
                         }}
