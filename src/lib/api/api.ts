@@ -1,111 +1,137 @@
+// API Client
+// Centrale configuratie voor HTTP-verzoeken naar de backend.
+
 // ---------------------------------------------------------
-// ⭐ PREMIUM API CLIENT — Future‑Proof Edition
-// Eén consistente, veilige, typed API‑laag voor jouw hele app
+// API CONFIGURATION
 // ---------------------------------------------------------
 
-// 🔥 1. Base URL — backend only
-// In productie: altijd VITE_API_URL
-// In dev: fallback naar localhost (zonder /api)
-const getApiUrl = () => {
+const getApiUrl = (): string => {
   const envUrl = import.meta.env.VITE_API_URL;
 
-  // Debug log
-  console.log("[API] Environment variable:", envUrl);
-
-  // Als env var begint met "VITE_API_URL=", is het verkeerd geparsed
+  // Gebruik de ingestelde backend-URL wanneer deze geldig is.
   if (
-    envUrl &&
     typeof envUrl === "string" &&
+    envUrl.trim() !== "" &&
     !envUrl.startsWith("VITE_API_URL=")
   ) {
-    return envUrl;
+    return envUrl.replace(/\/+$/, "");
   }
 
-  // Fallback voor development
+  // Gebruik de lokale backend tijdens development.
   if (import.meta.env.DEV) {
     return "http://localhost:3001/api";
   }
 
-  // Hardcoded fallback voor production (als env var niet werkt)
-  console.warn("[API] Using hardcoded production URL - check Vercel env vars!");
-  return "https://budget-app-backend-production-2621.up.railway.app/api";
+  // In productie is een geldige backend-URL verplicht.
+  throw new Error("VITE_API_URL ontbreekt of is ongeldig in productie.");
 };
 
 const API_URL = getApiUrl();
-const BACKEND_URL = API_URL.endsWith("/api")
-  ? API_URL.slice(0, -4)
-  : API_URL;
 
-// 🔥 2. Shared fetch wrapper
+const BACKEND_URL = API_URL.endsWith("/api") ? API_URL.slice(0, -4) : API_URL;
+
+// ---------------------------------------------------------
+// SHARED REQUEST HANDLER
+// ---------------------------------------------------------
+
 async function request<T>(
   path: string,
   method: string,
-  body?: any,
+  body?: unknown,
   options: RequestInit = {},
 ): Promise<T> {
-  const url = path.startsWith("http://") || path.startsWith("https://")
-    ? path
-    : `${API_URL}${path}`;
+  // Ondersteun zowel relatieve API-paden als volledige URL's.
+  const url =
+    path.startsWith("http://") || path.startsWith("https://")
+      ? path
+      : `${API_URL}${path}`;
 
-  console.log(`>>> API ${method}:`, url, body ?? "", options);
+  // Log verzoeken uitsluitend tijdens development.
+  if (import.meta.env.DEV) {
+    console.log(`[API] ${method}:`, url);
+  }
 
-  const res = await fetch(url, {
+  const response = await fetch(url, {
+    ...options,
     method,
     headers: {
       "Content-Type": "application/json",
-      ...(options.headers || {}),
+      ...options.headers,
     },
     credentials: "include",
-    body: body ? JSON.stringify(body) : undefined,
-    ...options,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
-  if (!res.ok) {
-    console.error(`<<< API ${method} ERROR:`, url, res.status);
-    throw new Error(`API ${method} error: ${res.status}`);
+  // Controleer of het verzoek succesvol is uitgevoerd.
+  if (!response.ok) {
+    const errorMessage = `API ${method} error: ${response.status}`;
+
+    if (import.meta.env.DEV) {
+      console.error(errorMessage, url);
+    }
+
+    throw new Error(errorMessage);
   }
 
-  const data = await res.json().catch(() => null);
+  // Verwerk het antwoord wanneer JSON beschikbaar is.
+  const data = await response.json().catch(() => null);
 
-  console.log(`<<< API ${method} RESPONSE:`, url, data);
+  if (import.meta.env.DEV) {
+    console.log(`[API] ${method} succesvol:`, url);
+  }
 
   return data as T;
 }
 
 // ---------------------------------------------------------
-// ⭐ PUBLIC API FUNCTIONS
+// PUBLIC API FUNCTIONS
 // ---------------------------------------------------------
 
-export function apiGet<T>(path: string, options: RequestInit = {}) {
+export function apiGet<T>(path: string, options: RequestInit = {}): Promise<T> {
   return request<T>(path, "GET", undefined, options);
 }
 
-export function apiPost<T>(path: string, body: any, options: RequestInit = {}) {
+export function apiPost<T>(
+  path: string,
+  body: unknown,
+  options: RequestInit = {},
+): Promise<T> {
   return request<T>(path, "POST", body, options);
 }
 
 export function apiPatch<T>(
   path: string,
-  body: any,
+  body: unknown,
   options: RequestInit = {},
-) {
+): Promise<T> {
   return request<T>(path, "PATCH", body, options);
 }
 
-export function apiPut<T>(path: string, body: any, options: RequestInit = {}) {
+export function apiPut<T>(
+  path: string,
+  body: unknown,
+  options: RequestInit = {},
+): Promise<T> {
   return request<T>(path, "PUT", body, options);
 }
 
-export function apiDelete<T>(path: string, options: RequestInit = {}) {
+export function apiDelete<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
   return request<T>(path, "DELETE", undefined, options);
 }
 
-export function apiHealthCheck<T>(options: RequestInit = {}) {
+// ---------------------------------------------------------
+// BACKEND HEALTH CHECK
+// ---------------------------------------------------------
+
+export function apiHealthCheck<T>(options: RequestInit = {}): Promise<T> {
   return request<T>(`${BACKEND_URL}/health`, "GET", undefined, options);
 }
 
 // ---------------------------------------------------------
-// ⭐ DOMAIN‑SPECIFIC API CALLS
+// BUDGET API
 // ---------------------------------------------------------
 
 export function getBudget() {
@@ -115,4 +141,9 @@ export function getBudget() {
 export function saveBudget(total_budget: number) {
   return apiPost("/budget", { total_budget });
 }
-export const apiBaseUrl = import.meta.env.VITE_API_URL;
+
+// ---------------------------------------------------------
+// EXPORTED CONFIGURATION
+// ---------------------------------------------------------
+
+export const apiBaseUrl = API_URL;
