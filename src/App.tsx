@@ -28,7 +28,7 @@ export default function App() {
 
       {/* De volledige app onder /app */}
       <Route
-        path="/app"
+        path="/"
         element={
           <DashboardPeriodProvider>
             <Layout />
