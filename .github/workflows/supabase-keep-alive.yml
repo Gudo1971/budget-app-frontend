@@ -1,0 +1,39 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "17 7,13,19 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Check Supabase database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+
+        run: |
+          set -e
+
+          curl --fail-with-body \
+            --silent \
+            --show-error \
+            --max-time 30 \
+            --retry 2 \
+            --retry-delay 5 \
+            --get \
+            "${SUPABASE_URL}/rest/v1/keep_alive" \
+            --data-urlencode "id=eq.1" \
+            --data-urlencode "select=status" \
+            -H "apikey: ${SUPABASE_PUBLISHABLE_KEY}"
+
+          echo ""
+          echo "Supabase healthcheck completed."
