@@ -10,6 +10,15 @@ import {
 import { changelog } from "@/data/changelog";
 import { Link as RouterLink } from "react-router-dom";
 export const ChangelogPage = () => {
+  const sortedChangelog = [...changelog].sort((a, b) => {
+    const dateComparison = b.date.localeCompare(a.date);
+
+    if (dateComparison !== 0) {
+      return dateComparison;
+    }
+
+    return b.id - a.id;
+  });
   return (
     <Container maxW="container.md" py={10}>
       <VStack gap={8} align="stretch">
@@ -32,7 +41,7 @@ export const ChangelogPage = () => {
           </Text>
         </Box>
 
-        {changelog.map((update) => (
+        {sortedChangelog.map((update) => (
           <Box
             key={update.id}
             p={6}
