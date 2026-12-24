@@ -8,6 +8,7 @@ import {
   VStack,
   SimpleGrid,
   Container,
+  useToast,
 } from "@chakra-ui/react";
 import { apiHealthCheck } from "@/lib/api/api";
 
@@ -31,6 +32,8 @@ function Feature({ title, description }: FeatureProps) {
 }
 
 export default function LandingPage() {
+  const toast = useToast();
+
   const [timeLeft, setTimeLeft] = useState(MAX_WAIT_SECONDS);
   const [isReady, setIsReady] = useState(false);
 
@@ -38,16 +41,36 @@ export default function LandingPage() {
   useEffect(() => {
     let isCancelled = false;
     let retryTimeout: number | undefined;
+    let hasShownWarningToast = false;
+    let backendResponded = false;
 
     const checkBackend = async () => {
       try {
         await apiHealthCheck();
 
         if (!isCancelled) {
+          backendResponded = true;
           setIsReady(true);
+          toast({
+            title: "Backend is beschikbaar",
+            status: "success",
+            duration: 4000,
+            isClosable: true,
+          });
         }
       } catch {
         if (!isCancelled) {
+          if (!hasShownWarningToast) {
+            toast({
+              title: "Backend wordt opgestart",
+              description:
+                "Deze demo gebruikt gratis hosting. Het opstarten kan even duren.",
+              status: "info",
+              duration: 6000,
+              isClosable: true,
+            });
+            hasShownWarningToast = true;
+          }
           retryTimeout = window.setTimeout(
             checkBackend,
             HEALTH_CHECK_INTERVAL_MS,
@@ -59,8 +82,15 @@ export default function LandingPage() {
     checkBackend();
 
     const fallbackTimeout = window.setTimeout(() => {
-      if (!isCancelled) {
-        setIsReady(true);
+      if (!isCancelled && !backendResponded) {
+        toast({
+          title: "Het duurt langer dan normaal",
+          description:
+            "De server reageert momenteel niet. Probeer het over enkele minuten opnieuw.",
+          status: "error",
+          duration: 6000,
+          isClosable: true,
+        });
       }
     }, MAX_WAIT_SECONDS * 1000);
 
@@ -72,7 +102,7 @@ export default function LandingPage() {
         window.clearTimeout(retryTimeout);
       }
     };
-  }, []);
+  }, [toast]);
 
   useEffect(() => {
     if (isReady) {
@@ -112,18 +142,27 @@ export default function LandingPage() {
             boxShadow="xl"
           />
           <Button
-            colorScheme="teal"
+            bg={isReady ? "teal.500" : timeLeft === 0 ? "red.500" : "blue.500"}
+            color="white"
             size="lg"
             as="a"
             href="/app"
             isDisabled={!isReady}
-            opacity={isReady ? 1 : 0.6}
+            opacity={1}
+            _disabled={{
+              opacity: 1,
+              bg: timeLeft === 0 ? "red.500" : "blue.500",
+              color: "white",
+              cursor: "not-allowed",
+            }}
             cursor={isReady ? "pointer" : "not-allowed"}
             pointerEvents={isReady ? "auto" : "none"}
           >
             {isReady
               ? "Start de app"
-              : `Backend opwarmen... ${timeLeft}s`}
+              : timeLeft === 0
+                ? "Backend niet bereikbaar"
+                : `Backend opwarmen... ${timeLeft}s`}
           </Button>
 
           <Text fontSize="sm" color="gray.500" _dark={{ color: "gray.400" }}>
