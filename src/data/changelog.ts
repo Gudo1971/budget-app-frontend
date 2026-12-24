@@ -10,7 +10,7 @@ export const changelog = [
   {
     id: 2,
     title: "Changelog toegevoegd ",
-    date: "2026-12-25",
+    date: "2026-12-24",
     type: "feature",
     description:
       "Een changelog toegevoegd welke bereikbaar is vanaf de Landingspage. Gesorteerd op laatste update eerst.",
