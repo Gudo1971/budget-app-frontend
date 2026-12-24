@@ -19,13 +19,14 @@ import { DashboardPeriodProvider } from "./context/DashboardPeriodContext";
 import { BudgetOverviewContainer } from "./pages/budget/BudgetOverviewContainer";
 import { BudgetDetailPage } from "@/features/budget/pages/BudgetDetailPage";
 import CategoryInsightsPage from "@/features/budget/pages/CategoryInsightsPage";
+import { ChangelogPage } from "./pages/changelog/changelogPage";
 
 export default function App() {
   return (
     <Routes>
       {/* Landing Page */}
       <Route path="/" element={<LandingPage />} />
-
+      <Route path="/changelog" element={<ChangelogPage />} />
       {/* De volledige app onder /app */}
       <Route
         path="/app"

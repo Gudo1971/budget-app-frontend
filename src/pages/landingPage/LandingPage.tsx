@@ -10,6 +10,7 @@ import {
   Container,
   useToast,
 } from "@chakra-ui/react";
+import { Link as RouterLink } from "react-router-dom";
 import { apiHealthCheck } from "@/lib/api/api";
 
 const MAX_WAIT_SECONDS = 90;
@@ -166,7 +167,18 @@ export default function LandingPage() {
           </Button>
 
           <Text fontSize="sm" color="gray.500" _dark={{ color: "gray.400" }}>
-            De volledige versie wordt actief ontwikkeld.
+            De volledige versie wordt actief ontwikkeld.{" "}
+            <RouterLink
+              to="/changelog"
+              style={{
+                color: "#38B2AC",
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+                fontWeight: 600,
+              }}
+            >
+              Bekijk de laatste updates →{" "}
+            </RouterLink>
           </Text>
         </VStack>
 
