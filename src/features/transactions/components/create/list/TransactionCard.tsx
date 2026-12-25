@@ -41,7 +41,10 @@ export function TransactionCard({
           </Text>
 
           <Text fontSize="sm" opacity={0.6}>
-            {transaction.date}
+            {transaction.date.replace(
+              /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/,
+              "$3-$2-$1",
+            )}
           </Text>
 
           <Text fontSize="sm" opacity={0.7}>
