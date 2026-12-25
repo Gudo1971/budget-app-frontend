@@ -25,7 +25,7 @@ export function TransactionCard({ transaction }: Props) {
   const openReceipt = () => {
     if (!transaction.receipt?.id) return;
 
-    navigate("/receipts", {
+    navigate("/app/receipts", {
       state: {
         autoAnalyze: false,
         receiptId: transaction.receipt.id,
