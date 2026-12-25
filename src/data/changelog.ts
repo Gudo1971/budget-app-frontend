@@ -17,6 +17,7 @@ export const changelog = [
   },
   {
     id: 3,
+    type: "improvement",
     date: "2026-12-25",
     title: "Cloudinary-integratie voor bonnen",
     description:
@@ -28,6 +29,22 @@ export const changelog = [
       "Verwijderen van bonnen uit Cloudinary mogelijk gemaakt.",
       "Gekoppelde transacties blijven behouden bij het verwijderen van bonnen.",
       "Navigatie naar het bonnenoverzicht verbeterd.",
+    ],
+  },
+  {
+    id: 4,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Verbeterde betrouwbaarheid van het dashboard",
+    description:
+      "Het dashboard toont inkomsten en uitgaven nu betrouwbaarder bij het laden en wisselen van maanden. Tijdelijke nulwaarden zijn vervangen door duidelijke laad- en foutmeldingen.",
+    changes: [
+      "Transacties en inkomsten worden nu vanuit één gegevensaanvraag verwerkt.",
+      "Voorkomen dat afzonderlijke maandaanvragen elkaar overschrijven.",
+      "Laadmelding toegevoegd zodat inkomsten niet tijdelijk als €0,00 verschijnen.",
+      "Foutmelding met een knop 'Opnieuw proberen' toegevoegd.",
+      "Automatische maandselectie verbeterd om onjuiste gegevensweergave te voorkomen.",
+      "Bestaande berekening van inkomsten en uitgaven behouden.",
     ],
   },
 ];

@@ -61,6 +61,8 @@ export const ChangelogPage = () => {
               <Heading size="md">{update.title}</Heading>
 
               <Text>{update.description}</Text>
+
+              <Text>{update.changes}</Text>
             </VStack>
           </Box>
         ))}
