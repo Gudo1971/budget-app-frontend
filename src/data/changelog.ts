@@ -47,4 +47,12 @@ export const changelog = [
       "Bestaande berekening van inkomsten en uitgaven behouden.",
     ],
   },
+  {
+    id: 5,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Correcte budgetvoortgang en transactiedatums",
+    description:
+      "De uitgavenverdeling en budgetvoortgang gebruiken nu hetzelfde budget en dezelfde transacties. Transacties behouden hun juiste kalenderdatum, zodat inkomsten niet meer in een verkeerde maand verschijnen.",
+  },
 ];
