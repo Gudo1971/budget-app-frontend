@@ -1,10 +1,14 @@
+import { apiPatch } from "@/lib/api/api";
+
 export async function updateTransactionCategory(
   id: number,
   categoryId: number,
 ) {
-  return fetch(`${import.meta.env.VITE_API_URL}/transactions/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ category_id: categoryId }),
-  });
+  return apiPatch<{ success: boolean; merchantMemoryUpdated: boolean }>(
+    `/transactions/${id}`,
+    {
+      category_id: categoryId,
+      remember_merchant: true,
+    },
+  );
 }

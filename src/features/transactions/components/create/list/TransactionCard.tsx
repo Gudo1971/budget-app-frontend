@@ -1,4 +1,4 @@
-import { HStack, VStack, IconButton, Text } from "@chakra-ui/react";
+import { HStack, VStack, IconButton, Text, Button } from "@chakra-ui/react";
 import { FiImage, FiEdit } from "react-icons/fi";
 import { ReceiptIcon } from "@/components/icons/ReceiptIcon";
 import type { Transaction } from "@/shared/types/Transaction";
@@ -51,9 +51,17 @@ export function TransactionCard({
             {transaction.description}
           </Text>
 
-          <NeonBadge categoryName={categoryName}>
-            {categoryName || "Onbekend"}
-          </NeonBadge>
+          <Button
+            variant="unstyled"
+            h="auto"
+            minW={0}
+            aria-label={`Categorie wijzigen: ${categoryName}`}
+            onClick={() => onOpenModal(transaction)}
+          >
+            <NeonBadge categoryName={categoryName}>
+              {categoryName || "Onbekend"}
+            </NeonBadge>
+          </Button>
         </VStack>
 
         {/* RECHTERKOLOM */}

@@ -55,4 +55,20 @@ export const changelog = [
     description:
       "De uitgavenverdeling en budgetvoortgang gebruiken nu hetzelfde budget en dezelfde transacties. Transacties behouden hun juiste kalenderdatum, zodat inkomsten niet meer in een verkeerde maand verschijnen.",
   },
+  {
+    id: 6,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Transacties categoriseren",
+    description:
+      "Wijzig de categorie via de badge of het potlood, of maak een nieuwe categorie aan. De keuze wordt opgeslagen en waar mogelijk voor toekomstige transacties van dezelfde winkel onthouden. Bestaande subcategorieën blijven behouden.",
+  },
+  {
+    id: 7,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Nieuwe categorieën aanmaken hersteld",
+    description:
+      "Een fout bij het aanmaken van categorieën is opgelost. Ook na het importeren van categorieën blijven nieuwe categorieën correct aan te maken.",
+  },
 ];

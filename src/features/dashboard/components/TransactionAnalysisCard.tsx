@@ -4,12 +4,13 @@ import { DonutChart } from "../../../components/charts/DonutChart";
 import { SectionHeader } from "../../../components/ui/SectionHeader";
 import { generateRealisticInsight } from "../../../lib/ai/realisticInsights";
 import { SubSectionHeader } from "../../../components/ui/SubSectionHeader";
-import { useCategories } from "@/features/categories/hooks/useCategories";
+import type { Category } from "@/features/categories/types/Category";
 import { getCategoryName } from "@/shared/constants/categories";
 
 export type TransactionAnalysisCardProps = {
   total: number;
   categories: Record<string, number>;
+  categoryList: Category[];
   transactions: { category_id: number | null; amount: number | string }[];
   stressScore: number;
   sortedCategories: [string, number][];
@@ -24,14 +25,13 @@ export const TransactionAnalysisCard = (
 ) => {
   const {
     transactions,
+    categoryList,
     sortedCategories,
     budget,
     spent,
     daysPassed,
     daysInPeriod,
   } = props;
-  const { categories } = useCategories();
-
   const expensesByCategory = new Map<
     number | null,
     { name: string; value: number; category_id: number | null }
@@ -48,7 +48,7 @@ export const TransactionAnalysisCard = (
     } else {
       expensesByCategory.set(id, {
         name:
-          categories.find((category) => category.id === id)?.name ??
+          categoryList.find((category) => category.id === id)?.name ??
           getCategoryName(id),
         value: Math.abs(amount),
         category_id: id,

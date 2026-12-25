@@ -25,6 +25,7 @@ import {
   generateRealisticInsight,
 } from "@/lib/ai/realisticInsights";
 import { useAllTransactions } from "@/hooks/useAllTransactions";
+import { useCategories } from "@/features/categories/hooks/useCategories";
 
 import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryName } from "@/shared/constants/categories";
@@ -107,6 +108,7 @@ export default function DashboardPage() {
   const [activeCard, setActiveCard] = useState(0);
 
   const { range, setRange } = useDateFilter();
+  const { categories: categoryList } = useCategories();
 
   const fromDate = range.from;
   const toDate = range.to;
@@ -176,6 +178,9 @@ export default function DashboardPage() {
       ...t,
       id: String(t.id),
     }));
+  const resolveCategoryName = (id: number | null) =>
+    categoryList.find((category) => category.id === id)?.name ??
+    getCategoryName(id);
   // --------------------------------------------------
   // ⭐ INKOMEN
   // --------------------------------------------------
@@ -188,7 +193,7 @@ export default function DashboardPage() {
 
   const incomeByCategory = incomeTransactions.reduce<Record<string, number>>(
     (acc, t) => {
-      const cat = getCategoryName(t.category_id) ?? "Overig";
+      const cat = resolveCategoryName(t.category_id);
       acc[cat] = (acc[cat] ?? 0) + Number(t.amount);
       return acc;
     },
@@ -203,7 +208,7 @@ export default function DashboardPage() {
     const amount = Number(t.amount);
 
     if (amount < 0) {
-      const catName = getCategoryName(t.category_id);
+      const catName = resolveCategoryName(t.category_id);
       acc[catName] = (acc[catName] ?? 0) + Math.abs(amount);
     }
 
@@ -324,7 +329,7 @@ export default function DashboardPage() {
 
   const categoryStats = sorted.map(([name, amount]) => {
     const example = uiTransactions.find(
-      (t) => getCategoryName(t.category_id) === name,
+      (t) => resolveCategoryName(t.category_id) === name,
     );
 
     return {
@@ -332,7 +337,7 @@ export default function DashboardPage() {
       name,
       amount: Number(amount),
       count: uiTransactions.filter(
-        (t) => getCategoryName(t.category_id) === name,
+        (t) => resolveCategoryName(t.category_id) === name,
       ).length,
     };
   });
@@ -423,6 +428,7 @@ export default function DashboardPage() {
           <TransactionAnalysisCard
             total={totalExpenses}
             categories={categories}
+            categoryList={categoryList}
             transactions={uiTransactions}
             stressScore={stressPercentage}
             sortedCategories={sorted}
