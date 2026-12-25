@@ -4,15 +4,13 @@ import { DonutChart } from "../../../components/charts/DonutChart";
 import { SectionHeader } from "../../../components/ui/SectionHeader";
 import { generateRealisticInsight } from "../../../lib/ai/realisticInsights";
 import { SubSectionHeader } from "../../../components/ui/SubSectionHeader";
-import { useEffect, useState } from "react";
-import { useDateFilter } from "../../../context/DateFilterContext";
 import { useCategories } from "@/features/categories/hooks/useCategories";
-import { apiGet } from "@/lib/api/api";
+import { getCategoryName } from "@/shared/constants/categories";
 
 export type TransactionAnalysisCardProps = {
   total: number;
   categories: Record<string, number>;
-  transactions: { category_id: number | null }[];
+  transactions: { category_id: number | null; amount: number | string }[];
   stressScore: number;
   sortedCategories: [string, number][];
   budget: number;
@@ -21,51 +19,44 @@ export type TransactionAnalysisCardProps = {
   daysInPeriod: number;
 };
 
-type SummaryItem = {
-  category_id: number;
-  name: string;
-  total: number;
-};
-
 export const TransactionAnalysisCard = (
   props: TransactionAnalysisCardProps,
 ) => {
-  const { sortedCategories, budget, spent, daysPassed, daysInPeriod } = props;
-
-  const [summaryData, setSummaryData] = useState<
-    { name: string; value: number; category_id: number }[]
-  >([]);
-
-  const { range } = useDateFilter();
+  const {
+    transactions,
+    sortedCategories,
+    budget,
+    spent,
+    daysPassed,
+    daysInPeriod,
+  } = props;
   const { categories } = useCategories();
 
-  // ⭐ FETCH SUMMARY DATA — via API-client
-  useEffect(() => {
-    async function load() {
-      const from = range.from.toISOString().slice(0, 10);
-      const to = range.to.toISOString().slice(0, 10);
+  const expensesByCategory = new Map<
+    number | null,
+    { name: string; value: number; category_id: number | null }
+  >();
 
-      const json = await apiGet<{
-        success: boolean;
-        data: SummaryItem[];
-      }>(`/summary?userId=demo-user&from=${from}&to=${to}`);
+  for (const transaction of transactions) {
+    const amount = Number(transaction.amount);
+    if (!(amount < 0)) continue;
 
-      if (!json.success || !json.data) {
-        setSummaryData([]);
-        return;
-      }
-
-      const mapped = json.data.map((item) => ({
-        name: item.name,
-        value: Math.abs(item.total),
-        category_id: item.category_id,
-      }));
-
-      setSummaryData(mapped);
+    const id = transaction.category_id;
+    const item = expensesByCategory.get(id);
+    if (item) {
+      item.value += Math.abs(amount);
+    } else {
+      expensesByCategory.set(id, {
+        name:
+          categories.find((category) => category.id === id)?.name ??
+          getCategoryName(id),
+        value: Math.abs(amount),
+        category_id: id,
+      });
     }
+  }
 
-    load();
-  }, [range]);
+  const summaryData = Array.from(expensesByCategory.values());
 
   const insight = generateRealisticInsight({
     sortedCategories,
@@ -76,7 +67,7 @@ export const TransactionAnalysisCard = (
   });
 
   const remaining = budget - spent;
-  const spentPct = (spent / budget) * 100;
+  const spentPct = budget > 0 ? (spent / budget) * 100 : 0;
 
   return (
     <CardWrapper>
@@ -105,7 +96,7 @@ export const TransactionAnalysisCard = (
           />
 
           <Box w="full" mt={3}>
-            <DonutChart data={summaryData} categories={categories} />
+            <DonutChart data={summaryData} remaining={remaining} />
           </Box>
 
           <Box mt={5}>
@@ -135,8 +126,8 @@ export const TransactionAnalysisCard = (
             </Box>
 
             <Text fontSize="xs" color="gray.400" mt={1}>
-              €{spent.toFixed(0)} van €{budget.toFixed(0)} uitgegeven — €
-              {remaining.toFixed(0)} over
+              €{spent.toFixed(2)} van €{budget.toFixed(2)} uitgegeven — €
+              {remaining.toFixed(2)} over
             </Text>
           </Box>
         </Box>

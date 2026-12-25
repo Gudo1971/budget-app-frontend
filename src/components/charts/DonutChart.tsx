@@ -11,15 +11,15 @@ import { useNavigate } from "react-router-dom";
 import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryNeonColor } from "@/hooks/useCategoryNeonColor";
 
-import type { Category } from "@/features/categories/types/Category";
-
 type DonutChartProps = {
-  data: { name: string; value: number; category_id: number }[] | undefined;
-  categories: Category[];
+  data:
+    | { name: string; value: number; category_id: number | null }[]
+    | undefined;
+  remaining: number;
   onReady?: () => void;
 };
 
-export function DonutChart({ data, categories, onReady }: DonutChartProps) {
+export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
   const [progress, setProgress] = useState(0);
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -51,25 +51,19 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
 
   // DATA
   const safeData = Array.isArray(data) ? [...data] : [];
-  const hasData = safeData.length > 0;
-
   const radius = 48;
   const circumference = 2 * Math.PI * radius;
 
-  const totalSpent = safeData.reduce((sum, item) => sum + item.value, 0);
-
   // OVER / NIET BESTEED
-  const budget = 3490;
-  const leftover = budget - totalSpent;
-
-  if (leftover > 0) {
+  if (remaining > 0) {
     safeData.push({
       name: "Over",
-      value: leftover,
+      value: remaining,
       category_id: -1,
     });
   }
 
+  const hasData = safeData.length > 0;
   const total = safeData.reduce((sum, item) => sum + item.value, 0);
 
   // SORTERING
@@ -77,7 +71,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
   const sortedForArcs = [...safeData].sort((a, b) => b.value - a.value);
 
   const top = sortedLegend[0];
-  const pct = (top.value / total) * 100;
+  const pct = total > 0 ? (top.value / total) * 100 : 0;
 
   // PRECOMPUTE NEON COLORS
   const neonColors = useMemo(() => {
@@ -155,7 +149,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
 
                   return (
                     <g
-                      key={name}
+                      key={category_id ?? "uncategorized"}
                       onMouseEnter={() => setHovered(name)}
                       onMouseLeave={() => setHovered(null)}
                       onClick={() =>
@@ -223,7 +217,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
                 opacity={0.8}
                 color={centerLabelColor}
               >
-                {top.name}
+                {top.name === "Over" ? "Niet besteed" : top.name}
               </Text>
             </Box>
 
@@ -265,7 +259,7 @@ export function DonutChart({ data, categories, onReady }: DonutChartProps) {
 
                 return (
                   <HStack
-                    key={item.name}
+                    key={item.category_id ?? "uncategorized"}
                     justify="space-between"
                     px={2}
                     py={1}
