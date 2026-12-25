@@ -15,4 +15,19 @@ export const changelog = [
     description:
       "Een changelog toegevoegd welke bereikbaar is vanaf de Landingspage. Gesorteerd op laatste update eerst.",
   },
+  {
+    id: 3,
+    date: "2026-12-25",
+    title: "Cloudinary-integratie voor bonnen",
+    description:
+      "Bonnen kunnen nu via Cloudinary worden opgeslagen en beheerd. De uploadfunctionaliteit is verbeterd en bonnen kunnen veilig worden verwijderd zonder dat gekoppelde transacties verloren gaan.",
+    changes: [
+      "Cloudinary geïntegreerd voor het opslaan van bonnen.",
+      "Single upload en multi-upload getest.",
+      "Ondersteuning toegevoegd voor lokale en Cloudinary-opslag.",
+      "Verwijderen van bonnen uit Cloudinary mogelijk gemaakt.",
+      "Gekoppelde transacties blijven behouden bij het verwijderen van bonnen.",
+      "Navigatie naar het bonnenoverzicht verbeterd.",
+    ],
+  },
 ];
