@@ -8,6 +8,7 @@ import { VasteLastenCard } from "@/features/dashboard/components/VasteLastenCard
 import { SavingsGoalCard } from "@/features/dashboard/components/SavingsGoalCard";
 
 import { useDashboardData } from "./useDashboardData";
+import { useCategories } from "@/features/categories/hooks/useCategories";
 
 export const dashboardSettingsConfig: SettingsItem[] = [
   {
@@ -15,12 +16,14 @@ export const dashboardSettingsConfig: SettingsItem[] = [
     label: "Transacties",
     preview: function TransactionPreview() {
       const data = useDashboardData();
+      const { categories: categoryList } = useCategories();
 
       return (
         <InsightsCarousel initialSlide={0}>
           <TransactionAnalysisCard
             total={data.spent}
             categories={data.categories}
+            categoryList={categoryList}
             transactions={data.uiTransactions}
             stressScore={data.stressPercentage}
             sortedCategories={data.sorted}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { apiGet } from "../lib/api/api";
 import type { Transaction } from "@/shared/types/Transaction";
 
@@ -16,8 +16,10 @@ export function useTransactions(
   const [data, setData] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestId = useRef(0);
 
   const fetchTransactions = useCallback(async () => {
+    const currentRequest = ++requestId.current;
     try {
       setLoading(true);
       setError(null);
@@ -36,11 +38,16 @@ export function useTransactions(
 
       const res = await apiGet<TransactionsResponse>(url);
 
+      if (currentRequest !== requestId.current) return false;
       setData([...res.data]); // nieuwe referentie
+      return true;
     } catch (err: any) {
-      setError(err.message ?? "Onbekende fout");
+      if (currentRequest === requestId.current) {
+        setError(err.message ?? "Onbekende fout");
+      }
+      return false;
     } finally {
-      setLoading(false);
+      if (currentRequest === requestId.current) setLoading(false);
     }
   }, [from, to]);
 
@@ -53,6 +60,9 @@ export function useTransactions(
 
     // ⭐ Anders fetchen (ook zonder from/to voor alle transacties)
     fetchTransactions();
+    return () => {
+      requestId.current += 1;
+    };
   }, [refreshKey, fetchTransactions]);
 
   return {

@@ -61,7 +61,12 @@ export default function TransactionsPage() {
     useTransactions(refreshKey, from, to);
 
   // ⭐ Fetch categories
-  const { categories, refetch: refetchCategories } = useCategories();
+  const {
+    categories,
+    loading: categoriesLoading,
+    error: categoriesError,
+    refetch: refetchCategories,
+  } = useCategories();
 
   // ⭐ URL filters
   const params = new URLSearchParams(location.search);
@@ -131,6 +136,8 @@ export default function TransactionsPage() {
       <TransactionsList
         items={filtered}
         categories={categories ?? []}
+        categoriesLoading={categoriesLoading}
+        categoriesError={categoriesError}
         refetchCategories={refetchCategories}
         refetchTransactions={refetchTransactions}
       />

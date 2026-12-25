@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { VStack, useDisclosure } from "@chakra-ui/react";
+import { VStack, useDisclosure, useToast } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 
 import type { Transaction } from "@/shared/types/Transaction";
 import type { Category } from "@/features/categories/types/Category";
@@ -10,22 +11,26 @@ import { TransactionCard } from "@/features/transactions/components/create/list/
 import { CategorySelectModal } from "@/components/categories/CategorySelectModal";
 import { ReceiptViewerModal } from "@/components/receiptViewer/ReceiptViewerModal";
 
-import { updateMerchantMemory } from "@/lib/api/merchantMemory";
 import { updateTransactionCategory } from "@/lib/api/transactions";
 import { apiDelete, apiPost } from "@/lib/api/api";
 
 export function TransactionsList({
   items,
   categories,
+  categoriesLoading,
+  categoriesError,
   refetchCategories,
   refetchTransactions,
 }: {
   items: Transaction[];
   categories: Category[];
+  categoriesLoading: boolean;
+  categoriesError: string | null;
   refetchCategories: () => Promise<void>;
-  refetchTransactions: () => Promise<void>;
+  refetchTransactions: () => Promise<boolean>;
 }) {
   const [selected, setSelected] = useState<Transaction | null>(null);
+  const [createdCategories, setCreatedCategories] = useState<Category[]>([]);
   const [selectedReceipt, setSelectedReceipt] = useState<string | null>(null);
   const [selectedReceiptId, setSelectedReceiptId] = useState<number | null>(
     null,
@@ -39,6 +44,14 @@ export function TransactionsList({
   } = useDisclosure(); // receipt viewer modal
 
   const navigate = useNavigate();
+  const toast = useToast();
+  const queryClient = useQueryClient();
+  const availableCategories = [
+    ...categories,
+    ...createdCategories.filter(
+      (created) => !categories.some((category) => category.id === created.id),
+    ),
+  ];
 
   // ⭐ Categorie-modal openen
   const openModal = (t: Transaction) => {
@@ -74,31 +87,53 @@ export function TransactionsList({
 
   // ⭐ Categorie selecteren
   const handleSelectCategory = async (categoryId: number) => {
-    if (!selected) return;
+    if (!selected) throw new Error("No transaction selected");
 
-    await updateTransactionCategory(selected.id, categoryId);
-    await updateMerchantMemory(selected.merchant ?? "Onbekend", categoryId);
+    const result = await updateTransactionCategory(selected.id, categoryId);
+    if (!result.success) throw new Error("Category update was not confirmed");
 
-    selected.category_id = categoryId;
+    const refreshed = await refetchTransactions();
+    let dashboardRefreshFailed = false;
+    try {
+      await queryClient.invalidateQueries(
+        { queryKey: ["all-transactions"] },
+        { throwOnError: true },
+      );
+    } catch (error) {
+      console.error("Dashboard verversen mislukt:", error);
+      dashboardRefreshFailed = true;
+    }
 
-    await refetchCategories();
+    const warnings: string[] = [];
+    if (!result.merchantMemoryUpdated) {
+      warnings.push("De winkelvoorkeur kon niet worden onthouden.");
+    }
+    if (!refreshed || dashboardRefreshFailed) {
+      warnings.push("Ververs de pagina om de bijgewerkte gegevens te zien.");
+    }
+
+    toast({
+      title: "Categorie opgeslagen",
+      description: warnings.length ? warnings.join(" ") : undefined,
+      status: warnings.length ? "warning" : "success",
+      duration: 5000,
+      isClosable: true,
+    });
+
     closeModal();
   };
 
   // ⭐ Nieuwe categorie aanmaken (via API-client)
   const handleCreateCategory = async (name: string) => {
-    if (!selected) return;
+    if (!selected) throw new Error("No transaction selected");
 
     const newCat = await apiPost<Category>("/categories", {
       userId: "demo-user",
       name,
     });
 
-    categories.push(newCat);
-
-    await updateMerchantMemory(selected.merchant ?? "Onbekend", newCat.id);
-
-    selected.category_id = newCat.id;
+    setCreatedCategories((previous) => [...previous, newCat]);
+    return newCat;
   };
 
   // ⭐ Upload-flow
@@ -115,7 +150,7 @@ export function TransactionsList({
           <TransactionCard
             key={t.id}
             transaction={t}
-            categories={categories}
+            categories={availableCategories}
             onOpenModal={openModal}
             onUploadReceipt={handleUploadReceipt}
             onOpenReceiptPreview={onOpenReceiptPreview} // ⭐ BELANGRIJK
@@ -128,7 +163,10 @@ export function TransactionsList({
         isOpen={isOpen}
         onClose={closeModal}
         merchant={selected?.merchant ?? null}
-        categories={categories}
+        categories={availableCategories}
+        categoriesLoading={categoriesLoading}
+        categoriesError={categoriesError}
+        onRetryCategories={refetchCategories}
         onSelectCategory={handleSelectCategory}
         onCreateCategory={handleCreateCategory}
       />
