@@ -45,12 +45,32 @@ export default function LandingPage() {
     let hasShownWarningToast = false;
     let backendResponded = false;
 
+    const showWarmingToast = () => {
+      if (isCancelled || hasShownWarningToast || backendResponded) return;
+
+      toast({
+        title: "Backend wordt opgestart",
+        description:
+          "Deze demo gebruikt gratis hosting. Het opstarten kan even duren.",
+        status: "info",
+        duration: 6000,
+        isClosable: true,
+      });
+      hasShownWarningToast = true;
+    };
+
+    const warmingTimeout = window.setTimeout(
+      showWarmingToast,
+      HEALTH_CHECK_INTERVAL_MS,
+    );
+
     const checkBackend = async () => {
       try {
         await apiHealthCheck();
 
         if (!isCancelled) {
           backendResponded = true;
+          window.clearTimeout(warmingTimeout);
           setIsReady(true);
           toast({
             title: "Backend is beschikbaar",
@@ -61,17 +81,7 @@ export default function LandingPage() {
         }
       } catch {
         if (!isCancelled) {
-          if (!hasShownWarningToast) {
-            toast({
-              title: "Backend wordt opgestart",
-              description:
-                "Deze demo gebruikt gratis hosting. Het opstarten kan even duren.",
-              status: "info",
-              duration: 6000,
-              isClosable: true,
-            });
-            hasShownWarningToast = true;
-          }
+          showWarmingToast();
           retryTimeout = window.setTimeout(
             checkBackend,
             HEALTH_CHECK_INTERVAL_MS,
@@ -97,6 +107,7 @@ export default function LandingPage() {
 
     return () => {
       isCancelled = true;
+      window.clearTimeout(warmingTimeout);
       window.clearTimeout(fallbackTimeout);
 
       if (retryTimeout) {
