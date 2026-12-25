@@ -57,7 +57,8 @@ export default function TransactionsPage() {
   const refreshKey = from.slice(0, 7);
 
   // ⭐ Fetch transactions for the selected month
-  const { data: transactions = [] } = useTransactions(refreshKey, from, to);
+  const { data: transactions = [], refetch: refetchTransactions } =
+    useTransactions(refreshKey, from, to);
 
   // ⭐ Fetch categories
   const { categories, refetch: refetchCategories } = useCategories();
@@ -131,6 +132,7 @@ export default function TransactionsPage() {
         items={filtered}
         categories={categories ?? []}
         refetchCategories={refetchCategories}
+        refetchTransactions={refetchTransactions}
       />
     </PageLayout>
   );

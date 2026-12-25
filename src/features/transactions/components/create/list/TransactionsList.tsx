@@ -12,19 +12,24 @@ import { ReceiptViewerModal } from "@/components/receiptViewer/ReceiptViewerModa
 
 import { updateMerchantMemory } from "@/lib/api/merchantMemory";
 import { updateTransactionCategory } from "@/lib/api/transactions";
-import { apiPost } from "@/lib/api/api";
+import { apiDelete, apiPost } from "@/lib/api/api";
 
 export function TransactionsList({
   items,
   categories,
   refetchCategories,
+  refetchTransactions,
 }: {
   items: Transaction[];
   categories: Category[];
   refetchCategories: () => Promise<void>;
+  refetchTransactions: () => Promise<void>;
 }) {
   const [selected, setSelected] = useState<Transaction | null>(null);
   const [selectedReceipt, setSelectedReceipt] = useState<string | null>(null);
+  const [selectedReceiptId, setSelectedReceiptId] = useState<number | null>(
+    null,
+  );
 
   const { isOpen, onOpen, onClose } = useDisclosure(); // categorie-modal
   const {
@@ -49,7 +54,22 @@ export function TransactionsList({
   // ⭐ Receipt viewer openen
   function onOpenReceiptPreview(t: Transaction) {
     setSelectedReceipt(t.receipt?.url ?? null);
+    setSelectedReceiptId(t.receipt?.id ?? t.receipt_id);
     openReceiptModal();
+  }
+
+  async function handleDeleteReceipt() {
+    if (selectedReceiptId === null) return;
+
+    try {
+      await apiDelete<{ message: string }>(`/receipts/${selectedReceiptId}`);
+      await refetchTransactions();
+      closeReceiptModal();
+      setSelectedReceipt(null);
+      setSelectedReceiptId(null);
+    } catch (error) {
+      console.error("Bon verwijderen mislukt:", error);
+    }
   }
 
   // ⭐ Categorie selecteren
@@ -118,6 +138,7 @@ export function TransactionsList({
         isOpen={isReceiptOpen}
         onClose={closeReceiptModal}
         imageUrl={selectedReceipt ?? ""}
+        onDelete={handleDeleteReceipt}
       />
     </>
   );
