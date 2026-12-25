@@ -83,7 +83,7 @@ export function TransactionsList({
 
   // ⭐ Upload-flow
   const handleUploadReceipt = (transaction: Transaction) => {
-    navigate("/upload-receipt", {
+    navigate("/app/upload-receipt", {
       state: { transactionId: transaction.id },
     });
   };
