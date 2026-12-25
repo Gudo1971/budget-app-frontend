@@ -7,16 +7,22 @@ import {
   Box,
   useColorModeValue,
 } from "@chakra-ui/react";
-import { FiX, FiPrinter } from "react-icons/fi";
+import { FiX, FiPrinter, FiTrash2 } from "react-icons/fi";
 import { useRef } from "react";
 
 type Props = {
   isOpen: boolean;
   onClose: () => void;
   imageUrl: string;
+  onDelete: () => void;
 };
 
-export function ReceiptViewerModal({ isOpen, onClose, imageUrl }: Props) {
+export function ReceiptViewerModal({
+  isOpen,
+  onClose,
+  imageUrl,
+  onDelete,
+}: Props) {
   const bg = useColorModeValue("rgba(0,0,0,0.85)", "rgba(0,0,0,0.9)");
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -87,6 +93,27 @@ export function ReceiptViewerModal({ isOpen, onClose, imageUrl }: Props) {
             color="white"
             _hover={{ color: "#00bfff" }}
             onClick={handlePrint}
+          />
+
+          {/* Delete Button*/}
+          <IconButton
+            aria-label="Bon verwijderen"
+            icon={<FiTrash2 />}
+            position="absolute"
+            top="20px"
+            right="140px"
+            size="lg"
+            variant="ghost"
+            color="white"
+            _hover={{ color: "#00bfff" }}
+            onClick={() => {
+              const confirmed = window.confirm(
+                "Weet je zeker dat je deze bon wil verwijderen?",
+              );
+              if (confirmed) {
+                onDelete();
+              }
+            }}
           />
 
           {/* Zoomable image */}
