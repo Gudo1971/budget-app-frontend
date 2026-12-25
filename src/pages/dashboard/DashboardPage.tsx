@@ -7,6 +7,7 @@ import {
   useColorMode,
   IconButton,
   Text,
+  Button,
 } from "@chakra-ui/react";
 
 import { FiSettings } from "react-icons/fi";
@@ -25,7 +26,6 @@ import {
 } from "@/lib/ai/realisticInsights";
 import { useAllTransactions } from "@/hooks/useAllTransactions";
 
-import { useTransactions } from "@/hooks/useTransactions";
 import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryName } from "@/shared/constants/categories";
 
@@ -115,14 +115,13 @@ export default function DashboardPage() {
   const to = formatDateLocal(toDate);
 
   // alle transacties voor de maand-selector
-  const { data: allTransactions = [] } = useAllTransactions();
-
-  // gefilterde transacties voor de huidige periode
-  const { data: transactions = [], loading } = useTransactions(
-    `${from}-${to}`,
-    from,
-    to,
-  );
+  const {
+    data: allTransactions = [],
+    isPending,
+    isError,
+    isFetching,
+    refetch,
+  } = useAllTransactions();
 
   const availableMonths = useMemo(
     () => extractAvailableMonths(allTransactions),
@@ -142,7 +141,36 @@ export default function DashboardPage() {
     }
   }, [availableMonths, selectedYearMonth, setRange]);
 
-  const uiTransactions: UITransaction[] = transactions
+  if (isError) {
+    return (
+      <VStack w="full" align="stretch" gap={4}>
+        <Heading size="lg">Dashboard</Heading>
+        <Text role="alert">Transacties konden niet worden geladen.</Text>
+        <Button
+          alignSelf="start"
+          onClick={() => void refetch()}
+          isLoading={isFetching}
+        >
+          Opnieuw proberen
+        </Button>
+      </VStack>
+    );
+  }
+
+  if (
+    isPending ||
+    (availableMonths.length > 0 &&
+      !availableMonths.includes(selectedYearMonth))
+  ) {
+    return (
+      <VStack w="full" align="stretch" gap={4}>
+        <Heading size="lg">Dashboard</Heading>
+        <Text role="status">Transacties laden...</Text>
+      </VStack>
+    );
+  }
+
+  const uiTransactions: UITransaction[] = allTransactions
     .filter((t) => isInRange(t.date, fromDate, toDate))
     .map((t) => ({
       ...t,
