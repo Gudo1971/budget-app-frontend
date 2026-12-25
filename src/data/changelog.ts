@@ -79,4 +79,12 @@ export const changelog = [
     description:
       "Transacties uit CSV- en PDF-bestanden worden gecontroleerd na elkaar opgeslagen. Bij een onderbreking blijven de resterende transacties beschikbaar om opnieuw te proberen.",
   },
+  {
+    id: 9,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Winkelvoorkeuren en databaseverbindingen hersteld",
+    description:
+      "Ongeldige betrouwbaarheidswaarden van winkelvoorkeuren zijn hersteld zonder categoriekeuzes te wijzigen. De berekening is verbeterd en het aantal databaseverbindingen is begrensd.",
+  },
 ];
