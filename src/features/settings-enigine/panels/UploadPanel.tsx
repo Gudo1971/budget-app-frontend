@@ -140,14 +140,14 @@ export function UploadPanel({
 
     // UX: bij 1 upload → direct naar detail
     if (uploadedReceipts.length === 1) {
-      navigate(`/receipts`, {
+      navigate(`/app/receipts`, {
         state: {
           autoAnalyze: true,
           receiptId: uploadedReceipts[0].id,
         },
       });
     } else {
-      navigate("/receipts");
+      navigate("/app/receipts");
     }
 
     setFiles([]);

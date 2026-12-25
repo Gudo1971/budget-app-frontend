@@ -143,7 +143,7 @@ export function Header() {
               </MenuButton>
 
               <MenuList bg={surface} borderColor={border}>
-                <MenuItem as={Link} to="/receipts">
+                <MenuItem as={Link} to="/app/receipts">
                   Overzicht
                 </MenuItem>
 
