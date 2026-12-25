@@ -14,7 +14,13 @@ import {
 } from "@chakra-ui/react";
 import Papa from "papaparse";
 
-export function CSVUploader({ onData }: { onData: (rows: any[]) => void }) {
+export function CSVUploader({
+  onData,
+  isDisabled = false,
+}: {
+  onData: (rows: any[]) => void;
+  isDisabled?: boolean;
+}) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,6 +87,7 @@ export function CSVUploader({ onData }: { onData: (rows: any[]) => void }) {
         type="file"
         accept=".csv"
         ref={inputRef}
+        disabled={isDisabled}
         style={{ display: "none" }}
         onChange={handleFileSelect}
       />
@@ -88,7 +95,7 @@ export function CSVUploader({ onData }: { onData: (rows: any[]) => void }) {
       <Button
         colorScheme="blue"
         onClick={() => inputRef.current?.click()}
-        isDisabled={loading}
+        isDisabled={loading || isDisabled}
       >
         Selecteer een CSV
       </Button>
@@ -100,7 +107,11 @@ export function CSVUploader({ onData }: { onData: (rows: any[]) => void }) {
       )}
 
       {file && (
-        <Button colorScheme="green" onClick={handleImport} isDisabled={loading}>
+        <Button
+          colorScheme="green"
+          onClick={handleImport}
+          isDisabled={loading || isDisabled}
+        >
           {loading ? (
             <HStack>
               <Spinner size="sm" />

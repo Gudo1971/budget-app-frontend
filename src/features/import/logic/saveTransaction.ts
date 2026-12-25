@@ -1,4 +1,19 @@
-export async function saveTransaction(tx: any) {
+type ImportTransaction = {
+  amount: number;
+  date?: string;
+  merchant: string;
+  description?: string;
+  category?: string;
+  subcategory?: string;
+};
+
+type SaveTransactionResult = {
+  success: boolean;
+  data?: { duplicate?: boolean; ignored?: boolean } | null;
+  error?: string | null;
+};
+
+export async function saveTransaction(tx: ImportTransaction) {
   const payload = {
     amount: tx.amount,
     date: tx.date ?? "",
@@ -17,8 +32,22 @@ export async function saveTransaction(tx: any) {
   });
 
   if (!res.ok) {
-    throw new Error("Failed to save CSV transaction");
+    throw new Error(`Transactie opslaan mislukt (HTTP ${res.status})`);
   }
 
-  return res.json();
+  const result: SaveTransactionResult = await res.json();
+  if (!result.success || !result.data) {
+    throw new Error(result.error || "Transactie opslaan mislukt");
+  }
+  return result;
+}
+
+export async function saveTransactions(
+  transactions: ImportTransaction[],
+  onProcessed: (result: SaveTransactionResult) => void,
+) {
+  for (const transaction of transactions) {
+    const result = await saveTransaction(transaction);
+    onProcessed(result);
+  }
 }

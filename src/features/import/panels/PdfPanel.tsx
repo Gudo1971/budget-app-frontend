@@ -3,7 +3,7 @@ import { VStack, Text, Button, useToast } from "@chakra-ui/react";
 import { PdfUploader } from "../components/PdfUploader";
 import { mapPdfRowToTransaction } from "../logic/mapPdfRowsToTransactions";
 import { isDuplicate } from "../logic/duplicateCheck";
-import { saveTransaction } from "../logic/saveTransaction";
+import { saveTransactions } from "../logic/saveTransaction";
 import { useNavigate } from "react-router-dom";
 import { apiGet } from "@/lib/api/api";
 
@@ -44,21 +44,33 @@ export function PdfPanel({ onClose }: { onClose?: () => void }) {
   // ===============================
   async function handleImport() {
     setImporting(true);
+    let processed = 0;
+    let imported = 0;
+    let skipped = 0;
 
     try {
       console.log(`⏳ Starting import of ${preview.length} transactions...`);
       const startTime = Date.now();
 
-      // ⭐ saveTransaction gebruikt al jouw API-client
-      await Promise.all(preview.map((tx) => saveTransaction(tx)));
+      await saveTransactions(preview, (result) => {
+        processed++;
+        if (result.data?.duplicate || result.data?.ignored) {
+          skipped++;
+        } else {
+          imported++;
+        }
+      });
 
       const elapsed = Date.now() - startTime;
       console.log(
-        `✅ All ${preview.length} transactions saved in ${elapsed}ms`,
+        `✅ All ${preview.length} transactions processed in ${elapsed}ms`,
       );
 
       toast({
-        title: `${preview.length} transacties geïmporteerd`,
+        title: `${imported} transacties geïmporteerd`,
+        description: skipped
+          ? `${skipped} transacties overgeslagen.`
+          : undefined,
         status: "success",
         duration: 3000,
         isClosable: true,
@@ -66,19 +78,20 @@ export function PdfPanel({ onClose }: { onClose?: () => void }) {
 
       if (onClose) onClose();
 
-      const refreshDelay = Math.max(1000, elapsed + 500);
+      const refreshDelay = 1000;
       console.log(`⏱️ Navigating in ${refreshDelay}ms...`);
 
       setTimeout(() => {
-        navigate("/transactions?refresh=" + Date.now());
+        navigate("/app/transactions?refresh=" + Date.now());
       }, refreshDelay);
     } catch (error) {
       console.error("❌ Import error:", error);
+      setPreview((current) => current.slice(processed));
       toast({
         title: "Fout bij importeren",
-        description: String(error),
+        description: `${error instanceof Error ? error.message : "Onbekende fout"}. ${imported} transacties geïmporteerd, ${skipped} overgeslagen. Controleer de resterende transacties en probeer opnieuw.`,
         status: "error",
-        duration: 3000,
+        duration: null,
         isClosable: true,
       });
     } finally {
@@ -93,6 +106,7 @@ export function PdfPanel({ onClose }: { onClose?: () => void }) {
       </Text>
 
       <PdfUploader
+        isDisabled={importing}
         onData={(rows) => {
           console.log("PDF LOADED!", rows);
           console.log("PDF ROW EXAMPLE:", rows[0]);

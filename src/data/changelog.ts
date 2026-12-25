@@ -71,4 +71,12 @@ export const changelog = [
     description:
       "Een fout bij het aanmaken van categorieën is opgelost. Ook na het importeren van categorieën blijven nieuwe categorieën correct aan te maken.",
   },
+  {
+    id: 8,
+    type: "improvement",
+    date: "2026-12-25",
+    title: "Betrouwbaardere transactie-import",
+    description:
+      "Transacties uit CSV- en PDF-bestanden worden gecontroleerd na elkaar opgeslagen. Bij een onderbreking blijven de resterende transacties beschikbaar om opnieuw te proberen.",
+  },
 ];

@@ -9,7 +9,13 @@ import {
 } from "@chakra-ui/react";
 import { apiPost } from "@/lib/api/api";
 
-export function PdfUploader({ onData }: { onData: (rows: any[]) => void }) {
+export function PdfUploader({
+  onData,
+  isDisabled = false,
+}: {
+  onData: (rows: any[]) => void;
+  isDisabled?: boolean;
+}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const toast = useToast();
@@ -62,7 +68,7 @@ export function PdfUploader({ onData }: { onData: (rows: any[]) => void }) {
         as="label"
         htmlFor="pdf-input"
         colorScheme="blue"
-        isDisabled={loading}
+        isDisabled={loading || isDisabled}
       >
         {loading ? (
           <HStack>
@@ -78,6 +84,7 @@ export function PdfUploader({ onData }: { onData: (rows: any[]) => void }) {
         id="pdf-input"
         type="file"
         accept=".pdf"
+        disabled={isDisabled}
         onChange={handleFile}
         style={{ display: "none" }}
       />
