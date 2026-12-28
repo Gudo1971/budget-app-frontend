@@ -87,4 +87,36 @@ export const changelog = [
     description:
       "Ongeldige betrouwbaarheidswaarden van winkelvoorkeuren zijn hersteld zonder categoriekeuzes te wijzigen. De berekening is verbeterd en het aantal databaseverbindingen is begrensd.",
   },
+  {
+    id: 10,
+    type: "improvement",
+    date: "2026-12-28",
+    title: "Betrouwbare budgetvalidatie",
+    description:
+      "Subbudgetten mogen samen niet hoger zijn dan het maandbudget. Deze controle geldt ook bij wijzigingen en gelijktijdige aanvragen.",
+  },
+  {
+    id: 11,
+    type: "feature",
+    date: "2026-12-28",
+    title: "Budgetanalyse en navigatie",
+    description:
+      "De uitgavenanalyse heeft een eigen pagina. Navigatie en instellingen houden rekening met de geselecteerde maand en resterende subbudgetten worden correct weergegeven.",
+  },
+  {
+    id: 12,
+    type: "improvement",
+    date: "2026-12-28",
+    title: "Docker-ontwikkelomgeving",
+    description:
+      "De frontend, backend en PostgreSQL kunnen lokaal met Docker worden gestart. Voor PostgreSQL-integratietests is een afzonderlijke testdatabase ingericht.",
+  },
+  {
+    id: 13,
+    type: "improvement",
+    date: "2026-12-28",
+    title: "Opstarten en updates bekijken",
+    description:
+      "De startknop wordt beschikbaar zodra de backend reageert of na maximaal 90 seconden. De changelog is weer bereikbaar vanaf de landingspagina.",
+  },
 ];
