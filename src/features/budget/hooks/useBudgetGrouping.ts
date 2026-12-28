@@ -10,7 +10,7 @@ interface BudgetCategory {
 interface Budget {
   id: number;
   total_budget: number;
-  sub_budgets?: {
+  subBudgets?: {
     id: number;
     category_id: number;
     amount: number;
@@ -44,7 +44,7 @@ export function useBudgetGrouping(
 
   categories.forEach((cat) => {
     // 1️⃣ Sub‑budget voor deze categorie
-    const subBudget = budget?.sub_budgets?.find(
+    const subBudget = budget?.subBudgets?.find(
       (sb) => sb.category_id === cat.id,
     );
     const amount = subBudget?.amount ?? 0;

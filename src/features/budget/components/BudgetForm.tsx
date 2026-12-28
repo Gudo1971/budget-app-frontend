@@ -158,7 +158,7 @@ export function BudgetForm({
                 onRequireSave();
                 return;
               }
-              navigate("/budget/settings");
+              navigate(`/app/budget/settings/${month.replace("-", "/")}`);
             }}
           />
         </Flex>

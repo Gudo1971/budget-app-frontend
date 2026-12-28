@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
 import { BudgetOverviewPage } from "@/features/budget/pages/BudgetOverviewPage";
 import { apiGet } from "@/lib/api/api";
-
-type Budget = {
-  id: number;
-  month: string;
-  total: number;
-  // voeg hier toe wat je backend nog meer teruggeeft
-};
+import type { Budget } from "@/features/budget/types/Budget";
 
 export function BudgetOverviewContainer() {
   const [budgets, setBudgets] = useState<Budget[]>([]);

@@ -8,7 +8,7 @@ import {
   Divider,
 } from "@chakra-ui/react";
 
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { getNeonColor } from "@/hooks/getNeonColor";
 
 import type { Budget } from "../types/Budget";
@@ -19,8 +19,6 @@ type BudgetOverviewProps = {
 };
 
 export function BudgetOverviewPage({ budgets, loading }: BudgetOverviewProps) {
-  const navigate = useNavigate();
-
   const bg = useColorModeValue("rgba(255,255,255,0.06)", "rgba(0,0,0,0.35)");
   const border = useColorModeValue("whiteAlpha.300", "whiteAlpha.200");
 
@@ -41,6 +39,8 @@ export function BudgetOverviewPage({ budgets, loading }: BudgetOverviewProps) {
           return (
             <Box
               key={budget.id}
+              as={Link}
+              to={`/app/budget/${budget.month.replace("-", "/")}`}
               p={5}
               borderRadius="lg"
               bg={bg}
@@ -49,7 +49,6 @@ export function BudgetOverviewPage({ budgets, loading }: BudgetOverviewProps) {
               backdropFilter="blur(8px)"
               cursor="pointer"
               transition="0.25s ease"
-              onClick={() => navigate(`/budget/${budget.id}`)}
               _hover={{
                 transform: "scale(1.015)",
                 boxShadow: `0 0 25px ${neon.glow}`,
