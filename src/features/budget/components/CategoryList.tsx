@@ -108,7 +108,7 @@ export function CategoryList({
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate(`/category/${id}/insights`);
+                      navigate(`/app/category/${id}/insights`);
                     }}
                   />
                 </HStack>

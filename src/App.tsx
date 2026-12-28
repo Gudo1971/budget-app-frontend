@@ -18,6 +18,7 @@ import BudgetSettingsPage from "./features/budget/pages/BudgetSettingsPage";
 import { DashboardPeriodProvider } from "./context/DashboardPeriodContext";
 import { BudgetOverviewContainer } from "./pages/budget/BudgetOverviewContainer";
 import { BudgetDetailPage } from "@/features/budget/pages/BudgetDetailPage";
+import { BudgetInsightsPage } from "@/features/budget/pages/BudgetInsightsPage";
 import CategoryInsightsPage from "@/features/budget/pages/CategoryInsightsPage";
 import { ChangelogPage } from "./pages/changelog/changelogPage";
 
@@ -60,6 +61,10 @@ export default function App() {
 
         <Route path="split/:id" element={<SplitPage />} />
         <Route path="budget/:year/:month" element={<BudgetDetailPage />} />
+        <Route
+          path="budget/insights/:year/:month"
+          element={<BudgetInsightsPage />}
+        />
         <Route path="debug/merchant-memory" element={<MerchantMemoryDebug />} />
         <Route path="filters" element={<FilterPage />} />
       </Route>

@@ -72,7 +72,7 @@ export function BudgetList({ budget, subBudgets, loading }: BudgetListProps) {
         boxShadow={`0 0 25px ${neon.glow}`}
         transition="0.25s ease"
         cursor="pointer"
-        onClick={() => navigate("/budget/overview")}
+        onClick={() => navigate("/app/budget/overview")}
         _hover={{
           transform: "scale(1.015)",
           boxShadow: `0 0 35px ${neon.glow}`,
