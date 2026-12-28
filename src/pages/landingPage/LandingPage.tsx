@@ -8,9 +8,7 @@ import {
   VStack,
   SimpleGrid,
   Container,
-  useToast,
 } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
 import { apiHealthCheck } from "@/lib/api/api";
 
 const MAX_WAIT_SECONDS = 90;
@@ -33,8 +31,6 @@ function Feature({ title, description }: FeatureProps) {
 }
 
 export default function LandingPage() {
-  const toast = useToast();
-
   const [timeLeft, setTimeLeft] = useState(MAX_WAIT_SECONDS);
   const [isReady, setIsReady] = useState(false);
 
@@ -42,46 +38,16 @@ export default function LandingPage() {
   useEffect(() => {
     let isCancelled = false;
     let retryTimeout: number | undefined;
-    let hasShownWarningToast = false;
-    let backendResponded = false;
-
-    const showWarmingToast = () => {
-      if (isCancelled || hasShownWarningToast || backendResponded) return;
-
-      toast({
-        title: "Backend wordt opgestart",
-        description:
-          "Deze demo gebruikt gratis hosting. Het opstarten kan even duren.",
-        status: "info",
-        duration: 6000,
-        isClosable: true,
-      });
-      hasShownWarningToast = true;
-    };
-
-    const warmingTimeout = window.setTimeout(
-      showWarmingToast,
-      HEALTH_CHECK_INTERVAL_MS,
-    );
 
     const checkBackend = async () => {
       try {
         await apiHealthCheck();
 
         if (!isCancelled) {
-          backendResponded = true;
-          window.clearTimeout(warmingTimeout);
           setIsReady(true);
-          toast({
-            title: "Backend is beschikbaar",
-            status: "success",
-            duration: 4000,
-            isClosable: true,
-          });
         }
       } catch {
         if (!isCancelled) {
-          showWarmingToast();
           retryTimeout = window.setTimeout(
             checkBackend,
             HEALTH_CHECK_INTERVAL_MS,
@@ -93,28 +59,20 @@ export default function LandingPage() {
     checkBackend();
 
     const fallbackTimeout = window.setTimeout(() => {
-      if (!isCancelled && !backendResponded) {
-        toast({
-          title: "Het duurt langer dan normaal",
-          description:
-            "De server reageert momenteel niet. Probeer het over enkele minuten opnieuw.",
-          status: "error",
-          duration: 6000,
-          isClosable: true,
-        });
+      if (!isCancelled) {
+        setIsReady(true);
       }
     }, MAX_WAIT_SECONDS * 1000);
 
     return () => {
       isCancelled = true;
-      window.clearTimeout(warmingTimeout);
       window.clearTimeout(fallbackTimeout);
 
       if (retryTimeout) {
         window.clearTimeout(retryTimeout);
       }
     };
-  }, [toast]);
+  }, []);
 
   useEffect(() => {
     if (isReady) {
@@ -154,42 +112,20 @@ export default function LandingPage() {
             boxShadow="xl"
           />
           <Button
-            bg={isReady ? "teal.500" : timeLeft === 0 ? "red.500" : "blue.500"}
-            color="white"
+            colorScheme="teal"
             size="lg"
             as="a"
             href="/app"
             isDisabled={!isReady}
-            opacity={1}
-            _disabled={{
-              opacity: 1,
-              bg: timeLeft === 0 ? "red.500" : "blue.500",
-              color: "white",
-              cursor: "not-allowed",
-            }}
+            opacity={isReady ? 1 : 0.6}
             cursor={isReady ? "pointer" : "not-allowed"}
             pointerEvents={isReady ? "auto" : "none"}
           >
-            {isReady
-              ? "Start de app"
-              : timeLeft === 0
-                ? "Backend niet bereikbaar"
-                : `Backend opwarmen... ${timeLeft}s`}
+            {isReady ? "Start de app" : `Backend opwarmen... ${timeLeft}s`}
           </Button>
 
           <Text fontSize="sm" color="gray.500" _dark={{ color: "gray.400" }}>
-            De volledige versie wordt actief ontwikkeld.{" "}
-            <RouterLink
-              to="/changelog"
-              style={{
-                color: "#38B2AC",
-                textDecoration: "underline",
-                textUnderlineOffset: "4px",
-                fontWeight: 600,
-              }}
-            >
-              Bekijk de laatste updates →{" "}
-            </RouterLink>
+            De volledige versie wordt actief ontwikkeld.
           </Text>
         </VStack>
 
