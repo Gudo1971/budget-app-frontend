@@ -259,6 +259,7 @@ export const en = {
     pdf: "Import PDF",
     receipts: "Upload receipts",
     invalidCsv: "Not a valid CSV",
+    maxOneMonth: "Import at most 1 month per file.",
     processing: "Processing {type}…",
     loaded: "{type} loaded",
     readFailed: "{type} could not be read",

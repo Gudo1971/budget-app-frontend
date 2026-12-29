@@ -111,6 +111,10 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
         {t("import.csv")}
       </Text>
 
+      <Text fontSize="sm" opacity={0.8}>
+        {t("import.maxOneMonth")}
+      </Text>
+
       <CSVUploader
         isDisabled={importing}
         onData={(rows) => {

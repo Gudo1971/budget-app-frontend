@@ -111,6 +111,10 @@ export function PdfPanel({ onClose }: { onClose?: () => void }) {
         {t("import.pdf")}
       </Text>
 
+      <Text fontSize="sm" opacity={0.8}>
+        {t("import.maxOneMonth")}
+      </Text>
+
       <PdfUploader
         isDisabled={importing}
         onData={(rows) => {
