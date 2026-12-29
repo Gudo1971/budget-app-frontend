@@ -2,7 +2,8 @@ import { ThemeConfig } from "@chakra-ui/react";
 
 const config: ThemeConfig = {
   initialColorMode: "system",
-  useSystemColorMode: true,
+  // ColorModeSync follows the system theme only when the user picked "system".
+  useSystemColorMode: false,
 };
 
 export default config;

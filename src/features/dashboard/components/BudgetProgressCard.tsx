@@ -133,7 +133,7 @@ export function BudgetProgressCard({
           <Text
             mt={2}
             fontSize="sm"
-            color="blue.300"
+            color={colorMode === "light" ? "blue.600" : "blue.300"}
             cursor="pointer"
             _hover={{ textDecoration: "underline" }}
             onClick={onOpen}

@@ -1,4 +1,4 @@
-import { Text, VStack, Button } from "@chakra-ui/react";
+import { Text, VStack, Button, useColorModeValue } from "@chakra-ui/react";
 import { CardWrapper } from "../../../components/ui/CardWrapper";
 import { t, formatNumber } from "@/i18n/i18n";
 import { categoryName, merchantName } from "@/i18n/names";
@@ -19,6 +19,8 @@ export function VasteLastenCard({
   insights,
   onOpenOverview,
 }: VasteLastenCardProps) {
+  const muted = useColorModeValue("gray.600", "gray.400");
+
   return (
     <CardWrapper>
       <VStack spacing={3} flex="1" justify="center" align="start">
@@ -26,7 +28,7 @@ export function VasteLastenCard({
           {t("dashboard.fixedCosts")}
         </Text>
 
-        <Text fontSize="sm" color="gray.400">
+        <Text fontSize="sm" color={muted}>
           {t("dashboard.totalPerMonth")}: €{formatNumber(totalPerMonth)}
         </Text>
 

@@ -1,24 +1,14 @@
-import { HStack, IconButton, Tooltip, useColorMode } from "@chakra-ui/react";
+import { HStack, IconButton, Tooltip } from "@chakra-ui/react";
 import { SunIcon, MoonIcon } from "@chakra-ui/icons";
 import { FaCog } from "react-icons/fa";
 import { t } from "@/i18n/i18n";
+import {
+  setThemePreference,
+  useThemePreference,
+} from "@/hooks/useThemePreference";
 
 export function ColorModeToggle() {
-  const { colorMode, setColorMode } = useColorMode();
-
-  const currentMode = localStorage.getItem("chakra-ui-color-mode") || "system";
-
-  const handleModeChange = (mode: "light" | "dark" | "system") => {
-    if (mode === "system") {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-      setColorMode(prefersDark ? "dark" : "light");
-    } else {
-      setColorMode(mode);
-    }
-    localStorage.setItem("chakra-ui-color-mode", mode);
-  };
+  const currentMode = useThemePreference();
 
   return (
     <HStack spacing={1}>
@@ -28,7 +18,7 @@ export function ColorModeToggle() {
           icon={<SunIcon />}
           size="sm"
           variant={currentMode === "light" ? "solid" : "ghost"}
-          onClick={() => handleModeChange("light")}
+          onClick={() => setThemePreference("light")}
         />
       </Tooltip>
 
@@ -38,7 +28,7 @@ export function ColorModeToggle() {
           icon={<MoonIcon />}
           size="sm"
           variant={currentMode === "dark" ? "solid" : "ghost"}
-          onClick={() => handleModeChange("dark")}
+          onClick={() => setThemePreference("dark")}
         />
       </Tooltip>
 
@@ -48,7 +38,7 @@ export function ColorModeToggle() {
           icon={<FaCog />}
           size="sm"
           variant={currentMode === "system" ? "solid" : "ghost"}
-          onClick={() => handleModeChange("system")}
+          onClick={() => setThemePreference("system")}
         />
       </Tooltip>
     </HStack>
