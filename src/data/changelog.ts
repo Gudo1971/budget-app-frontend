@@ -149,4 +149,18 @@ export const changelog = [
       "Het slimme voorstel werkt nu ook in maanden met minder dan 31 dagen.",
     ],
   },
+  {
+    id: 16,
+    type: "improvement",
+    date: "2026-12-29",
+    title: "Lichte modus en themakeuze verbeterd",
+    description:
+      "De dashboardkaarten volgen nu de lichte modus, je themakeuze blijft bewaard en het weekbedrag klopt aan het einde van de maand.",
+    changes: [
+      "Transactie-analyse en de andere dashboardkaarten zijn goed leesbaar in de lichte modus.",
+      "De keuze 'Systeem' blijft bewaard na herladen.",
+      "Een gekozen licht of donker thema verandert niet meer mee met je apparaat.",
+      "Het bedrag per week verschijnt alleen nog als er meer dan 7 dagen over zijn.",
+    ],
+  },
 ];

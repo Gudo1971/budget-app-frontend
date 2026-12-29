@@ -108,4 +108,15 @@ export const changelogEn: Record<
       "The smart suggestion now also works in months with fewer than 31 days.",
     ],
   },
+  16: {
+    title: "Improved light mode and theme choice",
+    description:
+      "The dashboard cards now follow light mode, your theme choice is remembered and the weekly amount is correct at the end of the month.",
+    changes: [
+      "Transaction analysis and the other dashboard cards are readable in light mode.",
+      "The 'System' choice is kept after reloading.",
+      "A chosen light or dark theme no longer changes along with your device.",
+      "The weekly amount only appears when more than 7 days are left.",
+    ],
+  },
 };

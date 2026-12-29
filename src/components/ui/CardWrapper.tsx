@@ -1,12 +1,17 @@
-import { Box } from "@chakra-ui/react";
+import { Box, useColorModeValue } from "@chakra-ui/react";
 import { ReactNode } from "react";
 
 export const CardWrapper = ({ children }: { children: ReactNode }) => {
+  const bg = useColorModeValue("white", "gray.800");
+  const borderColor = useColorModeValue("gray.200", "transparent");
+
   return (
     <Box
       w="100%"
       maxW="500px"
-      bg="gray.800"
+      bg={bg}
+      border="1px solid"
+      borderColor={borderColor}
       borderRadius="lg"
       boxShadow="md"
       p={4}

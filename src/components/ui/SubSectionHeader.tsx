@@ -7,6 +7,7 @@ import {
   PopoverContent,
   PopoverArrow,
   PopoverBody,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import { InfoOutlineIcon } from "@chakra-ui/icons";
 
@@ -16,9 +17,16 @@ type SubSectionHeaderProps = {
 };
 
 export function SubSectionHeader({ label, info }: SubSectionHeaderProps) {
+  const labelColor = useColorModeValue("gray.800", "gray.200");
+  const iconColor = useColorModeValue("gray.600", "gray.400");
+  const popoverBg = useColorModeValue("white", "gray.700");
+  const arrowBg = useColorModeValue("white", "gray.800");
+  const popoverBorder = useColorModeValue("gray.200", "whiteAlpha.300");
+  const popoverText = useColorModeValue("gray.800", "gray.100");
+
   return (
     <HStack w="full" justify="space-between">
-      <Text fontSize="sm" fontWeight="semibold" color="gray.200">
+      <Text fontSize="sm" fontWeight="semibold" color={labelColor}>
         {label}
       </Text>
 
@@ -30,22 +38,22 @@ export function SubSectionHeader({ label, info }: SubSectionHeaderProps) {
               icon={<InfoOutlineIcon boxSize={3} />}
               size="xs"
               variant="ghost"
-              color="gray.400"
-              _hover={{ color: "gray.200" }}
+              color={iconColor}
+              _hover={{ color: labelColor }}
               _active={{ bg: "transparent" }}
               _focus={{ boxShadow: "none" }}
             />
           </PopoverTrigger>
           <PopoverContent
-            bg="gray.700" // ← één tint lichter dan de box
+            bg={popoverBg}
             border="1px solid"
-            borderColor="whiteAlpha.300"
+            borderColor={popoverBorder}
             backdropFilter="blur(6px)"
-            color="gray.100"
+            color={popoverText}
             p={3}
             maxW="260px"
           >
-            <PopoverArrow bg="gray.800" borderColor="whiteAlpha.300" />
+            <PopoverArrow bg={arrowBg} borderColor={popoverBorder} />
             <PopoverBody fontSize="sm">{info}</PopoverBody>
           </PopoverContent>
         </Popover>

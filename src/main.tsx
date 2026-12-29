@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import App from "./App";
+import { ColorModeSync } from "./components/ui/ColorModeSync";
 import theme from "./theme";
 import { BrowserRouter } from "react-router-dom";
 import { UserContext } from "./context/UserContext";
@@ -23,6 +24,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ChakraProvider theme={theme}>
       <ColorModeScript initialColorMode={theme.config.initialColorMode} />
+      <ColorModeSync />
 
       {/* ⭐ Neon provider hier */}
       <NeonThemeProvider>

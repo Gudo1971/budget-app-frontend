@@ -42,6 +42,10 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
     theme.colors.dark.textMuted,
   );
   const tooltipBg = useColorModeValue("gray.800", "black");
+  const discBg = useColorModeValue("transparent", "rgba(20,20,20,0.35)");
+  const legendBg = useColorModeValue("white", "rgba(20,20,20,0.6)");
+  const legendBorder = useColorModeValue("gray.200", "whiteAlpha.100");
+  const legendText = useColorModeValue("gray.800", "white");
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -112,7 +116,7 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
               h="140px"
               borderRadius="full"
               overflow="hidden"
-              bg="rgba(20,20,20,0.35)"
+              bg={discBg}
               backdropFilter="blur(6px)"
             >
               <svg width="140" height="140">
@@ -266,8 +270,9 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
                     px={2}
                     py={1}
                     borderRadius="md"
-                    bg="rgba(20,20,20,0.6)"
-                    border="1px solid rgba(255,255,255,0.05)"
+                    bg={legendBg}
+                    border="1px solid"
+                    borderColor={legendBorder}
                     cursor={item.category_id === -1 ? "default" : "pointer"}
                     onMouseEnter={() => setHovered(item.name)}
                     onMouseLeave={() => setHovered(null)}
@@ -302,7 +307,7 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
                               : "none"
                         }
                       />
-                      <Text fontSize="xs" fontWeight="600" color="white">
+                      <Text fontSize="xs" fontWeight="600" color={legendText}>
                         {item.name === "Over" ? t("chart.unspent") : categoryName(item.name)}
                       </Text>
                     </HStack>

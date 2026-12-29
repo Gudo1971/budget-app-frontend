@@ -300,10 +300,14 @@ export default function DashboardPage() {
     amount: formatNumber(dailyAllowance, 0),
   });
 
-  const weeklyInsight = translate("dashboard.weeklyInsight", {
-    weeks: weeksRemainingRounded,
-    amount: formatNumber(weeklyAllowance, 0),
-  });
+  // With a week or less left, a weekly amount would exceed what remains.
+  const weeklyInsight =
+    remainingDays > 7
+      ? translate("dashboard.weeklyInsight", {
+          weeks: weeksRemainingRounded,
+          amount: formatNumber(weeklyAllowance, 0),
+        })
+      : "";
 
   const spentPercentage = budget > 0 ? (totalExpenses / budget) * 100 : 0;
   const remainingPercentage = 100 - spentPercentage;

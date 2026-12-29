@@ -1,4 +1,4 @@
-import { VStack, Box, Text } from "@chakra-ui/react";
+import { VStack, Box, Text, useColorModeValue } from "@chakra-ui/react";
 import { CardWrapper } from "../../../components/ui/CardWrapper";
 import { DonutChart } from "../../../components/charts/DonutChart";
 import { SectionHeader } from "../../../components/ui/SectionHeader";
@@ -33,6 +33,12 @@ export const TransactionAnalysisCard = (
     daysPassed,
     daysInPeriod,
   } = props;
+  const panelBg = useColorModeValue("gray.50", "gray.900");
+  const panelBorder = useColorModeValue("gray.200", "whiteAlpha.200");
+  const textColor = useColorModeValue("gray.700", "gray.300");
+  const mutedColor = useColorModeValue("gray.600", "gray.400");
+  const trackBg = useColorModeValue("gray.200", "gray.700");
+
   const expensesByCategory = new Map<
     number | null,
     { name: string; value: number; category_id: number | null }
@@ -80,14 +86,14 @@ export const TransactionAnalysisCard = (
 
         <Box
           w="full"
-          bg="gray.900"
+          bg={panelBg}
           borderRadius="md"
           px={4}
           py={3}
           border="1px solid"
-          borderColor="whiteAlpha.200"
+          borderColor={panelBorder}
         >
-          <Text fontSize="sm" color="gray.300" mb={3}>
+          <Text fontSize="sm" color={textColor} mb={3}>
             {insight}
           </Text>
 
@@ -101,14 +107,14 @@ export const TransactionAnalysisCard = (
           </Box>
 
           <Box mt={5}>
-            <Text fontSize="sm" color="gray.400" mb={1}>
+            <Text fontSize="sm" color={mutedColor} mb={1}>
               {t("dashboard.budgetProgress")}
             </Text>
 
             <Box
               w="full"
               h="10px"
-              bg="gray.700"
+              bg={trackBg}
               borderRadius="full"
               overflow="hidden"
             >
@@ -126,7 +132,7 @@ export const TransactionAnalysisCard = (
               />
             </Box>
 
-            <Text fontSize="xs" color="gray.400" mt={1}>
+            <Text fontSize="xs" color={mutedColor} mt={1}>
               {t("dashboard.spentOfBudget", {
                 spent: formatNumber(spent),
                 budget: formatNumber(budget),
