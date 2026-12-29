@@ -13,6 +13,7 @@ import { ReceiptViewerModal } from "@/components/receiptViewer/ReceiptViewerModa
 
 import { updateTransactionCategory } from "@/lib/api/transactions";
 import { apiDelete, apiPost } from "@/lib/api/api";
+import { t as translate } from "@/i18n/i18n";
 
 export function TransactionsList({
   items,
@@ -106,14 +107,14 @@ export function TransactionsList({
 
     const warnings: string[] = [];
     if (!result.merchantMemoryUpdated) {
-      warnings.push("De winkelvoorkeur kon niet worden onthouden.");
+      warnings.push(translate("tx.merchantNotRemembered"));
     }
     if (!refreshed || dashboardRefreshFailed) {
-      warnings.push("Ververs de pagina om de bijgewerkte gegevens te zien.");
+      warnings.push(translate("common.refreshPage"));
     }
 
     toast({
-      title: "Categorie opgeslagen",
+      title: translate("tx.categorySaved"),
       description: warnings.length ? warnings.join(" ") : undefined,
       status: warnings.length ? "warning" : "success",
       duration: 5000,

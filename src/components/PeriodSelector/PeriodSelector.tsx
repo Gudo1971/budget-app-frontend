@@ -22,6 +22,7 @@ import { FunnelSettingsIcon } from "../funnel-settings/FunnelSettingsIcon";
 
 import { useDateFilter } from "@/context/DateFilterContext";
 import { useNavigate } from "react-router-dom";
+import { t, monthName } from "@/i18n/i18n";
 
 export function PeriodSelector() {
   const { range, mode, setRange } = useDateFilter();
@@ -113,8 +114,8 @@ export function PeriodSelector() {
               color={mode === "year" ? activeText : undefined}
             >
               {multiYears.length > 0
-                ? `Jaren: ${multiYears.join(", ")}`
-                : `Jaar: ${selectedYear}`}
+                ? `${t("period.years")}: ${multiYears.join(", ")}`
+                : `${t("period.year")}: ${selectedYear}`}
             </Flex>
 
             <Box
@@ -179,8 +180,8 @@ export function PeriodSelector() {
               color={mode === "month" ? activeText : undefined}
             >
               {multiMonths.length > 0
-                ? `Maanden: ${multiMonths.join(", ")}`
-                : `Maand: ${selectedMonth}`}
+                ? `${t("period.months")}: ${multiMonths.map((m) => monthName(Number(m), "short")).join(", ")}`
+                : `${t("period.month")}: ${monthName(selectedMonth)}`}
             </Flex>
 
             <Box

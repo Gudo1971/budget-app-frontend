@@ -9,6 +9,7 @@ import {
   IconButton,
 } from "@chakra-ui/react";
 import { ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
+import { categoryName } from "@/i18n/names";
 import { useNavigate } from "react-router-dom";
 
 import type {
@@ -18,6 +19,7 @@ import type {
 
 import { TransactionItem } from "./TransactionItem";
 import { FiTrendingUp } from "react-icons/fi";
+import { t, formatNumber } from "@/i18n/i18n";
 
 interface CategoryListProps {
   grouped: GroupedCategory[];
@@ -56,7 +58,7 @@ export function CategoryList({
 }: CategoryListProps) {
   const navigate = useNavigate();
   if (loading || transactionsLoading) {
-    return <Text color="gray.400">Laden…</Text>;
+    return <Text color="gray.400">{t("common.loading")}</Text>;
   }
 
   return (
@@ -85,12 +87,12 @@ export function CategoryList({
                 {/* Naam + grafiek-icoon */}
                 <HStack justify="space-between" align="center" w="full">
                   <Text fontWeight="bold" fontSize="lg" color={neon}>
-                    {item.category?.emoji} {item.category?.name}
+                    {item.category?.emoji} {categoryName(item.category?.name)}
                   </Text>
 
                   {/* 📈 GRAFIEK-ICOON */}
                   <IconButton
-                    aria-label="show category graph"
+                    aria-label={t("budget.showCategoryGraph")}
                     icon={<FiTrendingUp size={8} />} // ⭐ icoon zelf kleiner
                     variant="ghost"
                     color="cyan.300"
@@ -116,22 +118,22 @@ export function CategoryList({
                 {/* Budget / Spent / Over */}
                 <HStack spacing={6} mt={1}>
                   <Text fontSize="sm" color="gray.400">
-                    Budget: € {item.amount.toFixed(2)}
+                    Budget: € {formatNumber(item.amount)}
                   </Text>
 
                   <Text fontSize="sm" color="gray.400">
-                    Spent: € {item.spent.toFixed(2)}
+                    {t("common.spent")}: € {formatNumber(item.spent)}
                   </Text>
 
                   <Text fontSize="sm" color={spentColor}>
-                    Over: € {item.remaining.toFixed(2)}
+                    {t("common.left")}: € {formatNumber(item.remaining)}
                   </Text>
                 </HStack>
               </Box>
 
               {/* COLLAPSE TOGGLE */}
               <IconButton
-                aria-label="toggle category"
+                aria-label={t("budget.toggleCategory")}
                 icon={isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
                 size="sm"
                 variant="ghost"

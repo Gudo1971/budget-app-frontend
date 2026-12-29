@@ -11,6 +11,8 @@ import {
 } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 import { apiHealthCheck } from "@/lib/api/api";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
+import { useI18n } from "@/i18n/useI18n";
 
 const MAX_WAIT_SECONDS = 90;
 const HEALTH_CHECK_INTERVAL_MS = 5000;
@@ -32,6 +34,7 @@ function Feature({ title, description }: FeatureProps) {
 }
 
 export default function LandingPage() {
+  const { t } = useI18n();
   const [timeLeft, setTimeLeft] = useState(MAX_WAIT_SECONDS);
   const [isReady, setIsReady] = useState(false);
 
@@ -89,12 +92,21 @@ export default function LandingPage() {
   }, [isReady]);
 
   return (
-    <Box bg="gray.50" _dark={{ bg: "gray.900" }} minH="100vh" py={20}>
+    <Box
+      bg="gray.50"
+      _dark={{ bg: "gray.900" }}
+      minH="100vh"
+      py={20}
+      position="relative"
+    >
+      <Box position="absolute" top={4} right={4}>
+        <LanguageToggle />
+      </Box>
       <Container maxW="6xl">
         {/* HERO */}
         <VStack spacing={6} textAlign="center">
           <Heading fontSize={{ base: "3xl", md: "5xl" }}>
-            Budget App Under Development
+            {t("landing.title")}
           </Heading>
 
           <Text
@@ -102,12 +114,12 @@ export default function LandingPage() {
             color="gray.600"
             _dark={{ color: "gray.300" }}
           >
-            Een moderne, snelle en slimme manier om je geld te beheren.
+            {t("landing.tagline")}
           </Text>
 
           <Image
             src="https://res.cloudinary.com/dkpp5c90a/image/upload/v1782046414/cwtvubti3qsvxkubmvgn.png"
-            alt="Under Development"
+            alt={t("landing.imageAlt")}
             maxW="650px"
             borderRadius="lg"
             boxShadow="xl"
@@ -122,11 +134,13 @@ export default function LandingPage() {
             cursor={isReady ? "pointer" : "not-allowed"}
             pointerEvents={isReady ? "auto" : "none"}
           >
-            {isReady ? "Start de app" : `Backend opwarmen... ${timeLeft}s`}
+            {isReady
+              ? t("landing.start")
+              : t("landing.warmingUp", { seconds: timeLeft })}
           </Button>
 
           <Text fontSize="sm" color="gray.500" _dark={{ color: "gray.400" }}>
-            De volledige versie wordt actief ontwikkeld.{" "}
+            {t("landing.inDevelopment")}{" "}
             <RouterLink
               to="/changelog"
               style={{
@@ -136,7 +150,7 @@ export default function LandingPage() {
                 fontWeight: 600,
               }}
             >
-              Bekijk de laatste updates →
+              {t("landing.latestUpdates")}
             </RouterLink>
           </Text>
         </VStack>
@@ -151,34 +165,33 @@ export default function LandingPage() {
           alignItems="start"
         >
           <Feature
-            title="Slim overzicht"
-            description="Automatische berekeningen, rollover en inzicht in je maandbudget."
+            title={t("landing.overviewTitle")}
+            description={t("landing.overviewText")}
           />
           <Feature
-            title="Transacties beheren"
-            description="Snelle invoer, categorieën en duidelijke filtering."
+            title={t("landing.transactionsTitle")}
+            description={t("landing.transactionsText")}
           />
           <Feature
-            title="Maandfilters"
-            description="Period filtering met collapsible UI en progress bars."
+            title={t("landing.filtersTitle")}
+            description={t("landing.filtersText")}
           />
           <Feature
-            title="Privacy-vriendelijk"
-            description="Geen tracking. Jouw data blijft van jou."
+            title={t("landing.privacyTitle")}
+            description={t("landing.privacyText")}
           />
         </SimpleGrid>
 
         {/* ROADMAP */}
         <Box mt={20} textAlign="center">
-          <Heading size="lg">Development Roadmap</Heading>
+          <Heading size="lg">{t("landing.roadmap")}</Heading>
           <Text
             mt={4}
             color="gray.600"
             _dark={{ color: "gray.300" }}
             fontSize="md"
           >
-            Backend API 80% • UI Components 60% • Database Model 100% •
-            Filtering Engine 40%
+            {t("landing.roadmapText")}
           </Text>
         </Box>
 
@@ -189,7 +202,7 @@ export default function LandingPage() {
           color="gray.500"
           _dark={{ color: "gray.400" }}
         >
-          <Text>© 2026 Budget App Gemaakt door Gudo</Text>
+          <Text>{t("landing.footer")}</Text>
         </Box>
       </Container>
     </Box>

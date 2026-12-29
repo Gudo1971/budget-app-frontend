@@ -5,7 +5,7 @@ export const changelog = [
     date: "2026-12-24",
     type: "improvement",
     description:
-      "De applicatie controleert automatisch of de backend berijkbaar is en toont passende meldingen.",
+      "De applicatie controleert automatisch of de backend bereikbaar is en toont passende meldingen.",
   },
   {
     id: 2,

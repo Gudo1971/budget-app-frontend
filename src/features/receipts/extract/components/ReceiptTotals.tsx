@@ -1,11 +1,12 @@
 import { VStack, HStack, Text } from "@chakra-ui/react";
 import { ExtractedReceipt } from "../types/extractTypes";
+import { t, formatNumber } from "@/i18n/i18n";
 
 export function ReceiptTotals({ r }: { r: ExtractedReceipt }) {
   const fields = [
-    ["subtotal", "Subtotaal"],
-    ["tax", "BTW"],
-    ["total", "Totaal"],
+    ["subtotal", t("receipt.subtotal")],
+    ["tax", t("receipt.tax")],
+    ["total", t("receipt.total")],
   ];
 
   return (
@@ -15,7 +16,7 @@ export function ReceiptTotals({ r }: { r: ExtractedReceipt }) {
           <HStack key={key} justify="space-between">
             <Text>{label}</Text>
             <Text>
-              {r[key]} {r.currency}
+              {formatNumber(r[key])} {r.currency}
             </Text>
           </HStack>
         ) : null

@@ -13,6 +13,7 @@ import {
   HStack,
 } from "@chakra-ui/react";
 import Papa from "papaparse";
+import { t } from "@/i18n/i18n";
 
 export function CSVUploader({
   onData,
@@ -33,7 +34,7 @@ export function CSVUploader({
     if (!selected) return;
 
     if (!selected.name.endsWith(".csv")) {
-      setError("Geen geldige CSV");
+      setError(t("import.invalidCsv"));
       setFile(null);
       return;
     }
@@ -48,7 +49,7 @@ export function CSVUploader({
     setLoading(true);
 
     const toastId = toast({
-      title: "CSV wordt verwerkt…",
+      title: t("import.processing", { type: "CSV" }),
       status: "loading",
       duration: null,
     });
@@ -58,7 +59,7 @@ export function CSVUploader({
       skipEmptyLines: true,
       complete: (result) => {
         toast.update(toastId, {
-          title: "CSV geladen",
+          title: t("import.loaded", { type: "CSV" }),
           status: "success",
           duration: 1500,
         });
@@ -70,13 +71,13 @@ export function CSVUploader({
       },
       error: () => {
         toast.update(toastId, {
-          title: "CSV kon niet worden gelezen",
+          title: t("import.readFailed", { type: "CSV" }),
           status: "error",
           duration: 3000,
         });
 
         setLoading(false);
-        setError("CSV kon niet worden gelezen");
+        setError(t("import.readFailed", { type: "CSV" }));
       },
     });
   }
@@ -97,12 +98,12 @@ export function CSVUploader({
         onClick={() => inputRef.current?.click()}
         isDisabled={loading || isDisabled}
       >
-        Selecteer een CSV
+        {t("import.select", { type: "CSV" })}
       </Button>
 
       {file && (
         <Text fontSize="sm" color="gray.600">
-          Geselecteerd: {file.name}
+          {t("import.selected")}: {file.name}
         </Text>
       )}
 
@@ -115,10 +116,10 @@ export function CSVUploader({
           {loading ? (
             <HStack>
               <Spinner size="sm" />
-              <Text>Bezig…</Text>
+              <Text>{t("common.busy")}</Text>
             </HStack>
           ) : (
-            "CSV inladen"
+            t("import.load", { type: "CSV" })
           )}
         </Button>
       )}

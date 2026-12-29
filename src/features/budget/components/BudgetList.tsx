@@ -7,6 +7,7 @@ import {
 } from "@chakra-ui/react";
 
 import type { Budget } from "../types/Budget";
+import { categoryName } from "@/i18n/names";
 import type { SubBudget } from "../types/SubBudget";
 
 import { useNeonColor } from "@/hooks/useNeonColor";
@@ -34,10 +35,10 @@ export function BudgetList({ budget, subBudgets, loading }: BudgetListProps) {
         const existing = acc.find((s) => s.color === sb.category_color);
         if (existing) {
           existing.amount += sb.amount;
-          existing.label += `, ${sb.category_name}`;
+          existing.label += `, ${categoryName(sb.category_name)}`;
         } else {
           acc.push({
-            label: sb.category_name,
+            label: categoryName(sb.category_name),
             amount: sb.amount,
             color: sb.category_color ?? "#666",
           });

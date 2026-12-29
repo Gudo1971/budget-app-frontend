@@ -1,3 +1,6 @@
+import { t, formatNumber } from "@/i18n/i18n";
+import { categoryName } from "@/i18n/names";
+
 export function calculateRealisticStress({
   budget,
   spent,
@@ -32,7 +35,7 @@ export function analyzeCategories(
   sortedCategories: [string, number][] | undefined
 ) {
   if (!Array.isArray(sortedCategories) || sortedCategories.length === 0) {
-    return "Je uitgaven zijn nog niet duidelijk verdeeld over categorieën.";
+    return t("insights.noCategories");
   }
 
   const filtered = sortedCategories.filter(
@@ -42,24 +45,23 @@ export function analyzeCategories(
   const [topCategory, topAmount] = filtered[0] ?? ["onbekend", 0];
 
   if (topCategory === "onbekend") {
-    return "Je uitgaven zijn nog niet duidelijk verdeeld over categorieën.";
+    return t("insights.noCategories");
   }
 
+  const amount = formatNumber(topAmount, 0);
+
   if (topCategory.toLowerCase() === "huur") {
-    return `Je grootste uitgave is huur (€${topAmount.toFixed(
-      0
-    )}). Dat is normaal, omdat vaste lasten meestal het grootste deel van het budget vormen.`;
+    return t("insights.topRent", { amount });
   }
 
   if (topCategory.toLowerCase() === "boodschappen") {
-    return `Boodschappen zijn je grootste variabele uitgave (€${topAmount.toFixed(
-      0
-    )}). Dat ligt meestal in lijn met een normaal maandbudget.`;
+    return t("insights.topGroceries", { amount });
   }
 
-  return `Je grootste uitgavecategorie is ${topCategory.toLowerCase()} (€${topAmount.toFixed(
-    0
-  )}).`;
+  return t("insights.topCategory", {
+    category: categoryName(topCategory).toLowerCase(),
+    amount,
+  });
 }
 
 // ⭐ Spending-curve analyse
@@ -78,14 +80,14 @@ export function analyzeSpendingCurve({
   const expectedSpent = dailyBudget * daysPassed;
 
   if (spent < expectedSpent * 0.9) {
-    return "Je ligt voor op schema. Je hebt minder uitgegeven dan gemiddeld voor dit moment in de maand.";
+    return t("insights.ahead");
   }
 
   if (spent > expectedSpent * 1.1) {
-    return "Je ligt iets achter op schema. Je hebt meer uitgegeven dan gemiddeld voor dit moment in de maand.";
+    return t("insights.behind");
   }
 
-  return "Je uitgaven lopen ongeveer gelijk met het verwachte tempo.";
+  return t("insights.onPace");
 }
 
 // ⭐ Hoofd-insight (premium)

@@ -1,6 +1,7 @@
 // src/features/budget/components/SubBudgetHeader.tsx
 import { Box, Flex, Text, IconButton } from "@chakra-ui/react";
 import { ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
+import { categoryName } from "@/i18n/names";
 
 interface SubBudgetHeaderProps {
   sb: any;
@@ -43,7 +44,7 @@ export function SubBudgetHeader({
     >
       <Flex direction="column">
         <Text fontWeight="bold" color="white">
-          {sb.category_name}
+          {categoryName(sb.category_name)}
         </Text>
         <Text fontSize="sm" color="gray.400">
           €{sb.amount?.toFixed(2) ?? "0.00"}

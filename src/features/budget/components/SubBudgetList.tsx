@@ -15,6 +15,7 @@ import {
 import { SubBudget } from "../types/SubBudget";
 import { useCategories } from "../../categories/hooks/useCategories";
 import { SubBudgetItem } from "./SubBudgetItem";
+import { t } from "@/i18n/i18n";
 
 type Props = {
   data: SubBudget[];
@@ -57,17 +58,17 @@ export function SubBudgetList({
       <VStack align="stretch" spacing={3} mt={4}>
         <HStack justify="space-between">
           <Text fontSize="sm" fontWeight="bold" color="gray.200">
-            Sub‑budgetten
+            {t("budget.subBudgets")}
           </Text>
 
           <Button size="xs" colorScheme="purple" onClick={onAdd}>
-            + Toevoegen
+            + {t("common.add")}
           </Button>
         </HStack>
 
         {data.length === 0 && (
           <Text fontSize="xs" color="gray.500">
-            Nog geen sub‑budgetten ingesteld.
+            {t("budget.allocation.noSubBudgets")}
           </Text>
         )}
 
@@ -91,19 +92,18 @@ export function SubBudgetList({
         <AlertDialogOverlay>
           <AlertDialogContent bg="gray.800" border="1px solid #333">
             <AlertDialogHeader fontSize="lg" fontWeight="bold" color="gray.100">
-              Sub‑budget verwijderen?
+              {t("budget.deleteSubBudgetTitle")}
             </AlertDialogHeader>
 
             <AlertDialogBody color="gray.300">
-              Als je dit sub‑budget verwijdert, worden alle transacties
-              automatisch verplaatst naar <strong>Overig</strong>.
+              {t("budget.deleteSubBudgetText")}
               <br />
-              Weet je zeker dat je wilt doorgaan?
+              {t("budget.areYouSure")}
             </AlertDialogBody>
 
             <AlertDialogFooter>
               <Button ref={cancelRef} onClick={() => setDeleteId(null)}>
-                Annuleren
+                {t("common.cancel")}
               </Button>
               <Button
                 colorScheme="red"
@@ -111,7 +111,7 @@ export function SubBudgetList({
                 isLoading={loading}
                 onClick={handleConfirmDelete}
               >
-                a Verwijderen
+                {t("common.delete")}
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>

@@ -16,6 +16,7 @@ import {
 import { useState, useEffect } from "react";
 
 import { distributeRemaining } from "@/features/budget/api/budgetApi";
+import { t, formatNumber } from "@/i18n/i18n";
 
 interface Props {
   isOpen: boolean;
@@ -58,24 +59,24 @@ export function DistributeModal({
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalOverlay />
       <ModalContent bg={bg} border="1px solid" borderColor={border}>
-        <ModalHeader>Verdeel het resterende bedrag</ModalHeader>
+        <ModalHeader>{t("budget.distributeTitle")}</ModalHeader>
         <ModalCloseButton />
 
         <ModalBody>
           <VStack align="stretch" spacing={4}>
             <Box>
               <Box fontSize="sm" color="gray.400">
-                Totaal over
+                {t("budget.totalLeft")}
               </Box>
               <Box fontSize="2xl" fontWeight="bold">
-                € {remaining.toFixed(2)}
+                € {formatNumber(remaining)}
               </Box>
             </Box>
 
             {/* Automatisch berekend */}
             <Box>
               <Box fontSize="sm" color="gray.400">
-                Meenemen naar volgende maand
+                {t("common.carryOver")}
               </Box>
               <NumberInput value={rolloverAmount} precision={2} isReadOnly>
                 <NumberInputField />
@@ -85,7 +86,7 @@ export function DistributeModal({
             {/* Enige invoerveld */}
             <Box>
               <Box fontSize="sm" color="gray.400">
-                Sparen
+                {t("common.save_money")}
               </Box>
               <NumberInput
                 value={savingsAmount}
@@ -104,8 +105,7 @@ export function DistributeModal({
 
             {isInvalid && (
               <Box fontSize="sm" color="red.300">
-                Ongeldig bedrag. Het moet tussen 0 en € {remaining.toFixed(2)}{" "}
-                liggen.
+                {t("budget.invalidAmount", { max: formatNumber(remaining) })}
               </Box>
             )}
           </VStack>
@@ -113,31 +113,39 @@ export function DistributeModal({
 
         <ModalFooter>
           <Button variant="ghost" mr={3} onClick={onClose}>
-            Annuleren
+            {t("common.cancel")}
           </Button>
 
           <Button
             colorScheme="cyan"
             isDisabled={isInvalid}
             onClick={async () => {
-              await distributeRemaining(`${year}-${month?.padStart(2, "0")}`, {
-                rollover: rolloverAmount,
-                savings: savingsAmount,
-              });
-
+              try {
+                await distributeRemaining(
+                  `${year}-${month?.padStart(2, "0")}`,
+                  { rollover: rolloverAmount, savings: savingsAmount },
+                );
+              } catch (err) {
+                toast({
+                  title: t("budget.distributeFailed"),
+                  description: err instanceof Error ? err.message : String(err),
+                  status: "error",
+                });
+                return;
+              }
               await refreshBudget();
               onClose();
 
               toast({
-                title: "Verdeling opgeslagen",
-                description: `Rollover: €${rolloverAmount.toFixed(
-                  2,
-                )}, Sparen: €${savingsAmount.toFixed(2)}`,
+                title: t("budget.distributeSaved"),
+                description: `Rollover: €${formatNumber(
+                  rolloverAmount,
+                )}, ${t("common.save_money")}: €${formatNumber(savingsAmount)}`,
                 status: "success",
               });
             }}
           >
-            Opslaan
+            {t("common.save")}
           </Button>
         </ModalFooter>
       </ModalContent>

@@ -10,6 +10,7 @@ import { FunnelSettingsIcon } from "../../funnel-settings/FunnelSettingsIcon";
 
 import type { WeekInfo } from "@/shared/types/period";
 import type { WeekListProps } from "../types/periodSelector";
+import { t } from "@/i18n/i18n";
 
 // TEMP: placeholder weeks until dateRanges.ts is ready
 function getPlaceholderWeeks(year: number, month: number): WeekInfo[] {
@@ -67,7 +68,7 @@ export function WeekList({
                   isSelected ? "bold" : isMulti ? "semibold" : "normal"
                 }
               >
-                Week {week.weekNumber}
+                {t("period.week")} {week.weekNumber}
               </Text>
               <Text fontSize="sm" opacity={0.8}>
                 {week.from} – {week.to}
@@ -75,7 +76,7 @@ export function WeekList({
             </Box>
 
             <IconButton
-              aria-label="Filter days"
+              aria-label={t("period.filterDays")}
               icon={<FunnelSettingsIcon />}
               size="sm"
               variant="ghost"

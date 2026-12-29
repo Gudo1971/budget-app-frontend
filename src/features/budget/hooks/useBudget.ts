@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { getBudget } from "../api/budgetApi";
 import type { Budget } from "../types/Budget";
+import { t } from "@/i18n/i18n";
 
 export function useBudget(month: string) {
   const [budget, setBudget] = useState<Budget | null>(null);
@@ -15,7 +16,7 @@ export function useBudget(month: string) {
       const res = await getBudget(month); // ⭐ res is Budget | null
       setBudget(res);
     } catch (err: any) {
-      setError(err.message ?? "Kon budget niet laden");
+      setError(err.message ?? t("budget.loadBudgetFailed"));
       setBudget(null);
     } finally {
       setLoading(false);

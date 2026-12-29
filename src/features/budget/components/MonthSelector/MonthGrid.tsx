@@ -1,4 +1,5 @@
 import { Box, SimpleGrid, Button } from "@chakra-ui/react";
+import { monthName } from "@/i18n/i18n";
 
 export interface MonthGridProps {
   selectedYear: number;
@@ -6,20 +7,7 @@ export interface MonthGridProps {
   onSelect: (year: number, month: number) => void;
 }
 
-const months = [
-  "JAN",
-  "FEB",
-  "MAR",
-  "APR",
-  "MAY",
-  "JUN",
-  "JUL",
-  "AUG",
-  "SEP",
-  "OCT",
-  "NOV",
-  "DEC",
-];
+const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
 
 export function MonthGrid({
@@ -43,14 +31,14 @@ export function MonthGrid({
       </SimpleGrid>
 
       <SimpleGrid columns={12} spacing={2}>
-        {months.map((m, i) => (
+        {months.map((m) => (
           <Button
             key={m}
             size="sm"
-            variant={i + 1 === selectedMonth ? "solid" : "outline"}
-            onClick={() => onSelect(selectedYear, i + 1)}
+            variant={m === selectedMonth ? "solid" : "outline"}
+            onClick={() => onSelect(selectedYear, m)}
           >
-            {m}
+            {monthName(m, "short").toUpperCase()}
           </Button>
         ))}
       </SimpleGrid>

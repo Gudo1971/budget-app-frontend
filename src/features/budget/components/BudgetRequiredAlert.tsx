@@ -9,6 +9,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useRef } from "react";
+import { t } from "@/i18n/i18n";
 
 type Props = {
   isOpen: boolean;
@@ -34,14 +35,11 @@ export function BudgetRequiredAlert({ isOpen, onClose, onFocusBudget }: Props) {
         boxShadow="0 0 30px rgba(255,0,0,0.4)"
       >
         <AlertDialogHeader fontSize="lg" fontWeight="bold" color="red.300">
-          Totaalbudget vereist
+          {t("budget.totalRequired")}
         </AlertDialogHeader>
 
         <AlertDialogBody>
-          <Text color="gray.300">
-            Je totaalbudget kan niet 0 zijn. Vul een bedrag in voordat je deze
-            pagina verlaat.
-          </Text>
+          <Text color="gray.300">{t("budget.totalRequiredText")}</Text>
         </AlertDialogBody>
 
         <AlertDialogFooter gap={3}>
@@ -51,7 +49,7 @@ export function BudgetRequiredAlert({ isOpen, onClose, onFocusBudget }: Props) {
             variant="ghost"
             color="gray.400"
           >
-            Annuleren
+            {t("common.cancel")}
           </Button>
 
           <Button
@@ -60,7 +58,7 @@ export function BudgetRequiredAlert({ isOpen, onClose, onFocusBudget }: Props) {
             _hover={{ bg: "red.500" }}
             onClick={onFocusBudget}
           >
-            Budget invullen
+            {t("budget.enterBudget")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

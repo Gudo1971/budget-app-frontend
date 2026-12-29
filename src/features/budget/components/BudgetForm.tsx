@@ -18,10 +18,12 @@ import { useBudget } from "../hooks/useBudget";
 import { FiSettings } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useNeonColor } from "@/hooks/useNeonColor";
+import { t, getLocale, formatNumber } from "@/i18n/i18n";
 
 type BudgetFormProps = {
   month: string;
   suggested: number | null;
+  suggestionNote?: string;
   message: string;
   onUpdated: () => void | Promise<void>;
   isSaved: boolean;
@@ -34,6 +36,7 @@ type BudgetFormProps = {
 export function BudgetForm({
   month,
   suggested,
+  suggestionNote,
   message,
   onUpdated,
   isSaved,
@@ -52,27 +55,44 @@ export function BudgetForm({
     typeof budget.total_budget === "number" &&
     budget.total_budget > 0;
 
-  const originalValue = hasBudget ? budget.total_budget : null;
+  // The input holds the amount set by the user; the rollover comes on top.
+  const rollover = budget?.rollover ?? 0;
+  const setAmount = (total: number) => Number((total - rollover).toFixed(2));
 
-  const initialValue = hasBudget ? budget.total_budget : (suggested ?? 0);
+  const originalValue = hasBudget ? setAmount(budget.total_budget) : null;
+
+  const initialValue = hasBudget
+    ? setAmount(budget.total_budget)
+    : (suggested ?? 0);
 
   const [value, setValue] = useState(initialValue);
   const [loading, setLoading] = useState(false);
 
+  const totalValue = Number((value + rollover).toFixed(2));
+
   // ⭐ remaining wordt altijd dynamisch berekend
-  const localRemaining = Number((value - totalExpenses).toFixed(2));
+  const localRemaining = Number((totalValue - totalExpenses).toFixed(2));
 
   // ⭐ Wanneer budget verandert → update value
   useEffect(() => {
     if (hasBudget) {
-      setValue(budget.total_budget);
+      setValue(setAmount(budget.total_budget));
     } else if (suggested != null) {
       setValue(suggested);
     }
   }, [budget, suggested]);
 
+  const [year, monthNumber] = month.split("-").map(Number);
+  const previousMonthName = new Date(
+    year,
+    monthNumber - 2,
+  ).toLocaleDateString(getLocale(), { month: "long" });
+  const euro = (amount: number) =>
+    amount.toLocaleString(getLocale(), { style: "currency", currency: "EUR" });
+
   const bg = useColorModeValue("rgba(255,255,255,0.06)", "rgba(0,0,0,0.35)");
   const border = useColorModeValue("whiteAlpha.300", "whiteAlpha.200");
+  const inputText = useColorModeValue("gray.800", "white");
   const neon = useNeonColor(month);
 
   // ⭐ Disabled‑logica
@@ -88,19 +108,19 @@ export function BudgetForm({
 
       if (hasBudget) {
         await updateBudget(month, {
-          total_budget: value,
+          total_budget: totalValue,
           remaining: localRemaining,
         });
       } else {
         await saveBudget({
           month,
-          total_budget: value,
+          total_budget: totalValue,
           remaining: localRemaining,
         });
       }
 
       toast({
-        title: "Budget opgeslagen",
+        title: t("budget.saved"),
         status: "success",
         duration: 2000,
       });
@@ -109,7 +129,7 @@ export function BudgetForm({
       await refetch(); // ⭐ nieuwe budgetwaarde ophalen
     } catch (err) {
       toast({
-        title: "Opslaan mislukt",
+        title: t("common.saveFailed"),
         status: "error",
         duration: 2000,
       });
@@ -138,19 +158,20 @@ export function BudgetForm({
         <Flex justify="space-between" align="flex-start" w="100%">
           <VStack align="flex-start" spacing={0} flex="1">
             <Text fontSize="sm" color="gray.400">
-              Stel je maandbudget in
+              {t("budget.setMonthly")}
             </Text>
 
             {suggested !== null && suggested > 0 && !hasBudget && (
               <Text fontSize="xs" color="orange.300" mt={1} lineHeight="1.2">
-                Slim voorstel: €{suggested.toFixed(2)}
+                {t("budget.smartSuggestion")}: €{formatNumber(suggested)}
+                {suggestionNote && <Box as="span" display="block">{suggestionNote}</Box>}
               </Text>
             )}
           </VStack>
 
           <IconButton
             icon={<FiSettings />}
-            aria-label="Instellingen"
+            aria-label={t("common.settings")}
             variant="ghost"
             color="gray.300"
             onClick={() => {
@@ -177,22 +198,37 @@ export function BudgetForm({
         >
           <NumberInputField
             ref={inputRef}
-            placeholder="Bijv. 3000"
+            placeholder={t("budget.amountPlaceholder")}
             fontSize="lg"
             fontWeight="bold"
-            color={hasBudget ? "white" : "gray.400"}
+            color={hasBudget ? inputText : "gray.400"}
             borderColor={hasBudget ? neon.color : "orange.300"}
             _focus={{
               borderColor: neon.color,
               boxShadow: `0 0 15px ${neon.glow}`,
-              color: "white",
+              color: inputText,
             }}
           />
         </NumberInput>
 
+        {rollover > 0 && (
+          <Box fontSize="sm">
+            <Flex justify="space-between" color="gray.500">
+              <Text>
+                {t("budget.rolloverFrom", { month: previousMonthName })}
+              </Text>
+              <Text>+ {euro(rollover)}</Text>
+            </Flex>
+            <Flex justify="space-between" fontWeight="bold">
+              <Text>{t("budget.totalMonthly")}</Text>
+              <Text>{euro(totalValue)}</Text>
+            </Flex>
+          </Box>
+        )}
+
         {!hasBudget && (
           <Text fontSize="xs" color="orange.300">
-            Dit is een voorgesteld bedrag. Sla op om te bevestigen.
+            {t("budget.suggestedAmount")}
           </Text>
         )}
 
@@ -215,7 +251,7 @@ export function BudgetForm({
           }
           transition="0.2s ease"
         >
-          {isUnchanged ? "Geen wijzigingen" : "Opslaan"}
+          {isUnchanged ? t("common.noChanges") : t("common.save")}
         </Button>
       </VStack>
     </Box>

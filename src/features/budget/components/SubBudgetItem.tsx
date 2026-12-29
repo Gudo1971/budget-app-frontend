@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { categoryName } from "@/i18n/names";
 import {
   HStack,
   Text,
@@ -15,6 +16,7 @@ import {
   ChevronUpIcon,
 } from "@chakra-ui/icons";
 import { SubBudget } from "../types/SubBudget";
+import { t, formatNumber } from "@/i18n/i18n";
 
 type Props = {
   item: SubBudget;
@@ -54,11 +56,12 @@ export function SubBudgetItem({
 
           <VStack align="start" spacing={0}>
             <Text fontSize="sm" color="gray.200">
-              {item.category_name}
+              {categoryName(item.category_name)}
             </Text>
 
             <Text fontSize="xs" color="gray.400">
-              €{(item.spent ?? 0).toFixed(2)} uitgegeven • €{item.amount} budget
+              €{formatNumber(item.spent ?? 0)} {t("common.spent").toLowerCase()} •
+              €{formatNumber(item.amount)} {t("common.budget").toLowerCase()}
             </Text>
           </VStack>
         </HStack>
@@ -67,7 +70,7 @@ export function SubBudgetItem({
           <IconButton
             size="xs"
             icon={<EditIcon />}
-            aria-label="edit"
+            aria-label={t("common.edit")}
             onClick={(e) => {
               e.stopPropagation();
               onEdit(item);
@@ -77,7 +80,7 @@ export function SubBudgetItem({
           <IconButton
             size="xs"
             icon={<DeleteIcon />}
-            aria-label="delete"
+            aria-label={t("common.delete")}
             onClick={(e) => {
               e.stopPropagation();
               onDelete(item.id);
@@ -101,7 +104,7 @@ export function SubBudgetItem({
         <VStack align="stretch" spacing={2} mt={3}>
           {item.transactions?.length === 0 && (
             <Text fontSize="xs" color="gray.500">
-              Geen transacties in deze categorie.
+              {t("budget.noTransactionsInCategory")}
             </Text>
           )}
 
@@ -129,7 +132,7 @@ export function SubBudgetItem({
                   </Text>
 
                   <Text fontSize="xs" color="gray.400">
-                    €{tx.amount.toFixed(2)}
+                    €{formatNumber(tx.amount)}
                   </Text>
                 </HStack>
 
@@ -152,13 +155,13 @@ export function SubBudgetItem({
 
                     {/* Categorie */}
                     <Text fontSize="sm" color="gray.300">
-                      {item.category_name}
+                      {categoryName(item.category_name)}
                     </Text>
 
                     {/* Bedrag */}
                     <HStack justify="space-between" align="center">
                       <Text fontSize="lg" fontWeight="bold" color="blue.300">
-                        €{tx.amount.toFixed(2)}
+                        €{formatNumber(tx.amount)}
                       </Text>
 
                       <HStack spacing={3}></HStack>
@@ -171,7 +174,7 @@ export function SubBudgetItem({
                       colorScheme="purple"
                       onClick={() => onMoveTransaction(tx)}
                     >
-                      Verplaats
+                      {t("common.move")}
                     </Button>
                   </VStack>
                 </Collapse>

@@ -1,5 +1,6 @@
 import { Box, useColorModeValue } from "@chakra-ui/react";
 import { FilterPanel } from "./FilterPanel";
+import { t, monthName, dayName } from "@/i18n/i18n";
 
 type Props = {
   multiMode: "year" | "month" | "week" | "day";
@@ -28,24 +29,16 @@ export function MultiSelectOverlay({
         }))
       : multiMode === "month"
         ? Array.from({ length: 12 }, (_, i) => ({
-            label: `Maand ${i + 1}`,
+            label: monthName(i + 1),
             value: i + 1,
           }))
         : multiMode === "week"
           ? Array.from({ length: 52 }, (_, i) => ({
-              label: `Week ${i + 1}`,
+              label: `${t("period.week")} ${i + 1}`,
               value: i + 1,
             }))
           : Array.from({ length: 7 }, (_, i) => ({
-              label: [
-                "Zondag",
-                "Maandag",
-                "Dinsdag",
-                "Woensdag",
-                "Donderdag",
-                "Vrijdag",
-                "Zaterdag",
-              ][i],
+              label: dayName(i),
               value: i,
             }));
 
@@ -71,12 +64,12 @@ export function MultiSelectOverlay({
       <FilterPanel
         title={
           multiMode === "year"
-            ? "Selecteer jaren"
+            ? t("period.selectYears")
             : multiMode === "month"
-              ? "Selecteer maanden"
+              ? t("period.selectMonths")
               : multiMode === "week"
-                ? "Selecteer weken"
-                : `Selecteer dagen ${selectedWeekForDayFilter ? `(Week ${selectedWeekForDayFilter})` : ""}`
+                ? t("period.selectWeeks")
+                : `${t("period.selectDays")} ${selectedWeekForDayFilter ? `(${t("period.week")} ${selectedWeekForDayFilter})` : ""}`
         }
         items={items}
         selected={selectedMultiValues}

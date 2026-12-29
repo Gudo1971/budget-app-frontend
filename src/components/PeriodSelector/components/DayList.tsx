@@ -1,4 +1,5 @@
 import { Box, VStack, Text, useColorModeValue } from "@chakra-ui/react";
+import { dayName } from "@/i18n/i18n";
 
 type DayListProps = {
   weekNumber: number;
@@ -7,15 +8,7 @@ type DayListProps = {
   onSelect: (day: number) => void;
 };
 
-const DAYS = [
-  { day: 0, label: "Zondag" },
-  { day: 1, label: "Maandag" },
-  { day: 2, label: "Dinsdag" },
-  { day: 3, label: "Woensdag" },
-  { day: 4, label: "Donderdag" },
-  { day: 5, label: "Vrijdag" },
-  { day: 6, label: "Zaterdag" },
-];
+const DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 export function DayList({
   weekNumber,
@@ -31,7 +24,7 @@ export function DayList({
 
   return (
     <VStack align="stretch" spacing={1}>
-      {DAYS.map(({ day, label }) => {
+      {DAYS.map((day) => {
         const isSelected = selectedDays.includes(day);
         const isMulti = multiSelected.includes(day);
 
@@ -51,7 +44,7 @@ export function DayList({
             <Text
               fontWeight={isSelected ? "bold" : isMulti ? "semibold" : "normal"}
             >
-              {label}
+              {dayName(day)}
             </Text>
           </Box>
         );

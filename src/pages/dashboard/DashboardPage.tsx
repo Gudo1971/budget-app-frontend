@@ -29,6 +29,8 @@ import { useCategories } from "@/features/categories/hooks/useCategories";
 
 import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryName } from "@/shared/constants/categories";
+import { getLocale, formatNumber, t as translate } from "@/i18n/i18n";
+import { categoryName } from "@/i18n/names";
 
 // --------------------------------------------------
 // ⭐ TYPES
@@ -147,13 +149,13 @@ export default function DashboardPage() {
     return (
       <VStack w="full" align="stretch" gap={4}>
         <Heading size="lg">Dashboard</Heading>
-        <Text role="alert">Transacties konden niet worden geladen.</Text>
+        <Text role="alert">{translate("tx.loadError")}</Text>
         <Button
           alignSelf="start"
           onClick={() => void refetch()}
           isLoading={isFetching}
         >
-          Opnieuw proberen
+          {translate("common.retry")}
         </Button>
       </VStack>
     );
@@ -167,7 +169,7 @@ export default function DashboardPage() {
     return (
       <VStack w="full" align="stretch" gap={4}>
         <Heading size="lg">Dashboard</Heading>
-        <Text role="status">Transacties laden...</Text>
+        <Text role="status">{translate("tx.loading")}</Text>
       </VStack>
     );
   }
@@ -289,24 +291,27 @@ export default function DashboardPage() {
 
   const weeksRemainingRounded = Math.ceil(remainingDays / 7);
 
-  const remainingInsight = `Je hebt nog €${remainingBudget.toFixed(
-    0,
-  )} over voor ${remainingDays} dagen.`;
+  const remainingInsight = translate("dashboard.remainingInsight", {
+    amount: formatNumber(remainingBudget, 0),
+    days: remainingDays,
+  });
 
-  const dailyInsight = `Dat is ongeveer €${dailyAllowance.toFixed(0)} per dag.`;
+  const dailyInsight = translate("dashboard.dailyInsight", {
+    amount: formatNumber(dailyAllowance, 0),
+  });
 
-  const weeklyInsight = `Met nog ${weeksRemainingRounded} weken te gaan komt dat neer op ongeveer €${weeklyAllowance.toFixed(
-    0,
-  )} per week.`;
+  const weeklyInsight = translate("dashboard.weeklyInsight", {
+    weeks: weeksRemainingRounded,
+    amount: formatNumber(weeklyAllowance, 0),
+  });
 
   const spentPercentage = budget > 0 ? (totalExpenses / budget) * 100 : 0;
   const remainingPercentage = 100 - spentPercentage;
 
-  const percentageInsight = `Je hebt ${spentPercentage.toFixed(
-    0,
-  )}% van je budget uitgegeven. Er is nog ${remainingPercentage.toFixed(
-    0,
-  )}% over.`;
+  const percentageInsight = translate("dashboard.percentageInsight", {
+    spent: spentPercentage.toFixed(0),
+    left: remainingPercentage.toFixed(0),
+  });
 
   const stressColorMap = {
     green: colorMode === "light" ? "green.300" : "green.200",
@@ -364,7 +369,7 @@ export default function DashboardPage() {
             {availableMonths.map((ym: string) => {
               const [y, m] = ym.split("-");
               const label = new Date(Number(y), Number(m) - 1).toLocaleString(
-                "nl-NL",
+                getLocale(),
                 { month: "long", year: "numeric" },
               );
 
@@ -377,7 +382,7 @@ export default function DashboardPage() {
           </Select>
 
           <IconButton
-            aria-label="Dashboard instellingen"
+            aria-label={translate("dashboard.settings")}
             icon={<FiSettings />}
             variant="ghost"
             size="sm"
@@ -405,19 +410,21 @@ export default function DashboardPage() {
         onClick={() => navigate("/app/transactions?type=income")}
       >
         <HStack justify="space-between">
-          <Heading size="sm">Inkomen deze maand</Heading>
-          <Text fontWeight="bold">€{income.toFixed(2)}</Text>
+          <Heading size="sm">{translate("dashboard.incomeThisMonth")}</Heading>
+          <Text fontWeight="bold">€{formatNumber(income)}</Text>
         </HStack>
 
         <Text fontSize="xs" color="gray.500" mt={1}>
-          {incomeTransactions.length} inkomens-transacties
+          {translate("dashboard.incomeCount", {
+            count: incomeTransactions.length,
+          })}
         </Text>
 
         <VStack align="stretch" spacing={1} mt={3}>
           {Object.entries(incomeByCategory).map(([cat, amount]) => (
             <HStack key={cat} justify="space-between">
-              <Text fontSize="sm">{cat}</Text>
-              <Text fontSize="sm">€{amount.toFixed(2)}</Text>
+              <Text fontSize="sm">{categoryName(cat)}</Text>
+              <Text fontSize="sm">€{formatNumber(amount)}</Text>
             </HStack>
           ))}
         </VStack>
@@ -471,10 +478,10 @@ export default function DashboardPage() {
           stress={stressPercentage}
           stressLabel={
             stressLevel === "red"
-              ? "Hoog"
+              ? translate("dashboard.stressHigh")
               : stressLevel === "orange"
-                ? "Gemiddeld"
-                : "Laag"
+                ? translate("dashboard.stressMedium")
+                : translate("dashboard.stressLow")
           }
           stressColor={stressColorMap[stressLevel]}
           insight={insight}

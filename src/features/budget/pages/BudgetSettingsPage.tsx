@@ -6,6 +6,7 @@ import { CollapsibleMonthSelector } from "../components/MonthSelector/Collapsibl
 import { Text, VStack } from "@chakra-ui/react";
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { t, monthName } from "@/i18n/i18n";
 
 function monthRange(month: string) {
   const [year, monthNumber] = month.split("-").map(Number);
@@ -52,16 +53,20 @@ export default function BudgetSettingsPage() {
 
   if (hasRouteMonth && !selectedRouteMonth) {
     return (
-      <PageLayout title="Budget-instellingen">
-        <Text role="alert">Ongeldige budgetmaand.</Text>
+      <PageLayout title={t("budget.settingsTitle")}>
+        <Text role="alert">{t("budget.invalidMonth")}</Text>
       </PageLayout>
     );
   }
 
   return (
-    <PageLayout title="Budget-instellingen">
+    <PageLayout title={t("budget.settingsTitle")}>
       <VStack align="stretch" spacing={4}>
-        <Text>Geselecteerde maand: {month}</Text>
+        <Text>
+          {t("budget.selectedMonth")}:{" "}
+          {month &&
+            `${monthName(Number(month.slice(5, 7)))} ${month.slice(0, 4)}`}
+        </Text>
         <CollapsibleMonthSelector
           selectedMonth={month}
           onChange={(newMonth) => {

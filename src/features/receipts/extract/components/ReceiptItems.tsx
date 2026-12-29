@@ -1,5 +1,6 @@
 import { VStack, Box, HStack, Text } from "@chakra-ui/react";
 import { ExtractedItem } from "../types/extractTypes";
+import { t, formatNumber } from "@/i18n/i18n";
 
 export function ReceiptItems({ items }: { items: ExtractedItem[] }) {
   return (
@@ -9,13 +10,13 @@ export function ReceiptItems({ items }: { items: ExtractedItem[] }) {
           <HStack justify="space-between">
             <Text fontWeight="bold">{item.name}</Text>
             <Text>
-              {item.price} × {item.quantity}
+              {formatNumber(item.price)} × {item.quantity}
             </Text>
           </HStack>
 
           {item.category && (
             <Text fontSize="sm" color="gray.400">
-              Categorie: {item.category}
+              {t("transaction.category")}: {item.category}
             </Text>
           )}
 

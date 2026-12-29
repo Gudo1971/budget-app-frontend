@@ -1,4 +1,5 @@
 import type { WeekInfo } from "@/shared/types/period";
+import { monthName } from "@/i18n/i18n";
 
 export type MonthListProps = {
   year: number;
@@ -7,20 +8,15 @@ export type MonthListProps = {
   onSelect: (month: number) => void;
 };
 
-export const MONTHS: { month: number; label: string }[] = [
-  { month: 1, label: "Januari" },
-  { month: 2, label: "Februari" },
-  { month: 3, label: "Maart" },
-  { month: 4, label: "April" },
-  { month: 5, label: "Mei" },
-  { month: 6, label: "Juni" },
-  { month: 7, label: "Juli" },
-  { month: 8, label: "Augustus" },
-  { month: 9, label: "September" },
-  { month: 10, label: "Oktober" },
-  { month: 11, label: "November" },
-  { month: 12, label: "December" },
-];
+export const MONTHS: { month: number; label: string }[] = Array.from(
+  { length: 12 },
+  (_, i) => ({
+    month: i + 1,
+    get label() {
+      return monthName(i + 1);
+    },
+  }),
+);
 export type YearListProps = {
   selectedYear: number;
   multiSelected?: (string | number)[];

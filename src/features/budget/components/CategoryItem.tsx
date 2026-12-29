@@ -2,6 +2,7 @@
 import { Box, Flex, Text, HStack, Collapse, Icon } from "@chakra-ui/react";
 import { FiTrendingUp } from "react-icons/fi";
 import { TransactionList } from "./TransactionList";
+import { categoryName } from "@/i18n/names";
 
 interface CategoryItemProps {
   sb: any;
@@ -43,7 +44,7 @@ export function CategoryItem({
         onClick={() => toggle(sb.category_id)}
       >
         <Text fontWeight="bold" color="gray.200">
-          {sb.category_name}
+          {categoryName(sb.category_name)}
         </Text>
 
         <Icon

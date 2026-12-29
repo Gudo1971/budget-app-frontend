@@ -30,6 +30,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useMemo } from "react";
 import { LanguageToggle } from "../../components/i18n/LanguageToggle";
 import { ColorModeToggle } from "../../components/ui/ColorModeToggle";
+import { t } from "@/i18n/i18n";
 
 export function Header() {
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -113,7 +114,7 @@ export function Header() {
                 cursor: isTransactions ? "default" : "pointer",
               }}
             >
-              Transacties
+              {t("nav.transactions")}
             </Link>
 
             {/* Budgets */}
@@ -126,7 +127,7 @@ export function Header() {
                 cursor: isBudgets ? "default" : "pointer",
               }}
             >
-              Budgets
+              {t("nav.budgets")}
             </Link>
 
             {/* Receipts Dropdown */}
@@ -139,16 +140,16 @@ export function Header() {
                 _hover={{ bg: "transparent", opacity: 0.8 }}
                 fontWeight={isReceipts ? "bold" : "normal"}
               >
-                Bonnen
+                {t("nav.receipts")}
               </MenuButton>
 
               <MenuList bg={surface} borderColor={border}>
                 <MenuItem as={Link} to="/app/receipts">
-                  Overzicht
+                  {t("nav.overview")}
                 </MenuItem>
 
                 <MenuItem as={Link} to="/app/receipts/archive">
-                  Archief
+                  {t("nav.archive")}
                 </MenuItem>
               </MenuList>
             </Menu>
@@ -203,7 +204,7 @@ export function Header() {
                   cursor: isTransactions ? "default" : "pointer",
                 }}
               >
-                Transacties
+                {t("nav.transactions")}
               </Link>
 
               {/* Budgets */}
@@ -217,7 +218,7 @@ export function Header() {
                   cursor: isBudgets ? "default" : "pointer",
                 }}
               >
-                Budgets
+                {t("nav.budgets")}
               </Link>
 
               {/* Bonnen dropdown (mobile) */}
@@ -233,7 +234,7 @@ export function Header() {
                           : "normal"
                       }
                     >
-                      Bonnen
+                      {t("nav.receipts")}
                     </Box>
                     <AccordionIcon />
                   </AccordionButton>
@@ -252,7 +253,7 @@ export function Header() {
                           cursor: isReceiptsOverview ? "default" : "pointer",
                         }}
                       >
-                        Overzicht
+                        {t("nav.overview")}
                       </Link>
 
                       <Link
@@ -267,7 +268,7 @@ export function Header() {
                           cursor: isReceiptsArchive ? "default" : "pointer",
                         }}
                       >
-                        Archief
+                        {t("nav.archive")}
                       </Link>
                     </VStack>
                   </AccordionPanel>

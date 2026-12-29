@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { apiGet } from "../../../../lib/api/api";
+import { responseMessage } from "@/i18n/serverMessages";
 
 type CreateFlowOptions = {
   receiptId: number;
@@ -29,8 +30,7 @@ export function useCreateTransactionFlow() {
     );
 
     if (!res.ok) {
-      const error = await res.text();
-      throw new Error(`Extract failed (${res.status}): ${error}`);
+      throw new Error(await responseMessage(res));
     }
   }
 
@@ -40,7 +40,7 @@ export function useCreateTransactionFlow() {
       return await apiGet<any>(`/receipts/${receiptId}/match`);
     } catch (err) {
       console.error("🔴 Match API error:", err);
-      throw new Error(`Match failed: ${err}`);
+      throw err;
     }
   }
 
@@ -68,8 +68,7 @@ export function useCreateTransactionFlow() {
     });
 
     if (!res.ok) {
-      const error = await res.text();
-      throw new Error(`Create transaction failed (${res.status}): ${error}`);
+      throw new Error(await responseMessage(res));
     }
 
     const result = await res.json();
@@ -97,8 +96,7 @@ export function useCreateTransactionFlow() {
     );
 
     if (!res.ok) {
-      const error = await res.text();
-      throw new Error(`Link failed (${res.status}): ${error}`);
+      throw new Error(await responseMessage(res));
     }
   }
 

@@ -5,17 +5,29 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { BudgetHeader } from "../components/BudgetHeader";
 import { BudgetForm } from "../components/BudgetForm";
 import { BudgetRequiredAlert } from "../components/BudgetRequiredAlert";
+import { SubBudgetOverview } from "../components/allocation/SubBudgetOverview";
 
 import { useBudgetDetailData } from "../hooks/useBudgetDetailData";
 import { useBudgetNavigationGuard } from "../hooks/useBudgetNavigationGuard";
+import { suggestIncome } from "../suggestIncome";
 
+import { useAllTransactions } from "@/hooks/useAllTransactions";
 import { getNeonColor } from "@/hooks/getNeonColor";
+import { t } from "@/i18n/i18n";
 
 export function BudgetDetailPage() {
   const { year, month } = useParams();
   const navigate = useNavigate();
 
   const {
+    budget,
+    loading,
+    categories,
+    categoriesLoading,
+    categoriesError,
+    transactions,
+    transactionsLoading,
+    transactionsError,
     isSaved,
     refreshBudget,
     setIsSaved,
@@ -24,7 +36,14 @@ export function BudgetDetailPage() {
     remaining,
   } = useBudgetDetailData(year, month);
 
-  const neon = getNeonColor(`${year}-${month?.padStart(2, "0")}`);
+  const monthKey = `${year}-${month?.padStart(2, "0")}`;
+  const { data: allTransactions } = useAllTransactions();
+  const historyIncome =
+    !transactionsLoading && totalIncome === 0
+      ? suggestIncome(allTransactions ?? [], monthKey)
+      : null;
+
+  const neon = getNeonColor(monthKey);
 
   const { showModal, setShowModal, focusBudget, requireSave } =
     useBudgetNavigationGuard(isSaved);
@@ -47,7 +66,10 @@ export function BudgetDetailPage() {
 
         <BudgetForm
           month={`${year}-${month?.padStart(2, "0")}`}
-          suggested={totalIncome}
+          suggested={historyIncome ?? totalIncome}
+          suggestionNote={
+            historyIncome ? t("budget.suggestionNote") : undefined
+          }
           message=""
           isSaved={isSaved}
           onRequireSave={requireSave}
@@ -57,6 +79,15 @@ export function BudgetDetailPage() {
           totalExpenses={totalExpenses}
         />
 
+        <SubBudgetOverview
+          month={`${year}-${month?.padStart(2, "0")}`}
+          budget={budget}
+          categories={categories}
+          transactions={transactions}
+          loading={loading || categoriesLoading || transactionsLoading}
+          error={Boolean(categoriesError || transactionsError)}
+        />
+
         <Button
           as={Link}
           to={`/app/budget/insights/${year}/${month}`}
@@ -64,7 +95,7 @@ export function BudgetDetailPage() {
           variant="outline"
           colorScheme="cyan"
         >
-          Uitgavenanalyse
+          {t("budget.spendingAnalysis")}
         </Button>
       </VStack>
     </Box>

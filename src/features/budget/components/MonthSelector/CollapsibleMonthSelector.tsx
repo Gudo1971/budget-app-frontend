@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box, Button, Collapse } from "@chakra-ui/react";
 import { MonthGrid } from "./MonthGrid";
+import { t } from "@/i18n/i18n";
 
 interface Props {
   selectedMonth: string; // "YYYY-MM"
@@ -22,7 +23,7 @@ export function CollapsibleMonthSelector({ selectedMonth, onChange }: Props) {
   return (
     <Box>
       <Button size="sm" variant="outline" onClick={() => setIsOpen(!isOpen)}>
-        Maand wijzigen {isOpen ? "▲" : "▼"}
+        {t("budget.changeMonth")} {isOpen ? "▲" : "▼"}
       </Button>
 
       <Collapse in={isOpen} animateOpacity>

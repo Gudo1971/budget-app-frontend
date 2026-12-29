@@ -2,11 +2,14 @@ import { FiUpload, FiDownload } from "react-icons/fi";
 import { HeaderIconButton } from "../../../components/icons/HeaderIconButton";
 import { UploadPanel } from "../panels/UploadPanel";
 import { DownloadPanel } from "../panels/DownloadPanel";
+import { t } from "@/i18n/i18n";
 
 export const receiptSettingsConfig = [
   {
     key: "upload",
-    label: "Upload bonnen",
+    get label() {
+      return t("import.receipts");
+    },
     preview: UploadPanel,
     actions: ({
       openPreviewFor,
@@ -14,7 +17,7 @@ export const receiptSettingsConfig = [
       openPreviewFor: (key: string) => void;
     }) => (
       <HeaderIconButton
-        label="Upload bonnen"
+        label={t("import.receipts")}
         icon={<FiUpload />}
         onClick={() => {
           openPreviewFor("upload");

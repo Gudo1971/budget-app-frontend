@@ -1,5 +1,6 @@
 import { Box, Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalCloseButton, VStack, Divider } from "@chakra-ui/react";
 
+import { t } from "@/i18n/i18n";
 import { Receipt } from "../../extract/types/extractTypes";
 import { ReceiptTotals } from "./ReceiptTotals";
 import { ReceiptItems } from "./ReceiptItems";
@@ -22,7 +23,7 @@ export function ReceiptExtractModal({
     <Modal isOpen={isOpen} onClose={onClose} size="xl" trapFocus={false}>
       <ModalOverlay />
       <ModalContent bg="gray.800" color="white">
-        <ModalHeader>Bon analyse</ModalHeader>
+        <ModalHeader>{t("receipt.analysis")}</ModalHeader>
         <ModalCloseButton />
 
         <ModalBody p={0}>

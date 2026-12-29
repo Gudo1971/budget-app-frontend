@@ -12,6 +12,8 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
+import { t, formatDate, formatNumber } from "@/i18n/i18n";
+import { merchantName } from "@/i18n/names";
 
 type Props = {
   isOpen: boolean;
@@ -39,24 +41,21 @@ export function DuplicateMatchModal({
     <Modal isOpen={isOpen} onClose={onCancel} isCentered>
       <ModalOverlay />
       <ModalContent bg="gray.800" color="white">
-        <ModalHeader>Mogelijke overeenkomst gevonden</ModalHeader>
+        <ModalHeader>{t("txForm.matchFound")}</ModalHeader>
 
         <ModalBody>
           <VStack align="start" spacing={4}>
-            <Text>
-              We hebben een bestaande transactie gevonden die overeenkomt met
-              deze bon. Wil je deze bon koppelen?
-            </Text>
+            <Text>{t("txForm.matchText")}</Text>
 
             <Divider />
 
             <Box bg="gray.900" p={4} borderRadius="md" w="100%">
               <VStack align="start" spacing={2}>
-                <Text fontWeight="bold">Bestaande transactie:</Text>
-                <Text fontSize="sm">📅 {duplicate.date}</Text>
-                <Text fontSize="sm">🏪 {duplicate.merchant}</Text>
+                <Text fontWeight="bold">{t("txForm.existing")}:</Text>
+                <Text fontSize="sm">📅 {formatDate(duplicate.date)}</Text>
+                <Text fontSize="sm">🏪 {merchantName(duplicate.merchant)}</Text>
                 <Text fontSize="sm" fontWeight="bold" color="green.300">
-                  💰 € {duplicate.amount}
+                  💰 € {formatNumber(duplicate.amount)}
                 </Text>
               </VStack>
             </Box>
@@ -64,8 +63,7 @@ export function DuplicateMatchModal({
             <Divider />
 
             <Text fontSize="sm" color="gray.400">
-              Kies "Ja, koppelen" om deze bon aan de bestaande transactie te
-              koppelen, of "Annuleren" om een nieuwe transactie aan te maken.
+              {t("txForm.matchHint")}
             </Text>
           </VStack>
         </ModalBody>
@@ -73,14 +71,14 @@ export function DuplicateMatchModal({
         <ModalFooter>
           <HStack spacing={3}>
             <Button variant="ghost" onClick={onCancel}>
-              Annuleren
+              {t("common.cancel")}
             </Button>
             <Button
               colorScheme="green"
               onClick={onConfirm}
               isLoading={isLoading}
             >
-              Ja, koppelen
+              {t("txForm.yesLink")}
             </Button>
           </HStack>
         </ModalFooter>

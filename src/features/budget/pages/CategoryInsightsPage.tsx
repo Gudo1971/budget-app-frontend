@@ -1,5 +1,6 @@
 import { Box, Heading, Text, VStack } from "@chakra-ui/react";
 import { useParams } from "react-router-dom";
+import { t } from "@/i18n/i18n";
 
 export default function CategoryInsightsPage() {
   const { id } = useParams();
@@ -8,40 +9,40 @@ export default function CategoryInsightsPage() {
     <Box p={6}>
       <VStack align="start" spacing={4}>
         <Heading size="lg" color="cyan.300">
-          Category Insights
+          {t("categoryInsights.title")}
         </Heading>
 
         <Text fontSize="md" color="gray.400">
-          Categorie ID: {id}
+          {t("categoryInsights.categoryId")}: {id}
         </Text>
 
         <Text fontSize="sm" color="gray.500">
-          Deze pagina wordt later uitgebreid met:
+          {t("categoryInsights.intro")}
         </Text>
 
         <VStack align="start" spacing={1} pl={2}>
           <Text fontSize="sm" color="gray.400">
-            • Mini‑grafiekjes
+            • {t("categoryInsights.charts")}
           </Text>
           <Text fontSize="sm" color="gray.400">
-            • Volledige trend‑analyse
+            • {t("categoryInsights.trends")}
           </Text>
           <Text fontSize="sm" color="gray.400">
-            • Merchant breakdown
+            • {t("categoryInsights.merchants")}
           </Text>
           <Text fontSize="sm" color="gray.400">
-            • Maand‑vergelijking
+            • {t("categoryInsights.compare")}
           </Text>
           <Text fontSize="sm" color="gray.400">
-            • Recurring detection
+            • {t("categoryInsights.recurring")}
           </Text>
           <Text fontSize="sm" color="gray.400">
-            • Transacties & pieken/dalen
+            • {t("categoryInsights.peaks")}
           </Text>
         </VStack>
 
         <Text fontSize="sm" color="gray.500" mt={4}>
-          Voor nu is dit een placeholder. De volledige analyse komt in Phase 2.
+          {t("categoryInsights.placeholder")}
         </Text>
       </VStack>
     </Box>

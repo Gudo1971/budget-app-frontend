@@ -1,6 +1,7 @@
 import { Box, Button, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { useReceiptStore } from "../../../stores/receiptStore";
 import { apiBaseUrl } from "@/lib/api/api";
+import { t, formatDate } from "@/i18n/i18n";
 
 export function DownloadPanel() {
   const receipts = useReceiptStore((state) => state.receipts);
@@ -33,7 +34,7 @@ export function DownloadPanel() {
       <Text fontWeight="bold" fontSize="lg">
         Download ZIP
       </Text>
-      <Text>Klik op bonnen om ze te selecteren.</Text>
+      <Text>{t("receipt.clickToSelect")}</Text>
 
       <SimpleGrid columns={[2, 3, 4]} spacing={3} w="100%">
         {receipts.map((receipt) => {
@@ -50,7 +51,11 @@ export function DownloadPanel() {
               onClick={() => toggleSelect(receipt.id)}
             >
               <Image src={receipt.thumbnailUrl} borderRadius="md" mb={2} />
-              <Text fontSize="sm">{receipt.date || `Bon ${receipt.id}`}</Text>
+              <Text fontSize="sm">
+                {receipt.date
+                  ? formatDate(receipt.date)
+                  : `${t("receipt.one")} ${receipt.id}`}
+              </Text>
             </Box>
           );
         })}

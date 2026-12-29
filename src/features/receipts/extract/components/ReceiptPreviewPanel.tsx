@@ -6,6 +6,7 @@ import { analyzeReceipt } from "../services/extractService";
 
 import { ReceiptImage } from "./ReceiptImage";
 import { ReceiptExtractModal } from "./ReceiptExtractModal";
+import { t } from "@/i18n/i18n";
 
 export function ReceiptPreviewPanel({
   receipt,
@@ -32,14 +33,14 @@ export function ReceiptPreviewPanel({
 
       {!extracted && !loading && (
         <Button colorScheme="blue" onClick={analyze}>
-          Analyseer bon
+          {t("receipt.analyze")}
         </Button>
       )}
 
       {loading && (
         <HStack mt={2}>
           <Spinner size="sm" />
-          <Text>Bon analyseren…</Text>
+          <Text>{t("receipt.analyzing")}</Text>
         </HStack>
       )}
 

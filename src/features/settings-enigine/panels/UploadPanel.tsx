@@ -13,6 +13,7 @@ import {
 import { FiX } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useReceiptStore } from "../../../stores/receiptStore";
+import { t } from "@/i18n/i18n";
 
 type UploadingFile = {
   file: File;
@@ -79,8 +80,8 @@ export function UploadPanel({
 
       if (!res.ok) {
         toast({
-          title: "Upload mislukt",
-          description: `Kon ${f.file.name} niet uploaden.`,
+          title: t("receipt.uploadFailed"),
+          description: t("receipt.uploadFailedFile", { name: f.file.name }),
           status: "error",
         });
         continue;
@@ -91,8 +92,8 @@ export function UploadPanel({
       // ⭐⭐⭐ KOPPEL-FLOW
       if (transactionId) {
         toast({
-          title: "Bon gekoppeld",
-          description: "De bon is succesvol gekoppeld aan de transactie.",
+          title: t("receipt.linkedTitle"),
+          description: t("receipt.linkedText"),
           status: "success",
         });
 
@@ -105,7 +106,7 @@ export function UploadPanel({
       // --- DUPLICATE ---
       if (data.action === "duplicate") {
         toast({
-          title: "Dubbele bon",
+          title: t("receipt.duplicate"),
           description: data.summary,
           status: "info",
         });
@@ -173,10 +174,10 @@ export function UploadPanel({
         onDragOver={(e) => e.preventDefault()}
         cursor="pointer"
       >
-        <Text mb={1}>Sleep bonnen hierheen</Text>
+        <Text mb={1}>{t("receipt.dropHere")}</Text>
 
         <Text fontSize="sm" opacity={0.7}>
-          of{" "}
+          {t("receipt.or")}{" "}
           <Button
             variant="link"
             size="sm"
@@ -185,9 +186,9 @@ export function UploadPanel({
               document.getElementById("receipt-upload-input")?.click()
             }
           >
-            klik hier
+            {t("receipt.clickHere")}
           </Button>{" "}
-          om te selecteren
+          {t("receipt.toSelect")}
         </Text>
 
         <input
@@ -204,7 +205,7 @@ export function UploadPanel({
       {files.length > 0 && (
         <Box>
           <HStack justify="space-between" mb={2}>
-            <Text fontWeight="bold">Geselecteerde bestanden:</Text>
+            <Text fontWeight="bold">{t("receipt.selectedFiles")}:</Text>
 
             <Button
               size="sm"
@@ -213,7 +214,7 @@ export function UploadPanel({
               isDisabled={isUploading}
               isLoading={isUploading}
             >
-              Uploaden
+              {t("receipt.uploadButton")}
             </Button>
           </HStack>
 
@@ -248,7 +249,7 @@ export function UploadPanel({
                     </HStack>
 
                     <IconButton
-                      aria-label="Verwijder bestand"
+                      aria-label={t("receipt.removeFile")}
                       icon={<FiX />}
                       size="sm"
                       variant="ghost"

@@ -1,6 +1,7 @@
 import { Select } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 import { apiGet } from "@/lib/api/api";
+import { categoryName } from "@/i18n/names";
 
 type Category = {
   id: number;
@@ -56,7 +57,7 @@ export function CategorySelect({ value, onChange }: Props) {
       ) : (
         categories.map((c) => (
           <option key={c.id} value={c.id}>
-            {c.name}
+            {categoryName(c.name)}
           </option>
         ))
       )}
