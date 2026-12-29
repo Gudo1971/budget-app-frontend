@@ -259,6 +259,7 @@ export const nl = {
     pdf: "PDF importeren",
     receipts: "Bonnen uploaden",
     invalidCsv: "Geen geldige CSV",
+    maxOneMonth: "Importeer maximaal 1 maand per bestand.",
     processing: "{type} wordt verwerkt…",
     loaded: "{type} geladen",
     readFailed: "{type} kon niet worden gelezen",
