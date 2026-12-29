@@ -84,4 +84,16 @@ export const changelogEn: Record<
     description:
       "The start button becomes available as soon as the backend responds, or after at most 90 seconds. The changelog is reachable from the landing page again.",
   },
+  14: {
+    title: "New budget overview and English language",
+    description:
+      "The budget page shows your category budgets next to the allocation of the monthly budget, and the app can be used in Dutch and English.",
+    changes: [
+      "Overview of category budgets with spending, remaining amount and progress bar.",
+      "Donut chart showing how the monthly budget is allocated, including the unassigned part.",
+      "Rollover and total monthly budget are visible, plus an income suggestion based on earlier months.",
+      "Transactions keep their category when a category budget is removed.",
+      "App, landing page, changelog and default categories are also available in English.",
+    ],
+  },
 };
