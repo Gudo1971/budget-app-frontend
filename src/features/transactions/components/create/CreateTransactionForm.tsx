@@ -1,5 +1,6 @@
 import { Button, VStack, useToast, Box, Text } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
+import { categoryName } from "@/i18n/names";
 import {
   ExtractedReceipt,
   Receipt,
@@ -9,6 +10,7 @@ import { TransactionFormFields } from "./TransactionFormFields";
 import { DuplicateMatchModal } from "./DuplicateMatchModal";
 import { useCreateTransactionFlow } from "../../create/hooks/useCreateTransactionFlow";
 import { useMerchantMemory } from "@/features/merchantMemory/hooks/useMerchantMemory";
+import { t } from "@/i18n/i18n";
 
 // ⭐ FRONTEND-SAFE merchant normalizer
 function normalizeMerchantFrontend(name: string) {
@@ -159,8 +161,8 @@ export function CreateTransactionForm({
   function handleSubmit() {
     if (!form.category_id) {
       toast({
-        title: "Categorie verplicht",
-        description: "Selecteer een categorie voordat je verder gaat.",
+        title: t("txForm.categoryRequired"),
+        description: t("txForm.categoryRequiredText"),
         status: "warning",
         duration: 3000,
         isClosable: true,
@@ -175,8 +177,8 @@ export function CreateTransactionForm({
       onDuplicateFound: () => {},
       onSuccess: () => {
         toast({
-          title: "Transactie aangemaakt",
-          description: "De bon is gekoppeld.",
+          title: t("txForm.created"),
+          description: t("txForm.createdText"),
           status: "success",
           duration: 3000,
           isClosable: true,
@@ -190,11 +192,8 @@ export function CreateTransactionForm({
       },
       onError: (err) => {
         toast({
-          title: "Fout",
-          description: String(err),
-          status: "error",
-          duration: 4000,
-          isClosable: true,
+          title: t("common.error"),
+          description: err instanceof Error ? err.message : String(err),
         });
       },
     });
@@ -205,8 +204,8 @@ export function CreateTransactionForm({
       await linkToExisting(receipt.id, matchResult.duplicate.id);
 
       toast({
-        title: "Bon gelinkt",
-        description: "De bon is gekoppeld aan de bestaande transactie.",
+        title: t("receipt.linkedTitle"),
+        description: t("txForm.linkedExisting"),
         status: "success",
         duration: 3000,
         isClosable: true,
@@ -219,8 +218,8 @@ export function CreateTransactionForm({
       }, 1500);
     } catch (err) {
       toast({
-        title: "Fout",
-        description: "Kon de bon niet koppelen.",
+        title: t("common.error"),
+        description: t("txForm.linkFailed"),
         status: "error",
         duration: 4000,
         isClosable: true,
@@ -247,21 +246,23 @@ export function CreateTransactionForm({
               alignItems="center"
               gap={2}
             >
-              <span>✨</span> Onze suggestie
+              <span>✨</span> {t("txForm.ourSuggestion")}
             </Text>
 
             <Text fontSize="sm" opacity={0.85}>
-              {
+              {categoryName(
                 categories.find((c) => c.id === memorySuggestion.category_id)
-                  ?.name
-              }
+                  ?.name,
+              )}
             </Text>
 
             <Text
               fontSize="sm"
               color={getConfidenceColor(memorySuggestion.confidence)}
             >
-              {Math.round(memorySuggestion.confidence * 100)}% zeker
+              {t("txForm.certain", {
+                percentage: Math.round(memorySuggestion.confidence * 100),
+              })}
             </Text>
           </Box>
         )}
@@ -281,7 +282,7 @@ export function CreateTransactionForm({
           onClick={handleSubmit}
           isLoading={isLoading}
         >
-          Maak transactie aan
+          {t("txForm.create")}
         </Button>
       </VStack>
 

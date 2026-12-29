@@ -33,6 +33,7 @@ export function useBudgetDetailData(
   const {
     data: transactions = [],
     loading: transactionsLoading,
+    error: transactionsError,
     refetch: refetchTransactions,
   } = useTransactions(
     shouldFetch ? refreshKey : undefined,
@@ -64,6 +65,7 @@ export function useBudgetDetailData(
     refetchCategories,
     transactions,
     transactionsLoading,
+    transactionsError,
     refetchTransactions,
     totalIncome,
     totalExpenses,

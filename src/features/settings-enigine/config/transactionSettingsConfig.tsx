@@ -4,15 +4,18 @@ import { FiUpload, FiFileText, FiFilePlus } from "react-icons/fi";
 import { CsvPanel } from "@/features/import/panels/CsvPanel";
 import { PdfPanel } from "../../import/panels/PdfPanel";
 import { UploadPanel } from "../panels/UploadPanel";
+import { t } from "@/i18n/i18n";
 
 export const transactionSettingsConfig = [
   {
     key: "csv",
-    label: "CSV importeren",
+    get label() {
+      return t("import.csv");
+    },
     preview: CsvPanel,
     actions: ({ openPreviewFor }: any) => (
       <HeaderIconButton
-        label="CSV importeren"
+        label={t("import.csv")}
         icon={<FiUpload />}
         onClick={() => openPreviewFor("csv")}
       />
@@ -20,11 +23,13 @@ export const transactionSettingsConfig = [
   },
   {
     key: "pdf",
-    label: "PDF importeren",
+    get label() {
+      return t("import.pdf");
+    },
     preview: PdfPanel,
     actions: ({ openPreviewFor }: any) => (
       <HeaderIconButton
-        label="PDF importeren"
+        label={t("import.pdf")}
         icon={<FiFileText />}
         onClick={() => openPreviewFor("pdf")}
       />
@@ -32,11 +37,13 @@ export const transactionSettingsConfig = [
   },
   {
     key: "receipts",
-    label: "Bonnen uploaden",
+    get label() {
+      return t("import.receipts");
+    },
     preview: UploadPanel,
     actions: ({ openPreviewFor }: any) => (
       <HeaderIconButton
-        label="Bonnen uploaden"
+        label={t("import.receipts")}
         icon={<FiFilePlus />}
         onClick={() => openPreviewFor("receipts")}
       />

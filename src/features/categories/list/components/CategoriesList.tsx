@@ -7,6 +7,7 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import { getCategoryNeonColor } from "@/hooks/useCategoryNeonColor";
+import { categoryName } from "@/i18n/names";
 
 import type { Category } from "@/features/categories/types/Category";
 
@@ -54,7 +55,7 @@ export function CategoryList({ categories, onSelect }: Props) {
             />
 
             <Text fontWeight="600" color="white">
-              {category.name}
+              {categoryName(category.name)}
             </Text>
 
             <Badge

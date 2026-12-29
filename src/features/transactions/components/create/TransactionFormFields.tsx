@@ -1,4 +1,6 @@
 import { Box, Input, Select, FormLabel, VStack } from "@chakra-ui/react";
+import { t } from "@/i18n/i18n";
+import { categoryName } from "@/i18n/names";
 
 type Props = {
   form: {
@@ -39,7 +41,7 @@ export function TransactionFormFields({
   return (
     <VStack align="stretch" spacing={4}>
       <Box>
-        <FormLabel color="gray.400">Bedrag</FormLabel>
+        <FormLabel color="gray.400">{t("common.amount")}</FormLabel>
         <Input
           bg="gray.800"
           color="white"
@@ -51,7 +53,7 @@ export function TransactionFormFields({
       </Box>
 
       <Box>
-        <FormLabel color="gray.400">Datum</FormLabel>
+        <FormLabel color="gray.400">{t("txForm.date")}</FormLabel>
         <Input
           bg="gray.800"
           color="white"
@@ -63,7 +65,7 @@ export function TransactionFormFields({
       </Box>
 
       <Box>
-        <FormLabel color="gray.400">Winkel</FormLabel>
+        <FormLabel color="gray.400">{t("transaction.merchant")}</FormLabel>
         <Input
           bg="gray.800"
           color="white"
@@ -74,7 +76,7 @@ export function TransactionFormFields({
       </Box>
 
       <Box>
-        <FormLabel color="gray.400">Omschrijving</FormLabel>
+        <FormLabel color="gray.400">{t("txForm.description")}</FormLabel>
         <Input
           bg="gray.800"
           color="white"
@@ -85,7 +87,7 @@ export function TransactionFormFields({
       </Box>
 
       <Box>
-        <FormLabel color="gray.400">Categorie</FormLabel>
+        <FormLabel color="gray.400">{t("transaction.category")}</FormLabel>
         <Select
           bg="gray.800"
           color="white"
@@ -99,16 +101,16 @@ export function TransactionFormFields({
             update("category_id", Number(e.target.value));
           }}
         >
-          <option value="">Selecteer categorie</option>
+          <option value="">{t("category.choose")}</option>
 
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
               {memorySuggestion?.category_id === c.id ? "⭐ " : ""}
-              {c.name}
+              {categoryName(c.name)}
             </option>
           ))}
 
-          <option value="__new__">+ Nieuwe categorie toevoegen</option>
+          <option value="__new__">+ {t("category.addNew")}</option>
         </Select>
       </Box>
     </VStack>

@@ -17,6 +17,7 @@ import {
 
 import { CardWrapper } from "../../../components/ui/CardWrapper";
 import { useDateFilter } from "@/context/DateFilterContext";
+import { t, formatNumber } from "@/i18n/i18n";
 
 // -----------------------------
 // ⭐ Props type (UI-only, not shared)
@@ -83,28 +84,28 @@ export function BudgetProgressCard({
         {/* Titel */}
         <Box>
           <Text fontSize="lg" fontWeight="bold">
-            Budget Voortgang
+            {t("dashboard.budgetProgress")}
           </Text>
           <Text fontSize="sm" color={muted}>
-            Hoeveel je deze maand hebt uitgegeven
+            {t("dashboard.spentThisMonth")}
           </Text>
         </Box>
 
         {/* Statistieken */}
         <VStack align="stretch" spacing={2}>
           <HStack justify="space-between">
-            <Text color={muted}>Uitgegeven</Text>
-            <Text fontWeight="bold">€{spent.toFixed(0)}</Text>
+            <Text color={muted}>{t("common.spent")}</Text>
+            <Text fontWeight="bold">€{formatNumber(spent, 0)}</Text>
           </HStack>
 
           <HStack justify="space-between">
-            <Text color={muted}>Totaal Budget</Text>
-            <Text fontWeight="bold">€{budget.toFixed(0)}</Text>
+            <Text color={muted}>{t("dashboard.totalBudget")}</Text>
+            <Text fontWeight="bold">€{formatNumber(budget, 0)}</Text>
           </HStack>
 
           <HStack justify="space-between">
-            <Text color={muted}>Resterend</Text>
-            <Text fontWeight="bold">€{remainingBudget.toFixed(0)}</Text>
+            <Text color={muted}>{t("common.remaining")}</Text>
+            <Text fontWeight="bold">€{formatNumber(remainingBudget, 0)}</Text>
           </HStack>
         </VStack>
 
@@ -123,7 +124,7 @@ export function BudgetProgressCard({
             fontWeight="medium"
             color={accent}
           >
-            {percentage.toFixed(0)}% gebruikt
+            {percentage.toFixed(0)}% {t("budget.used")}
           </Text>
         </VStack>
 
@@ -137,7 +138,7 @@ export function BudgetProgressCard({
             _hover={{ textDecoration: "underline" }}
             onClick={onOpen}
           >
-            Wat wil je doen met €{remainingBudget.toFixed(0)}?
+            {t("dashboard.whatToDo", { amount: remainingBudget.toFixed(0) })}
           </Text>
         )}
       </VStack>
@@ -147,22 +148,22 @@ export function BudgetProgressCard({
         <ModalOverlay />
         <ModalContent>
           <ModalHeader>
-            Wat wil je doen met €{remainingBudget.toFixed(0)}?
+            {t("dashboard.whatToDo", { amount: remainingBudget.toFixed(0) })}
           </ModalHeader>
           <ModalCloseButton />
 
           <ModalBody>
             <VStack align="stretch" spacing={3} pb={4}>
               <Button colorScheme="green" onClick={handleSaveToSavings}>
-                Sparen
+                {t("common.save_money")}
               </Button>
 
               <Button colorScheme="blue" onClick={handleRolloverToNextMonth}>
-                Meenemen naar volgende maand
+                {t("common.carryOver")}
               </Button>
 
               <Button variant="ghost" onClick={onClose}>
-                Niets doen
+                {t("common.doNothing")}
               </Button>
             </VStack>
           </ModalBody>

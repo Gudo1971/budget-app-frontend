@@ -8,6 +8,7 @@ import {
   HStack,
 } from "@chakra-ui/react";
 import { apiPost } from "@/lib/api/api";
+import { t } from "@/i18n/i18n";
 
 export function PdfUploader({
   onData,
@@ -28,7 +29,7 @@ export function PdfUploader({
     setError("");
 
     const toastId = toast({
-      title: "PDF wordt verwerkt…",
+      title: t("import.processing", { type: "PDF" }),
       status: "loading",
       duration: null,
     });
@@ -41,7 +42,7 @@ export function PdfUploader({
       const data = await apiPost<{ rows: any[] }>("/ai/pdf-extract", formData);
 
       toast.update(toastId, {
-        title: "PDF geladen",
+        title: t("import.loaded", { type: "PDF" }),
         status: "success",
         duration: 2000,
       });
@@ -52,13 +53,13 @@ export function PdfUploader({
       console.error(e);
 
       toast.update(toastId, {
-        title: "PDF kon niet worden gelezen",
+        title: t("import.readFailed", { type: "PDF" }),
         status: "error",
         duration: 3000,
       });
 
       setLoading(false);
-      setError("PDF kon niet worden gelezen");
+      setError(t("import.readFailed", { type: "PDF" }));
     }
   }
 
@@ -73,10 +74,10 @@ export function PdfUploader({
         {loading ? (
           <HStack>
             <Spinner size="sm" />
-            <Text>Bezig…</Text>
+            <Text>{t("common.busy")}</Text>
           </HStack>
         ) : (
-          "Selecteer een PDF"
+          t("import.select", { type: "PDF" })
         )}
       </Button>
 

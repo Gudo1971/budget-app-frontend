@@ -1,4 +1,5 @@
 import { Box } from "@chakra-ui/react";
+import { t } from "@/i18n/i18n";
 import {
   Receipt,
   ExtractedReceipt,
@@ -15,7 +16,7 @@ export function MatchPage({
   onClose: () => void;
 }) {
   if (!receipt || !receipt.id) {
-    return <Box>Geen geldige bon gevonden.</Box>;
+    return <Box>{t("receipt.noValid")}</Box>;
   }
 
   return (

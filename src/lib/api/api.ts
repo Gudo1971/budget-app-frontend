@@ -1,6 +1,9 @@
 // API Client
 // Centrale configuratie voor HTTP-verzoeken naar de backend.
 
+import { t } from "@/i18n/i18n";
+import { responseMessage } from "@/i18n/serverMessages";
+
 // ---------------------------------------------------------
 // API CONFIGURATION
 // ---------------------------------------------------------
@@ -51,26 +54,31 @@ async function request<T>(
     console.log(`[API] ${method}:`, url);
   }
 
-  const response = await fetch(url, {
-    ...options,
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-    credentials: "include",
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+      credentials: "include",
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (error) {
+    // Geannuleerde verzoeken moeten als AbortError herkenbaar blijven.
+    if ((error as Error).name === "AbortError") throw error;
+    throw new Error(t("common.networkError"));
+  }
 
   // Controleer of het verzoek succesvol is uitgevoerd.
   if (!response.ok) {
-    const errorMessage = `API ${method} error: ${response.status}`;
-
     if (import.meta.env.DEV) {
-      console.error(errorMessage, url);
+      console.error(`API ${method} error: ${response.status}`, url);
     }
 
-    throw new Error(errorMessage);
+    throw new Error(await responseMessage(response));
   }
 
   // Verwerk het antwoord wanneer JSON beschikbaar is.

@@ -8,6 +8,7 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import type { FilterPanelItem } from "@/shared/types/period";
+import { t } from "@/i18n/i18n";
 
 type FilterPanelProps = {
   title: string;
@@ -67,11 +68,11 @@ export function FilterPanel({
       <Flex justify="flex-end" mt={3} gap={2}>
         {onClose && (
           <Button size="sm" variant="ghost" onClick={onClose}>
-            Sluiten
+            {t("common.close")}
           </Button>
         )}
         <Button size="sm" colorScheme="blue" onClick={() => onClose?.()}>
-          Toepassen
+          {t("common.apply")}
         </Button>
       </Flex>
     </Box>

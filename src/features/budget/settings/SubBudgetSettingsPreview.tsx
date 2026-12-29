@@ -8,10 +8,11 @@ import { SubBudgetSuggestionModal } from "./components/SubBudgetSuggestionModal"
 import { CATEGORY_MAP } from "@/features/categories/constants";
 import { apiPut } from "@/lib/api/api";
 import { MoveTransactionModal } from "../components/MoveTransactions/MoveTransactionModal";
+import { t } from "@/i18n/i18n";
 
 // ⭐ FIX: helper zodat CATEGORY_MAP (string) → { id, name, color }
 function getCategoryMeta(id: number) {
-  const name = CATEGORY_MAP[id] ?? `Categorie ${id}`;
+  const name = CATEGORY_MAP[id] ?? `${t("transaction.category")} ${id}`;
 
   const colors = [
     "#5FFFD4",
@@ -189,7 +190,7 @@ export function SubBudgetSettingsPreview({ month }: { month?: string }) {
         onClick={() => setShowSuggestion(true)}
         className="mb-3 px-3 py-1.5 text-sm rounded-md bg-slate-800 text-slate-200 border border-slate-700"
       >
-        Slim voorstel bekijken
+        {t("budget.viewSuggestion")}
       </button>
 
       <SubBudgetList

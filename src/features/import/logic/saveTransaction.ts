@@ -1,3 +1,6 @@
+import { t } from "@/i18n/i18n";
+import { responseMessage } from "@/i18n/serverMessages";
+
 type ImportTransaction = {
   amount: number;
   date?: string;
@@ -32,12 +35,14 @@ export async function saveTransaction(tx: ImportTransaction) {
   });
 
   if (!res.ok) {
-    throw new Error(`Transactie opslaan mislukt (HTTP ${res.status})`);
+    throw new Error(
+      `${t("import.saveTxFailed")}: ${await responseMessage(res)}`,
+    );
   }
 
   const result: SaveTransactionResult = await res.json();
   if (!result.success || !result.data) {
-    throw new Error(result.error || "Transactie opslaan mislukt");
+    throw new Error(t("import.saveTxFailed"));
   }
   return result;
 }

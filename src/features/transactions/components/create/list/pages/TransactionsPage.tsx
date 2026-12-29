@@ -12,6 +12,7 @@ import { FunnelSettingsIcon } from "@/components/funnel-settings/FunnelSettingsI
 import { useDateFilter } from "@/context/DateFilterContext";
 import { useTransactions } from "@/hooks/useTransactions";
 import { useCategories } from "@/features/categories/hooks/useCategories";
+import { t as translate } from "@/i18n/i18n";
 
 export default function TransactionsPage() {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ export default function TransactionsPage() {
   // Als range nog niet gezet is: voorkom crashes
   if (!range?.from || !range?.to) {
     return (
-      <PageLayout title="Transacties">
+      <PageLayout title={translate("nav.transactions")}>
         {showFilters && <PeriodSelector />}
       </PageLayout>
     );
@@ -105,12 +106,12 @@ export default function TransactionsPage() {
 
   return (
     <PageLayout
-      title="Transacties"
+      title={translate("nav.transactions")}
       rightSection={
         <HStack spacing={0}>
-          <Tooltip label="Instellingen" placement="top" hasArrow>
+          <Tooltip label={translate("common.settings")} placement="top" hasArrow>
             <IconButton
-              aria-label="Instellingen"
+              aria-label={translate("common.settings")}
               icon={<FiSettings />}
               variant="ghost"
               size="sm"

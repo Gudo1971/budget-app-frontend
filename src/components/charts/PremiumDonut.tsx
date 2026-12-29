@@ -1,7 +1,9 @@
 // src/components/PremiumDonut.tsx
 import { Box, Text, VStack } from "@chakra-ui/react";
 import { useRef, useEffect, useLayoutEffect } from "react";
+import { categoryName } from "@/i18n/names";
 import { useDonutSegments } from "@/hooks/useDonutSegments";
+import { t, formatNumber } from "@/i18n/i18n";
 interface PremiumDonutProps {
   transactions: {
     amount: number;
@@ -126,7 +128,7 @@ export function PremiumDonut({
         justifyContent="center"
         opacity={0.3}
       >
-        <Text color="gray.500">Geen uitgaven</Text>
+        <Text color="gray.500">{t("chart.noExpenses")}</Text>
       </Box>
     );
   }
@@ -208,10 +210,10 @@ export function PremiumDonut({
         {!activeSegment && (
           <VStack spacing={0}>
             <Text fontSize="2xl" fontWeight="bold" color="white">
-              €{(totalBudget ?? 0).toFixed(2)}
+              €{formatNumber(totalBudget ?? 0)}
             </Text>
             <Text fontSize="sm" color="gray.400">
-              Totaal budget
+              {t("chart.totalBudget")}
             </Text>
           </VStack>
         )}
@@ -219,10 +221,10 @@ export function PremiumDonut({
         {activeSegment && (
           <VStack spacing={0}>
             <Text fontSize="2xl" fontWeight="bold" color="white">
-              {activeSegment.emoji} {activeSegment.name}
+              {activeSegment.emoji} {categoryName(activeSegment.name)}
             </Text>
             <Text fontSize="md" color="gray.300">
-              €{activeSegment.amount.toFixed(2)} ({activeSegment.percentage}%)
+              €{formatNumber(activeSegment.amount)} ({activeSegment.percentage}%)
             </Text>
           </VStack>
         )}

@@ -5,6 +5,7 @@ import { ReceiptCard } from "../../list/components/ReceiptCard";
 import { ReceiptPreviewPanel } from "../components/ReceiptPreviewPanel";
 import { useLocation } from "react-router-dom";
 import { apiGet, apiDelete, apiBaseUrl } from "@/lib/api/api";
+import { t } from "@/i18n/i18n";
 
 // ⭐ Gebruik hetzelfde Receipt-type als ReceiptCard
 type Receipt = {
@@ -74,7 +75,7 @@ export function ReceiptListPage() {
   return (
     <Box>
       <Flex justify="space-between" align="center" mb={4}>
-        <Heading size="md">Bonnetjes</Heading>
+        <Heading size="md">{t("nav.receipts")}</Heading>
         <SettingsLauncher route="/receipts/settings" />
       </Flex>
 
@@ -82,14 +83,14 @@ export function ReceiptListPage() {
         <Box p={4}>
           <Spinner size="sm" />
           <Text ml={2} display="inline">
-            Bonnen laden…
+            {t("receipt.loading")}
           </Text>
         </Box>
       )}
 
       {!loadingReceipts && receipts.length === 0 && (
         <Box p={4} color="gray.500">
-          Geen openstaande bonnen.
+          {t("receipt.noOpen")}
         </Box>
       )}
 

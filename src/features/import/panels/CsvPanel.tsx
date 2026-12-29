@@ -6,6 +6,7 @@ import { isDuplicate } from "../logic/duplicateCheck";
 import { saveTransactions } from "../logic/saveTransaction";
 import { useNavigate } from "react-router-dom";
 import { apiGet } from "@/lib/api/api";
+import { t } from "@/i18n/i18n";
 
 export function CsvPanel({ onClose }: { onClose?: () => void }) {
   const [preview, setPreview] = useState<any[]>([]);
@@ -28,8 +29,8 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
 
     if (filtered.length === 0) {
       toast({
-        title: "Geen nieuwe transacties",
-        description: "Alle transacties in deze CSV zijn al bekend.",
+        title: t("import.noNew"),
+        description: t("import.allKnown", { type: "CSV" }),
         status: "info",
         duration: 3000,
         isClosable: true,
@@ -67,9 +68,9 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
       );
 
       toast({
-        title: `${imported} transacties geïmporteerd`,
+        title: t("import.imported", { count: imported }),
         description: skipped
-          ? `${skipped} transacties overgeslagen.`
+          ? t("import.skipped", { count: skipped })
           : undefined,
         status: "success",
         duration: 3000,
@@ -88,8 +89,13 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
       console.error("❌ Import error:", error);
       setPreview((current) => current.slice(processed));
       toast({
-        title: "Fout bij importeren",
-        description: `${error instanceof Error ? error.message : "Onbekende fout"}. ${imported} transacties geïmporteerd, ${skipped} overgeslagen. Controleer de resterende transacties en probeer opnieuw.`,
+        title: t("import.failed"),
+        description: t("import.failedDetails", {
+          error:
+            error instanceof Error ? error.message : t("common.unknownError"),
+          imported,
+          skipped,
+        }),
         status: "error",
         duration: null,
         isClosable: true,
@@ -102,7 +108,7 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
   return (
     <VStack align="stretch" spacing={4}>
       <Text fontSize="lg" fontWeight="bold">
-        CSV importeren
+        {t("import.csv")}
       </Text>
 
       <CSVUploader
@@ -116,7 +122,9 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
 
       {preview.length > 0 && (
         <>
-          <Text fontWeight="bold">Nieuwe transacties ({preview.length})</Text>
+          <Text fontWeight="bold">
+            {t("import.newTransactions")} ({preview.length})
+          </Text>
           <pre style={{ whiteSpace: "pre-wrap" }}>
             {preview.map((row) => Object.values(row).join(", ")).join("\n")}
           </pre>
@@ -126,7 +134,7 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
             onClick={handleImport}
             isLoading={importing}
           >
-            Importeren
+            {t("import.run")}
           </Button>
         </>
       )}

@@ -11,6 +11,7 @@ import {
   Select,
 } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
+import { categoryName } from "@/i18n/names";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUser } from "../../../../context/UserContext";
@@ -116,7 +117,7 @@ export function TransactionForm() {
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
-                  {cat.name}
+                  {categoryName(cat.name)}
                 </option>
               ))}
             </Select>

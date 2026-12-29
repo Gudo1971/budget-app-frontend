@@ -1,6 +1,7 @@
 import { Flex, Text } from "@chakra-ui/react";
 import { ArrowBackIcon } from "@chakra-ui/icons";
 import { useNavigate } from "react-router-dom";
+import { t } from "@/i18n/i18n";
 
 export function BackButton() {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ export function BackButton() {
     >
       <ArrowBackIcon boxSize={5} />
       <Text fontSize="md" fontWeight="medium">
-        Terug
+        {t("common.back")}
       </Text>
     </Flex>
   );

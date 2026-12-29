@@ -9,11 +9,14 @@ import { SavingsGoalCard } from "@/features/dashboard/components/SavingsGoalCard
 
 import { useDashboardData } from "./useDashboardData";
 import { useCategories } from "@/features/categories/hooks/useCategories";
+import { t } from "@/i18n/i18n";
 
 export const dashboardSettingsConfig: SettingsItem[] = [
   {
     key: "transaction",
-    label: "Transacties",
+    get label() {
+      return t("dashboard.transactionsTab");
+    },
     preview: function TransactionPreview() {
       const data = useDashboardData();
       const { categories: categoryList } = useCategories();
@@ -39,7 +42,9 @@ export const dashboardSettingsConfig: SettingsItem[] = [
 
   {
     key: "budget",
-    label: "Budgetoverzicht",
+    get label() {
+      return t("dashboard.budgetOverview");
+    },
     preview: function BudgetPreview() {
       const data = useDashboardData();
 
@@ -63,7 +68,9 @@ export const dashboardSettingsConfig: SettingsItem[] = [
 
   {
     key: "categories",
-    label: "Categorie‑trends",
+    get label() {
+      return t("dashboard.categoryTrends");
+    },
     preview: function CategoriesPreview() {
       const data = useDashboardData();
 
@@ -82,7 +89,9 @@ export const dashboardSettingsConfig: SettingsItem[] = [
 
   {
     key: "fixed",
-    label: "Vaste lasten",
+    get label() {
+      return t("dashboard.fixedCosts");
+    },
     preview: function FixedPreview() {
       const data = useDashboardData();
 
@@ -100,7 +109,9 @@ export const dashboardSettingsConfig: SettingsItem[] = [
 
   {
     key: "savings",
-    label: "Spaardoelen",
+    get label() {
+      return t("dashboard.savingsGoals");
+    },
     preview: function SavingsPreview() {
       return (
         <InsightsCarousel initialSlide={4}>

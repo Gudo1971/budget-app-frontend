@@ -13,9 +13,11 @@ import {
 } from "@chakra-ui/react";
 
 import { SubBudget } from "../types/SubBudget";
+import { categoryName } from "@/i18n/names";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { CategoryModal } from "@/features/categories/components/CategoryModal";
 import { useDateFilter } from "@/context/DateFilterContext";
+import { t } from "@/i18n/i18n";
 
 type SubBudgetModalProps = {
   isOpen: boolean;
@@ -63,7 +65,7 @@ export function SubBudgetModal({
     e.preventDefault();
 
     if (!categoryId || !amount) {
-      alert("Kies een categorie en vul een bedrag in.");
+      alert(t("budget.chooseCategoryAndAmount"));
       return;
     }
 
@@ -90,7 +92,7 @@ export function SubBudgetModal({
           ) : (
             <>
               <ModalHeader color="white">
-                {initial ? "Sub‑budget bewerken" : "Nieuw sub‑budget"}
+                {initial ? t("budget.editSubBudget") : t("budget.newSubBudget")}
               </ModalHeader>
 
               <form onSubmit={handleSubmit}>
@@ -99,11 +101,11 @@ export function SubBudgetModal({
                     <Select
                       value={categoryId}
                       onChange={(e) => setCategoryId(Number(e.target.value))}
-                      placeholder="Kies categorie"
+                      placeholder={t("category.choose")}
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>
-                          {c.name}
+                          {categoryName(c.name)}
                         </option>
                       ))}
                     </Select>
@@ -115,12 +117,12 @@ export function SubBudgetModal({
                       w="full"
                       onClick={() => setCategoryModalOpen(true)}
                     >
-                      Nieuwe categorie toevoegen
+                      {t("category.addNew")}
                     </Button>
 
                     <Input
                       type="number"
-                      placeholder="Bedrag"
+                      placeholder={t("common.amount")}
                       value={amount}
                       onChange={(e) => setAmount(Number(e.target.value))}
                     />
@@ -129,11 +131,11 @@ export function SubBudgetModal({
 
                 <ModalFooter>
                   <Button mr={3} onClick={onClose}>
-                    Annuleren
+                    {t("common.cancel")}
                   </Button>
 
                   <Button colorScheme="purple" type="submit" isDisabled={!categoryId || !amount}>
-                    Opslaan
+                    {t("common.save")}
                   </Button>
                 </ModalFooter>
               </form>

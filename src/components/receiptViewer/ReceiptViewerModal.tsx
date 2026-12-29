@@ -9,6 +9,7 @@ import {
 } from "@chakra-ui/react";
 import { FiX, FiPrinter, FiTrash2 } from "react-icons/fi";
 import { useRef } from "react";
+import { t } from "@/i18n/i18n";
 
 type Props = {
   isOpen: boolean;
@@ -35,7 +36,7 @@ export function ReceiptViewerModal({
     printWindow.document.write(`
       <html>
         <head>
-          <title>Bon printen</title>
+          <title>${t("receipt.print")}</title>
           <style>
             body { margin: 0; padding: 0; text-align: center; }
             img { max-width: 100%; }
@@ -69,7 +70,7 @@ export function ReceiptViewerModal({
         >
           {/* Close button */}
           <IconButton
-            aria-label="Sluiten"
+            aria-label={t("common.close")}
             icon={<FiX />}
             position="absolute"
             top="20px"
@@ -83,7 +84,7 @@ export function ReceiptViewerModal({
 
           {/* Print button */}
           <IconButton
-            aria-label="Print bon"
+            aria-label={t("receipt.print")}
             icon={<FiPrinter />}
             position="absolute"
             top="20px"
@@ -97,7 +98,7 @@ export function ReceiptViewerModal({
 
           {/* Delete Button*/}
           <IconButton
-            aria-label="Bon verwijderen"
+            aria-label={t("receipt.remove")}
             icon={<FiTrash2 />}
             position="absolute"
             top="20px"
@@ -108,7 +109,7 @@ export function ReceiptViewerModal({
             _hover={{ color: "#00bfff" }}
             onClick={() => {
               const confirmed = window.confirm(
-                "Weet je zeker dat je deze bon wil verwijderen?",
+                t("receipt.confirmRemove"),
               );
               if (confirmed) {
                 onDelete();
@@ -127,7 +128,7 @@ export function ReceiptViewerModal({
             <img
               ref={imgRef}
               src={imageUrl}
-              alt="Bon"
+              alt={t("receipt.one")}
               style={{
                 width: "100%",
                 height: "auto",

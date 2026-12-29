@@ -13,6 +13,7 @@ import {
 } from "@chakra-ui/react";
 
 import { useCreateCategory } from "@/features/categories/hooks/useCreateCategory";
+import { t } from "@/i18n/i18n";
 
 type CategoryModalProps = {
   isOpen: boolean;
@@ -45,12 +46,12 @@ export function CategoryModal({
     <Modal isOpen={isOpen} onClose={onClose} size="sm">
       <ModalOverlay />
       <ModalContent bg="gray.900">
-        <ModalHeader color="white">Nieuwe categorie</ModalHeader>
+        <ModalHeader color="white">{t("category.new")}</ModalHeader>
 
         <ModalBody>
           <VStack spacing={3}>
             <Input
-              placeholder="Categorienaam"
+              placeholder={t("category.name")}
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -59,15 +60,15 @@ export function CategoryModal({
               value={type}
               onChange={(e) => setType(e.target.value as any)}
             >
-              <option value="fixed">Vaste kosten</option>
-              <option value="flexible">Variabele kosten</option>
+              <option value="fixed">{t("category.fixed")}</option>
+              <option value="flexible">{t("category.flexible")}</option>
             </Select>
           </VStack>
         </ModalBody>
 
         <ModalFooter>
           <Button mr={3} onClick={onClose}>
-            Annuleren
+            {t("common.cancel")}
           </Button>
           <Button
             colorScheme="purple"
@@ -75,7 +76,7 @@ export function CategoryModal({
             isLoading={isPending}
             isDisabled={!name.trim()}
           >
-            Opslaan
+            {t("common.save")}
           </Button>
         </ModalFooter>
       </ModalContent>

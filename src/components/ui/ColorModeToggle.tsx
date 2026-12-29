@@ -1,6 +1,7 @@
 import { HStack, IconButton, Tooltip, useColorMode } from "@chakra-ui/react";
 import { SunIcon, MoonIcon } from "@chakra-ui/icons";
 import { FaCog } from "react-icons/fa";
+import { t } from "@/i18n/i18n";
 
 export function ColorModeToggle() {
   const { colorMode, setColorMode } = useColorMode();
@@ -21,9 +22,9 @@ export function ColorModeToggle() {
 
   return (
     <HStack spacing={1}>
-      <Tooltip label="Lichtmodus" hasArrow>
+      <Tooltip label={t("theme.light")} hasArrow>
         <IconButton
-          aria-label="Lichtmodus"
+          aria-label={t("theme.light")}
           icon={<SunIcon />}
           size="sm"
           variant={currentMode === "light" ? "solid" : "ghost"}
@@ -31,9 +32,9 @@ export function ColorModeToggle() {
         />
       </Tooltip>
 
-      <Tooltip label="Donkere modus" hasArrow>
+      <Tooltip label={t("theme.dark")} hasArrow>
         <IconButton
-          aria-label="Donkere modus"
+          aria-label={t("theme.dark")}
           icon={<MoonIcon />}
           size="sm"
           variant={currentMode === "dark" ? "solid" : "ghost"}
@@ -41,9 +42,9 @@ export function ColorModeToggle() {
         />
       </Tooltip>
 
-      <Tooltip label="Systeemmodus" hasArrow>
+      <Tooltip label={t("theme.system")} hasArrow>
         <IconButton
-          aria-label="Systeemmodus"
+          aria-label={t("theme.system")}
           icon={<FaCog />}
           size="sm"
           variant={currentMode === "system" ? "solid" : "ghost"}

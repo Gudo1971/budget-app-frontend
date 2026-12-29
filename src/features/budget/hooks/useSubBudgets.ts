@@ -6,6 +6,7 @@ import {
   deleteSubBudget,
 } from "../api/subBudgetApi";
 import { SubBudget } from "../types/SubBudget";
+import { t } from "@/i18n/i18n";
 
 export function useSubBudgets(month: string) {
   const [data, setData] = useState<SubBudget[]>([]);
@@ -19,7 +20,7 @@ export function useSubBudgets(month: string) {
       setData(result);
       setError(null);
     } catch (err) {
-      setError("Kon sub-budgetten niet laden");
+      setError(t("budget.loadSubBudgetsFailed"));
     } finally {
       setLoading(false);
     }

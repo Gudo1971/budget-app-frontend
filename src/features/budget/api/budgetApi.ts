@@ -1,5 +1,6 @@
 import { apiGet, apiPost, apiPut } from "@/lib/api/api";
 import type { Budget } from "../types/Budget";
+import { responseMessage } from "@/i18n/serverMessages";
 
 export type SaveBudgetPayload = {
   amount: number;
@@ -47,8 +48,7 @@ export async function distributeRemaining(
   );
 
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error("Failed to distribute remaining: " + text);
+    throw new Error(await responseMessage(res));
   }
 
   return res.json();

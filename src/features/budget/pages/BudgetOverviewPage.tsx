@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { getNeonColor } from "@/hooks/getNeonColor";
 
 import type { Budget } from "../types/Budget";
+import { t, monthName, formatNumber } from "@/i18n/i18n";
 
 type BudgetOverviewProps = {
   budgets: Budget[];
@@ -25,13 +26,13 @@ export function BudgetOverviewPage({ budgets, loading }: BudgetOverviewProps) {
   return (
     <VStack align="stretch" spacing={5} p={5}>
       <Text fontSize="xl" fontWeight="bold" color="gray.200">
-        Budgetoverzicht
+        {t("budget.overviewTitle")}
       </Text>
 
       {loading ? (
         <Skeleton height="40px" />
       ) : budgets.length === 0 ? (
-        <Text color="gray.500">Je hebt nog geen budgetten ingesteld.</Text>
+        <Text color="gray.500">{t("budget.noBudgets")}</Text>
       ) : (
         budgets.map((budget) => {
           const neon = getNeonColor(budget.month); // ✔ PURE FUNCTIE, GEEN HOOK
@@ -62,18 +63,20 @@ export function BudgetOverviewPage({ budgets, loading }: BudgetOverviewProps) {
                     bgGradient={`linear(to-r, ${neon.text}, ${neon.color})`}
                     bgClip="text"
                   >
-                    {budget.month}
+                    {monthName(Number(budget.month.slice(5, 7)))}{" "}
+                    {budget.month.slice(0, 4)}
                   </Text>
 
                   <Text fontSize="md" color="gray.300">
-                    €{budget.total_budget}
+                    €{formatNumber(budget.total_budget)}
                   </Text>
                 </HStack>
 
                 <Divider borderColor="whiteAlpha.200" />
 
                 <Text fontSize="sm" color="gray.400">
-                  {budget.subBudgets?.length ?? 0} subbudgetten
+                  {budget.subBudgets?.length ?? 0}{" "}
+                  {t("budget.subBudgets").toLowerCase()}
                 </Text>
               </VStack>
             </Box>

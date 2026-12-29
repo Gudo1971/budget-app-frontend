@@ -10,6 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { useState } from "react";
 import { apiPost } from "@/lib/api/api";
+import { t } from "@/i18n/i18n";
 
 type Props = {
   userId: string;
@@ -41,10 +42,10 @@ export function NewCategoryModal({
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalOverlay />
       <ModalContent bg="gray.900" color="white">
-        <ModalHeader>Nieuwe categorie</ModalHeader>
+        <ModalHeader>{t("category.new")}</ModalHeader>
         <ModalBody>
           <Input
-            placeholder="Categorie naam"
+            placeholder={t("category.name")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             bg="gray.800"
@@ -53,10 +54,10 @@ export function NewCategoryModal({
         </ModalBody>
         <ModalFooter>
           <Button mr={3} onClick={onClose}>
-            Annuleren
+            {t("common.cancel")}
           </Button>
           <Button colorScheme="green" onClick={createCategory}>
-            Opslaan
+            {t("common.save")}
           </Button>
         </ModalFooter>
       </ModalContent>

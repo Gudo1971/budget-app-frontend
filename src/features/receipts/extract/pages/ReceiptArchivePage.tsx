@@ -3,6 +3,7 @@ import { Box, Spinner, Text, Flex, Heading } from "@chakra-ui/react";
 import { ReceiptCard } from "../../list/components/ReceiptCard";
 import { SettingsLauncher } from "../../../settings-enigine/SettingsLauncher";
 import { apiGet, apiDelete, apiBaseUrl } from "@/lib/api/api";
+import { t } from "@/i18n/i18n";
 
 type Receipt = {
   id: number;
@@ -48,7 +49,7 @@ export function ReceiptArchivePage() {
   return (
     <Box>
       <Flex justify="space-between" align="center" mb={4}>
-        <Heading size="md">Archief</Heading>
+        <Heading size="md">{t("nav.archive")}</Heading>
         <SettingsLauncher route="/receipts/settings" />
       </Flex>
 
@@ -56,14 +57,14 @@ export function ReceiptArchivePage() {
         <Box p={4}>
           <Spinner size="sm" />
           <Text ml={2} display="inline">
-            Archief laden…
+            {t("receipt.loadingArchive")}
           </Text>
         </Box>
       )}
 
       {!loading && receipts.length === 0 && (
         <Box p={4} color="gray.500">
-          Geen gearchiveerde bonnen.
+          {t("receipt.noArchived")}
         </Box>
       )}
 

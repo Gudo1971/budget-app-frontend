@@ -1,0 +1,87 @@
+// English texts for data/changelog.ts, by entry id
+export const changelogEn: Record<
+  number,
+  { title: string; description: string; changes?: string[] }
+> = {
+  1: {
+    title: "Automatic backend status and notifications",
+    description:
+      "The application automatically checks whether the backend is reachable and shows matching messages.",
+  },
+  2: {
+    title: "Changelog added",
+    description:
+      "Added a changelog that is reachable from the landing page, sorted by the latest update first.",
+  },
+  3: {
+    title: "Cloudinary integration for receipts",
+    description:
+      "Receipts can now be stored and managed with Cloudinary. Uploading has been improved and receipts can be deleted safely without losing linked transactions.",
+    changes: [
+      "Integrated Cloudinary for storing receipts.",
+      "Tested single and multi upload.",
+      "Added support for local and Cloudinary storage.",
+      "Made it possible to delete receipts from Cloudinary.",
+      "Linked transactions are kept when receipts are deleted.",
+      "Improved navigation to the receipt overview.",
+    ],
+  },
+  4: {
+    title: "Improved dashboard reliability",
+    description:
+      "The dashboard now shows income and expenses more reliably when loading and switching months. Temporary zero values have been replaced by clear loading and error messages.",
+    changes: [
+      "Transactions and income are now processed from a single data request.",
+      "Prevented separate month requests from overwriting each other.",
+      "Added a loading message so income no longer appears as €0.00 temporarily.",
+      "Added an error message with a 'Try again' button.",
+      "Improved automatic month selection to avoid showing the wrong data.",
+      "Kept the existing calculation of income and expenses.",
+    ],
+  },
+  5: {
+    title: "Correct budget progress and transaction dates",
+    description:
+      "The spending breakdown and budget progress now use the same budget and the same transactions. Transactions keep their correct calendar date, so income no longer shows up in the wrong month.",
+  },
+  6: {
+    title: "Categorising transactions",
+    description:
+      "Change the category through the badge or the pencil, or create a new category. The choice is saved and, where possible, remembered for future transactions from the same merchant. Existing subcategories are kept.",
+  },
+  7: {
+    title: "Creating new categories fixed",
+    description:
+      "Fixed an error when creating categories. New categories can still be created correctly after importing categories.",
+  },
+  8: {
+    title: "More reliable transaction import",
+    description:
+      "Transactions from CSV and PDF files are saved one after another with checks. After an interruption the remaining transactions stay available to retry.",
+  },
+  9: {
+    title: "Merchant preferences and database connections repaired",
+    description:
+      "Invalid confidence values of merchant preferences have been repaired without changing category choices. The calculation has been improved and the number of database connections is limited.",
+  },
+  10: {
+    title: "Reliable budget validation",
+    description:
+      "Category budgets together can no longer exceed the monthly budget. This check also applies to changes and simultaneous requests.",
+  },
+  11: {
+    title: "Budget analysis and navigation",
+    description:
+      "The spending analysis has its own page. Navigation and settings take the selected month into account and remaining category budgets are shown correctly.",
+  },
+  12: {
+    title: "Docker development environment",
+    description:
+      "The frontend, backend and PostgreSQL can be started locally with Docker. A separate test database has been set up for PostgreSQL integration tests.",
+  },
+  13: {
+    title: "Starting up and viewing updates",
+    description:
+      "The start button becomes available as soon as the backend responds, or after at most 90 seconds. The changelog is reachable from the landing page again.",
+  },
+};

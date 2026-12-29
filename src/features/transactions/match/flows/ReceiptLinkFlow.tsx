@@ -1,4 +1,5 @@
 import { Box, Spinner, Text, Heading } from "@chakra-ui/react";
+import { t } from "@/i18n/i18n";
 import {
   Receipt,
   ExtractedReceipt,
@@ -17,7 +18,7 @@ export function ReceiptLinkFlow({
   if (!extracted) {
     return (
       <Box>
-        <Spinner /> <Text>Bon wordt verwerkt…</Text>
+        <Spinner /> <Text>{t("receipt.processing")}</Text>
       </Box>
     );
   }
@@ -25,7 +26,7 @@ export function ReceiptLinkFlow({
   return (
     <Box>
       <Heading size="md" mb={3}>
-        Nieuwe transactie aanmaken
+        {t("txForm.createNew")}
       </Heading>
 
       <CreateTransactionForm

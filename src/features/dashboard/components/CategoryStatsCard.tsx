@@ -10,6 +10,8 @@ import {
   Progress,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { t, formatNumber } from "@/i18n/i18n";
+import { categoryName } from "@/i18n/names";
 
 type CategoryStat = {
   id: number;
@@ -37,7 +39,7 @@ export function CategoryStatsCard({
   return (
     <Card>
       <CardHeader>
-        <Heading size="md">Categorie Analyse</Heading>
+        <Heading size="md">{t("dashboard.categoryAnalysis")}</Heading>
       </CardHeader>
 
       <CardBody
@@ -64,12 +66,12 @@ export function CategoryStatsCard({
                 onClick={() => onSelectCategory?.(cat.id)}
               >
                 <HStack justify="space-between">
-                  <Text fontWeight="bold">{cat.name}</Text>
-                  <Text>€{cat.amount}</Text>
+                  <Text fontWeight="bold">{categoryName(cat.name)}</Text>
+                  <Text>€{formatNumber(cat.amount)}</Text>
                 </HStack>
 
                 <HStack justify="space-between" fontSize="sm" color={textMuted}>
-                  <Text>{cat.count} transacties</Text>
+                  <Text>{cat.count} {t("category.transactions")}</Text>
                   <Text>{percentage.toFixed(0)}%</Text>
                 </HStack>
 

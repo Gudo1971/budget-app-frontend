@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { t } from "@/i18n/i18n";
 
 async function fetchSplitItems(transactionId: string) {
   const res = await fetch(
@@ -21,7 +22,7 @@ export default function SplitPage() {
 
   return (
     <div>
-      <h1>Split Items</h1>
+      <h1>{t("receipt.splitItems")}</h1>
       <pre>{JSON.stringify(items, null, 2)}</pre>
     </div>
   );

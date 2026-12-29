@@ -2,6 +2,7 @@ import { Box, VStack, Text, SimpleGrid, useColorMode } from "@chakra-ui/react";
 import { StressIndicator } from "./StressIndicator";
 import { ProgressRing } from "../../../components/charts/ProgressRing";
 import { SectionHeader } from "../../../components/ui/SectionHeader";
+import { t } from "@/i18n/i18n";
 
 export function InsightBox({
   showStress,
@@ -47,13 +48,13 @@ export function InsightBox({
         {/* Header */}
         {showStress ? (
           <SectionHeader
-            label="Budgetanalyse"
-            info="Je budgetanalyse combineert je budgetverbruik, tempo en resterende dagen om je stressniveau te bepalen."
+            label={t("dashboard.budgetAnalysis")}
+            info={t("dashboard.budgetAnalysisInfo")}
           />
         ) : (
           <SectionHeader
-            label="Inzicht"
-            info="Dit inzicht helpt je beter begrijpen hoe je budget zich ontwikkelt."
+            label={t("dashboard.insight")}
+            info={t("dashboard.insightInfo")}
           />
         )}
 

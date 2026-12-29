@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { FiMonitor } from "react-icons/fi";
+import { t } from "@/i18n/i18n";
 
 export type SortableHeaderProps = {
   id: string;
@@ -83,7 +84,7 @@ export function SortableHeader({
 
           {/* Preview button + tooltip + blink */}
           <Tooltip
-            label="Open / sluit preview"
+            label={t("common.togglePreview")}
             placement="right"
             openDelay={300}
           >

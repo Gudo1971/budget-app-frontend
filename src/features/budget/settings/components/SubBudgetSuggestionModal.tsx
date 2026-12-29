@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { categoryName } from "@/i18n/names";
+import { t } from "@/i18n/i18n";
 
 type CategoryMeta = {
   id: number;
@@ -108,12 +110,12 @@ export function SubBudgetSuggestionModal({
             marginBottom: "16px",
           }}
         >
-          Slimme categorie‑suggesties
+          {t("budget.smartSuggestions")}
         </h2>
 
         {missing.length === 0 && (
           <p style={{ color: "#a0aec0", fontSize: "14px" }}>
-            Er zijn geen categorie‑suggesties beschikbaar.
+            {t("budget.noSuggestions")}
           </p>
         )}
 
@@ -129,7 +131,10 @@ export function SubBudgetSuggestionModal({
               }}
             >
               <p style={{ color: "#a0aec0", fontSize: "14px" }}>
-                {selected.length} van {missing.length} geselecteerd
+                {t("common.selectedOf", {
+                  count: selected.length,
+                  total: missing.length,
+                })}
               </p>
 
               <div style={{ display: "flex", gap: "8px" }}>
@@ -153,7 +158,7 @@ export function SubBudgetSuggestionModal({
                     (e.currentTarget.style.backgroundColor = "#1e293b")
                   }
                 >
-                  Alles selecteren
+                  {t("common.selectAll")}
                 </button>
 
                 {/* DESELECT ALL */}
@@ -176,7 +181,7 @@ export function SubBudgetSuggestionModal({
                     (e.currentTarget.style.backgroundColor = "#1e293b")
                   }
                 >
-                  Alles deselecteren
+                  {t("common.deselectAll")}
                 </button>
               </div>
             </div>
@@ -239,7 +244,7 @@ export function SubBudgetSuggestionModal({
                       }}
                     />
                     <span style={{ color: "#e2e8f0", fontSize: "14px" }}>
-                      {cat.name}
+                      {categoryName(cat.name)}
                     </span>
                   </div>
                 </label>
@@ -277,7 +282,7 @@ export function SubBudgetSuggestionModal({
               (e.currentTarget.style.backgroundColor = "#1e293b")
             }
           >
-            Sluiten
+            {t("common.close")}
           </button>
 
           {/* CONFIRM BUTTON */}
@@ -308,8 +313,8 @@ export function SubBudgetSuggestionModal({
               }}
             >
               {selected.length > 0
-                ? `${selected.length} Toevoegen`
-                : "Toevoegen"}
+                ? `${selected.length} ${t("common.add")}`
+                : t("common.add")}
             </button>
           )}
         </div>

@@ -18,8 +18,10 @@ import { useScrollSync } from "@/hooks/useScrollSync";
 import { apiPost } from "@/lib/api/api";
 import { updateTransactionCategory } from "@/lib/api/transactions";
 import type { Transaction } from "@/shared/types/Transaction";
+import { t as translate, formatNumber } from "@/i18n/i18n";
 
 import { rolloverBudget } from "../api/rollover";
+import { isMonthOver } from "../isMonthOver";
 import { CategoryList } from "../components/CategoryList";
 import { DistributeModal } from "../components/DistributeModal";
 import { DonutSection } from "../components/DonutSection";
@@ -61,7 +63,9 @@ export function BudgetInsightsPage() {
 
   const donutTransactions = useDonutTransactions(transactions, categories);
   const { grouped } = useBudgetGrouping(transactions, categories, budget);
-  const canRollover = remaining > 0;
+  // Rollover and distribution are decided only after the month has ended.
+  const monthOver = isMonthOver(`${year}-${month?.padStart(2, "0")}`);
+  const canRollover = remaining > 0 && monthOver;
 
   const [openMap, setOpenMap] = useState<Record<number, boolean>>({});
   const toggle = (id: number) =>
@@ -93,12 +97,12 @@ export function BudgetInsightsPage() {
     const refreshed = await refetchTransactions();
     if (!refreshed) {
       toast({
-        title: "Categorie opgeslagen",
-        description: "ververs de pagina om de wijziging te zien.",
+        title: translate("tx.categorySaved"),
+        description: translate("common.refreshPage"),
         status: "warning",
       });
     } else {
-      toast({ title: "Categorie opgeslagen", status: "success" });
+      toast({ title: translate("tx.categorySaved"), status: "success" });
     }
     closeCategoryModal();
     setSelectedTransaction(null);
@@ -129,7 +133,7 @@ export function BudgetInsightsPage() {
           variant="outline"
           colorScheme="cyan"
         >
-          Terug naar budget
+          {translate("budget.backToBudget")}
         </Button>
 
         <HStack align="flex-start" spacing={12} w="full" mt={8}>
@@ -188,14 +192,17 @@ export function BudgetInsightsPage() {
                             `${year}-${month?.padStart(2, "0")}`,
                           );
                           toast({
-                            title: "Rollover uitgevoerd",
-                            description: `${result.amount} toegevoegd aan ${result.to}`,
+                            title: translate("budget.rolloverDone"),
+                            description: translate("budget.rolloverAdded", {
+                              amount: result.amount,
+                              month: result.to,
+                            }),
                             status: "success",
                           });
                           refreshBudget();
                         } catch (err) {
                           toast({
-                            title: "Rollover mislukt",
+                            title: translate("budget.rolloverFailed"),
                             description:
                               err instanceof Error ? err.message : String(err),
                             status: "error",
@@ -205,7 +212,7 @@ export function BudgetInsightsPage() {
                         }
                       }}
                     >
-                      Rollover (optioneel)
+                      {translate("budget.rolloverOptional")}
                     </Button>
                   </HStack>
                 </Box>
@@ -214,10 +221,10 @@ export function BudgetInsightsPage() {
               <HStack justify="space-between">
                 <Box>
                   <Box fontSize="sm" color="gray.400">
-                    Inkomen
+                    {translate("common.income")}
                   </Box>
                   <Box fontSize="lg" fontWeight="bold">
-                    € {totalIncome.toFixed(2)}
+                    € {formatNumber(totalIncome)}
                   </Box>
                 </Box>
 
@@ -226,30 +233,36 @@ export function BudgetInsightsPage() {
                     Budget
                   </Box>
                   <Box fontSize="lg" fontWeight="bold">
-                    € {(budget?.total_budget ?? 0).toFixed(2)}
+                    € {formatNumber(budget?.total_budget ?? 0)}
                   </Box>
                 </Box>
 
                 <Box textAlign="right">
                   <Box fontSize="sm" color="gray.400">
-                    Over
+                    {translate("common.left")}
                   </Box>
                   <Box
                     as="button"
                     onClick={() => {
-                      if (remaining <= 0) return;
+                      if (!canRollover) return;
                       setRolloverModalOpen(true);
                     }}
                     fontSize="lg"
                     fontWeight="bold"
                     color={remaining >= 0 ? "green.300" : "red.300"}
-                    textDecoration={remaining > 0 ? "underline" : "none"}
-                    cursor={remaining > 0 ? "pointer" : "default"}
+                    textDecoration={canRollover ? "underline" : "none"}
+                    cursor={canRollover ? "pointer" : "default"}
                   >
-                    € {remaining.toFixed(2)}
+                    € {formatNumber(remaining)}
                   </Box>
                 </Box>
               </HStack>
+
+              {remaining > 0 && !monthOver && (
+                <Box fontSize="xs" color="gray.400" mt={2}>
+                  {translate("budget.afterMonthHint")}
+                </Box>
+              )}
             </Box>
 
             <Box flex="1" minW="0" maxH="40vh" overflowY="auto" pr={2} mt={6}>

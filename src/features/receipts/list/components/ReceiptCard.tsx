@@ -1,6 +1,7 @@
 import { Box, HStack, VStack, Text, IconButton, Badge } from "@chakra-ui/react";
 import { DeleteIcon, DownloadIcon } from "@chakra-ui/icons";
 import { apiBaseUrl } from "@/lib/api/api";
+import { t, getLocale } from "@/i18n/i18n";
 
 export type Receipt = {
   id: number;
@@ -62,20 +63,21 @@ export function ReceiptCard({
             </Text>
 
             {receipt.status === "pending" && (
-              <Badge colorScheme="yellow">In afwachting</Badge>
+              <Badge colorScheme="yellow">{t("receipt.pending")}</Badge>
             )}
 
             {receipt.status === "linked" && (
-              <Badge colorScheme="green">Gekoppeld</Badge>
+              <Badge colorScheme="green">{t("receipt.linked")}</Badge>
             )}
 
             {receipt.status === "archived" && (
-              <Badge colorScheme="purple">Gearchiveerd</Badge>
+              <Badge colorScheme="purple">{t("receipt.archived")}</Badge>
             )}
           </HStack>
 
           <Text fontSize="sm" color="gray.400">
-            Geüpload op {new Date(receipt.uploaded_at).toLocaleString()}
+            {t("receipt.uploadedOn")}{" "}
+            {new Date(receipt.uploaded_at).toLocaleString(getLocale())}
           </Text>
         </VStack>
 
@@ -96,7 +98,7 @@ export function ReceiptCard({
           />
 
           <IconButton
-            aria-label="Verwijder"
+            aria-label={t("common.delete")}
             icon={<DeleteIcon />}
             size="sm"
             bg="gray.800"

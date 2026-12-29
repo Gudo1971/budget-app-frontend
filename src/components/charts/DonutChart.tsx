@@ -8,8 +8,10 @@ import {
 } from "@chakra-ui/react";
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { categoryName } from "@/i18n/names";
 import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryNeonColor } from "@/hooks/useCategoryNeonColor";
+import { t, formatNumber } from "@/i18n/i18n";
 
 type DonutChartProps = {
   data:
@@ -95,7 +97,7 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
       {!hasData ? (
         <VStack gap={2} w="full" align="center">
           <Text fontSize="sm" color="gray.500">
-            Geen uitgaven om te tonen.
+            {t("chart.noExpensesToShow")}
           </Text>
         </VStack>
       ) : (
@@ -217,7 +219,7 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
                 opacity={0.8}
                 color={centerLabelColor}
               >
-                {top.name === "Over" ? "Niet besteed" : top.name}
+                {top.name === "Over" ? t("chart.unspent") : categoryName(top.name)}
               </Text>
             </Box>
 
@@ -237,8 +239,8 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
                 pointerEvents="none"
                 whiteSpace="nowrap"
               >
-                {hovered === "Over" ? "Niet besteed" : hovered}: €
-                {sortedLegend.find((i) => i.name === hovered)?.value.toFixed(2)}{" "}
+                {hovered === "Over" ? t("chart.unspent") : categoryName(hovered)}: €
+                {formatNumber(sortedLegend.find((i) => i.name === hovered)?.value ?? 0)}{" "}
                 (
                 {(
                   (sortedLegend.find((i) => i.name === hovered)?.value! /
@@ -301,11 +303,11 @@ export function DonutChart({ data, remaining, onReady }: DonutChartProps) {
                         }
                       />
                       <Text fontSize="xs" fontWeight="600" color="white">
-                        {item.name === "Over" ? "Niet besteed" : item.name}
+                        {item.name === "Over" ? t("chart.unspent") : categoryName(item.name)}
                       </Text>
                     </HStack>
 
-                    <Text fontSize="xs">€{item.value.toFixed(2)}</Text>
+                    <Text fontSize="xs">€{formatNumber(item.value)}</Text>
                   </HStack>
                 );
               })}

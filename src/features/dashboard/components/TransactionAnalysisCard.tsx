@@ -6,6 +6,7 @@ import { generateRealisticInsight } from "../../../lib/ai/realisticInsights";
 import { SubSectionHeader } from "../../../components/ui/SubSectionHeader";
 import type { Category } from "@/features/categories/types/Category";
 import { getCategoryName } from "@/shared/constants/categories";
+import { t, formatNumber } from "@/i18n/i18n";
 
 export type TransactionAnalysisCardProps = {
   total: number;
@@ -73,8 +74,8 @@ export const TransactionAnalysisCard = (
     <CardWrapper>
       <VStack align="start" spacing={4} w="full">
         <SectionHeader
-          label="Transactie-analyse"
-          info="Dit inzicht helpt je begrijpen hoe jouw uitgaven verdeeld zijn over categorieën en welke uitgaven het zwaarst wegen in je maandbudget."
+          label={t("dashboard.analysisTitle")}
+          info={t("dashboard.analysisInfo")}
         />
 
         <Box
@@ -91,8 +92,8 @@ export const TransactionAnalysisCard = (
           </Text>
 
           <SubSectionHeader
-            label="Uitgavenverdeling"
-            info="Deze grafiek laat zien hoe jouw uitgaven verdeeld zijn over categorieën."
+            label={t("dashboard.spendingSplit")}
+            info={t("dashboard.spendingSplitInfo")}
           />
 
           <Box w="full" mt={3}>
@@ -101,7 +102,7 @@ export const TransactionAnalysisCard = (
 
           <Box mt={5}>
             <Text fontSize="sm" color="gray.400" mb={1}>
-              Budgetvoortgang
+              {t("dashboard.budgetProgress")}
             </Text>
 
             <Box
@@ -126,8 +127,11 @@ export const TransactionAnalysisCard = (
             </Box>
 
             <Text fontSize="xs" color="gray.400" mt={1}>
-              €{spent.toFixed(2)} van €{budget.toFixed(2)} uitgegeven — €
-              {remaining.toFixed(2)} over
+              {t("dashboard.spentOfBudget", {
+                spent: formatNumber(spent),
+                budget: formatNumber(budget),
+                left: formatNumber(remaining),
+              })}
             </Text>
           </Box>
         </Box>

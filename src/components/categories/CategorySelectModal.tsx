@@ -16,7 +16,9 @@ import {
 } from "@chakra-ui/react";
 
 import { useEffect, useState } from "react";
+import { categoryName, merchantName } from "@/i18n/names";
 import type { Category } from "@/features/categories/types/Category";
+import { t } from "@/i18n/i18n";
 
 export function CategorySelectModal({
   isOpen,
@@ -58,7 +60,7 @@ export function CategorySelectModal({
       await onSelectCategory(categoryId);
     } catch (err) {
       console.error("Categorie opslaan mislukt:", err);
-      setError("De categorie kon niet worden opgeslagen. Probeer het opnieuw.");
+      setError(t("category.saveError"));
     } finally {
       setIsSaving(false);
     }
@@ -80,8 +82,8 @@ export function CategorySelectModal({
       console.error("Categorie aanmaken of koppelen mislukt:", err);
       setError(
         created
-          ? "De categorie is aangemaakt, maar niet gekoppeld. Kies de nieuwe categorie om opnieuw te proberen."
-          : "De categorie kon niet worden aangemaakt. Probeer het opnieuw.",
+          ? t("category.createdNotLinked")
+          : t("category.createError"),
       );
     } finally {
       setIsCreating(false);
@@ -101,26 +103,26 @@ export function CategorySelectModal({
       <ModalOverlay />
       <ModalContent>
         <ModalHeader>
-          Categoriseer {merchant ? `– ${merchant}` : ""}
+          {t("category.categorize")} {merchant ? `– ${merchantName(merchant)}` : ""}
         </ModalHeader>
         <ModalCloseButton isDisabled={isSaving} />
 
         <ModalBody>
           <VStack align="stretch" spacing={4}>
             <Text fontSize="sm" color="gray.500">
-              Kies een categorie
+              {t("category.choose")}
             </Text>
 
             {categoriesLoading && (
               <Text role="status" fontSize="sm">
-                Categorieën laden...
+                {t("category.loading")}
               </Text>
             )}
 
             {categoriesError && (
               <Box>
                 <Text role="alert" color="red.400" fontSize="sm">
-                  Categorieën konden niet worden geladen.
+                  {t("category.loadError")}
                 </Text>
                 <Button
                   size="sm"
@@ -129,7 +131,7 @@ export function CategorySelectModal({
                   isLoading={categoriesLoading}
                   isDisabled={isSaving}
                 >
-                  Opnieuw laden
+                  {t("common.reload")}
                 </Button>
               </Box>
             )}
@@ -150,7 +152,7 @@ export function CategorySelectModal({
                   isDisabled={isSaving}
                   onClick={() => void handleSelect(cat.id)}
                 >
-                  {cat.name}
+                  {categoryName(cat.name)}
                 </Button>
               ))}
             </VStack>
@@ -160,12 +162,12 @@ export function CategorySelectModal({
             {/* ⭐ Nieuwe categorie aanmaken */}
             <Box>
               <Text fontSize="sm" mb={2}>
-                Nieuwe categorie
+                {t("category.new")}
               </Text>
 
               <HStack>
                 <Input
-                  placeholder="Naam categorie"
+                  placeholder={t("category.name")}
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
                   isDisabled={isSaving}
@@ -176,7 +178,7 @@ export function CategorySelectModal({
                   isLoading={isCreating}
                   isDisabled={isSaving || !newCategory.trim()}
                 >
-                  Voeg toe
+                  {t("common.add")}
                 </Button>
               </HStack>
             </Box>
@@ -185,7 +187,7 @@ export function CategorySelectModal({
 
         <ModalFooter>
           <Button onClick={onClose} variant="ghost" isDisabled={isSaving}>
-            Sluiten
+            {t("common.close")}
           </Button>
         </ModalFooter>
       </ModalContent>
