@@ -96,4 +96,16 @@ export const changelogEn: Record<
       "App, landing page, changelog and default categories are also available in English.",
     ],
   },
+  15: {
+    title: "Smarter budgeting with category budgets",
+    description:
+      "The smart suggestion reuses last month's amounts, category budgets show by color how you are doing and transactions are easier to move.",
+    changes: [
+      "Smart suggestion with editable amounts taken from the previous month's category budgets.",
+      "Green border within budget, red border when exceeded and a note when no budget is set.",
+      "Transactions can be moved to any expense category; the app remembers the choice for that merchant.",
+      "More merchants and payment descriptions are recognised automatically.",
+      "The smart suggestion now also works in months with fewer than 31 days.",
+    ],
+  },
 };

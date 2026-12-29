@@ -182,6 +182,14 @@ export const en = {
     totalRequiredText:
       "Your total budget cannot be 0. Enter an amount before leaving this page.",
     viewSuggestion: "View smart suggestion",
+    applySuggestions: "apply",
+    noBudgetSet: "no budget set",
+    suggestionFromPrevious:
+      "Amounts come from your sub-budgets of the previous month. Without a previous amount they are €0.",
+    suggestionTotal: "Total allocated: €{total} of €{budget}",
+    suggestionOverBudget:
+      "Total €{total} is higher than the monthly budget of €{budget}. Adjust the amounts.",
+    suggestionFailed: "Not all amounts could be saved.",
     total: "total",
     ofBudget: "of your budget",
     allocation: {
@@ -367,6 +375,7 @@ export const en = {
     changeCategory: "Change category",
     edit: "Edit transaction",
     moveTitle: "Move transaction",
+    noSubBudget: "no sub-budget yet",
     toggleDetails: "Show transaction details",
   },
 

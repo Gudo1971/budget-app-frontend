@@ -134,4 +134,19 @@ export const changelog = [
       "App, landingspagina, changelog en standaardcategorieën ook in het Engels.",
     ],
   },
+  {
+    id: 15,
+    type: "improvement",
+    date: "2026-12-29",
+    title: "Slimmer budgetteren met subbudgetten",
+    description:
+      "Het slimme voorstel neemt bedragen van de vorige maand over, subbudgetten tonen met kleur hoe je ervoor staat en transacties zijn makkelijker te verplaatsen.",
+    changes: [
+      "Slim voorstel met aanpasbare bedragen uit de subbudgetten van de vorige maand.",
+      "Groene rand binnen budget, rode rand bij overschrijding en een melding als er geen budget is ingesteld.",
+      "Transacties kunnen naar elke uitgavencategorie worden verplaatst; de app onthoudt de keuze voor die winkel.",
+      "Meer winkels en betaalomschrijvingen worden automatisch herkend.",
+      "Het slimme voorstel werkt nu ook in maanden met minder dan 31 dagen.",
+    ],
+  },
 ];

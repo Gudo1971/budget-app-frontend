@@ -13,6 +13,7 @@ import { useState, useEffect } from "react";
 import { categoryName } from "@/i18n/names";
 import { SubBudget } from "../../types/SubBudget";
 import { t, formatNumber } from "@/i18n/i18n";
+import { useCategories } from "@/features/categories/hooks/useCategories";
 
 export function MoveTransactionModal({
   isOpen,
@@ -28,6 +29,7 @@ export function MoveTransactionModal({
   onMove: (newCategoryId: number) => Promise<void>;
 }) {
   const [target, setTarget] = useState(transaction?.category_id ?? 0);
+  const { categories } = useCategories();
 
   // Update target wanneer transaction verandert
   useEffect(() => {
@@ -53,11 +55,15 @@ export function MoveTransactionModal({
             value={target}
             onChange={(e) => setTarget(Number(e.target.value))}
           >
-            {subBudgets.map((sb) => (
-              <option key={sb.id} value={sb.category_id}>
-                {categoryName(sb.category_name)}
-              </option>
-            ))}
+            {categories
+              .filter((category) => category.id !== 12) // geen inkomen
+              .map((category) => (
+                <option key={category.id} value={category.id}>
+                  {categoryName(category.name)}
+                  {!subBudgets.some((sb) => sb.category_id === category.id) &&
+                    ` (${t("tx.noSubBudget")})`}
+                </option>
+              ))}
           </Select>
         </ModalBody>
 
