@@ -37,13 +37,23 @@ export function SubBudgetItem({
   // ⭐ Nieuw: open-state per transactie
   const [openTxMap, setOpenTxMap] = useState<Record<number, boolean>>({});
 
+  // ⭐ Vergelijk in centen, zodat afrondingsruis niet als overschrijding telt
+  const budgetCents = Math.round(Number(item.amount) * 100);
+  const spentCents = Math.round((item.spent ?? 0) * 100);
+  const borderColor =
+    budgetCents === 0
+      ? "gray.700"
+      : spentCents > budgetCents
+        ? "red.500"
+        : "green.500";
+
   return (
     <Box
       bg="gray.800"
       p={2}
       borderRadius="md"
       border="1px solid"
-      borderColor={(item.spent ?? 0) > item.amount ? "red.500" : "gray.700"}
+      borderColor={borderColor}
     >
       {/* HEADER */}
       <HStack
@@ -60,8 +70,10 @@ export function SubBudgetItem({
             </Text>
 
             <Text fontSize="xs" color="gray.400">
-              €{formatNumber(item.spent ?? 0)} {t("common.spent").toLowerCase()} •
-              €{formatNumber(item.amount)} {t("common.budget").toLowerCase()}
+              €{formatNumber(item.spent ?? 0)} {t("common.spent").toLowerCase()} •{" "}
+              {budgetCents === 0
+                ? t("budget.noBudgetSet")
+                : `€${formatNumber(item.amount)} ${t("common.budget").toLowerCase()}`}
             </Text>
           </VStack>
         </HStack>

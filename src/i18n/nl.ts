@@ -182,6 +182,14 @@ export const nl = {
     totalRequiredText:
       "Je totaalbudget kan niet 0 zijn. Vul een bedrag in voordat je deze pagina verlaat.",
     viewSuggestion: "Slim voorstel bekijken",
+    applySuggestions: "toepassen",
+    noBudgetSet: "geen budget ingesteld",
+    suggestionFromPrevious:
+      "Bedragen komen uit je subbudgetten van de vorige maand. Zonder vorig bedrag staat er €0.",
+    suggestionTotal: "Totaal toegewezen: €{total} van €{budget}",
+    suggestionOverBudget:
+      "Totaal €{total} is hoger dan het maandbudget van €{budget}. Pas de bedragen aan.",
+    suggestionFailed: "Niet alle bedragen konden worden opgeslagen.",
     total: "totaal",
     ofBudget: "van je budget",
     allocation: {
@@ -368,6 +376,7 @@ export const nl = {
     changeCategory: "Categorie wijzigen",
     edit: "Bewerk transactie",
     moveTitle: "Transactie verplaatsen",
+    noSubBudget: "nog geen subbudget",
     toggleDetails: "Transactiedetails tonen",
   },
 

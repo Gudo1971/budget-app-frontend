@@ -1,49 +1,51 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { categoryName } from "@/i18n/names";
-import { t } from "@/i18n/i18n";
+import { t, formatNumber } from "@/i18n/i18n";
 
-type CategoryMeta = {
+type Suggestion = {
   id: number;
   name: string;
   color: string;
-};
-
-type ExistingSubBudget = {
-  category_id: number;
+  subBudgetId?: number;
+  amount: number;
 };
 
 type SubBudgetSuggestionModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  month: string;
-  categories: CategoryMeta[];
-  existingSubBudgets: ExistingSubBudget[];
-  onCreateMany: (items: { category_id: number; amount: number }[]) => void;
+  suggestions: Suggestion[];
+  allocated: number;
+  monthBudget: number;
+  onApply: (
+    items: { subBudgetId?: number; category_id: number; amount: number }[],
+  ) => Promise<void>;
 };
 
 export function SubBudgetSuggestionModal({
   isOpen,
   onClose,
-  month,
-  categories,
-  existingSubBudgets,
-  onCreateMany,
+  suggestions: missing,
+  allocated,
+  monthBudget,
+  onApply,
 }: SubBudgetSuggestionModalProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const existingIds = useMemo(
-    () => new Set(existingSubBudgets.map((sb) => sb.category_id)),
-    [existingSubBudgets],
-  );
-
-  const missing = useMemo(
-    () => categories.filter((c) => !existingIds.has(c.id)),
-    [categories, existingIds],
-  );
-
   const [selected, setSelected] = useState<number[]>([]);
+  const [edited, setEdited] = useState<Record<number, string>>({});
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const amountOf = (s: Suggestion) =>
+    Math.max(0, Number(edited[s.id] ?? s.amount) || 0);
+
+  const chosen = missing.filter((s) => selected.includes(s.id));
+  const chosenTotal = chosen.reduce((sum, s) => sum + amountOf(s), 0);
+  const total = Math.round((allocated + chosenTotal) * 100) / 100;
+  const overBudget = chosenTotal > 0 && total > monthBudget;
+  const disabled = chosen.length === 0 || overBudget || saving;
 
   function selectAll() {
     setSelected(missing.map((c) => c.id));
@@ -59,14 +61,25 @@ export function SubBudgetSuggestionModal({
     );
   }
 
-  function handleConfirm() {
-    const items = selected.map((id) => ({
-      category_id: id,
-      amount: 0,
-    }));
-
-    onCreateMany(items);
-    onClose();
+  async function handleConfirm() {
+    setSaving(true);
+    setFailed(false);
+    try {
+      await onApply(
+        chosen.map((s) => ({
+          subBudgetId: s.subBudgetId,
+          category_id: s.id,
+          amount: amountOf(s),
+        })),
+      );
+      setSelected([]);
+      setEdited({});
+      onClose();
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (!mounted || !isOpen) {
@@ -121,6 +134,16 @@ export function SubBudgetSuggestionModal({
 
         {missing.length > 0 && (
           <>
+            <p
+              style={{
+                color: "#a0aec0",
+                fontSize: "13px",
+                marginBottom: "12px",
+              }}
+            >
+              {t("budget.suggestionFromPrevious")}
+            </p>
+
             {/* HEADER */}
             <div
               style={{
@@ -132,7 +155,7 @@ export function SubBudgetSuggestionModal({
             >
               <p style={{ color: "#a0aec0", fontSize: "14px" }}>
                 {t("common.selectedOf", {
-                  count: selected.length,
+                  count: chosen.length,
                   total: missing.length,
                 })}
               </p>
@@ -247,9 +270,62 @@ export function SubBudgetSuggestionModal({
                       {categoryName(cat.name)}
                     </span>
                   </div>
+
+                  <span
+                    style={{
+                      marginLeft: "auto",
+                      color: "#a0aec0",
+                      fontSize: "14px",
+                    }}
+                  >
+                    €
+                  </span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    aria-label={categoryName(cat.name)}
+                    value={edited[cat.id] ?? cat.amount}
+                    onChange={(e) => {
+                      setEdited((prev) => ({
+                        ...prev,
+                        [cat.id]: e.target.value,
+                      }));
+                      if (!selected.includes(cat.id)) toggle(cat.id);
+                    }}
+                    style={{
+                      width: "96px",
+                      padding: "4px 8px",
+                      borderRadius: "6px",
+                      backgroundColor: "#0f172a",
+                      color: "#e2e8f0",
+                      border: "1px solid #2d3748",
+                      textAlign: "right",
+                    }}
+                  />
                 </label>
               ))}
             </div>
+
+            <p
+              role="status"
+              style={{
+                marginTop: "12px",
+                fontSize: "14px",
+                color: overBudget || failed ? "#fc8181" : "#a0aec0",
+              }}
+            >
+              {t(
+                overBudget
+                  ? "budget.suggestionOverBudget"
+                  : "budget.suggestionTotal",
+                {
+                  total: formatNumber(total),
+                  budget: formatNumber(monthBudget),
+                },
+              )}
+              {failed && ` ${t("budget.suggestionFailed")}`}
+            </p>
           </>
         )}
 
@@ -289,32 +365,30 @@ export function SubBudgetSuggestionModal({
           {missing.length > 0 && (
             <button
               onClick={handleConfirm}
-              disabled={selected.length === 0}
+              disabled={disabled}
               style={{
                 padding: "10px 16px",
                 borderRadius: "6px",
                 backgroundColor: "#2EE9D1", // AQUA
                 color: "#0A0F1A",
                 border: "1px solid #00C4E6",
-                cursor: selected.length === 0 ? "not-allowed" : "pointer",
+                cursor: disabled ? "not-allowed" : "pointer",
                 fontWeight: "600",
                 fontSize: "14px",
-                opacity: selected.length === 0 ? 0.4 : 1,
+                opacity: disabled ? 0.4 : 1,
               }}
               onMouseEnter={(e) => {
-                if (selected.length > 0) {
+                if (!disabled) {
                   e.currentTarget.style.backgroundColor = "#5FF3E0"; // lighter aqua
                 }
               }}
               onMouseLeave={(e) => {
-                if (selected.length > 0) {
-                  e.currentTarget.style.backgroundColor = "#2EE9D1";
-                }
+                e.currentTarget.style.backgroundColor = "#2EE9D1";
               }}
             >
-              {selected.length > 0
-                ? `${selected.length} ${t("common.add")}`
-                : t("common.add")}
+              {chosen.length > 0
+                ? `${chosen.length} ${t("budget.applySuggestions")}`
+                : t("budget.applySuggestions")}
             </button>
           )}
         </div>
