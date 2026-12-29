@@ -119,4 +119,19 @@ export const changelog = [
     description:
       "De startknop wordt beschikbaar zodra de backend reageert of na maximaal 90 seconden. De changelog is weer bereikbaar vanaf de landingspagina.",
   },
+  {
+    id: 14,
+    type: "feature",
+    date: "2026-12-29",
+    title: "Nieuw budgetoverzicht en Engelse taal",
+    description:
+      "De budgetpagina toont je subbudgetten naast de verdeling van het maandbudget, en de app is in het Nederlands en Engels te gebruiken.",
+    changes: [
+      "Overzicht van subbudgetten met uitgaven, resterend bedrag en voortgangsbalk.",
+      "Donutdiagram met de verdeling van het maandbudget, inclusief niet-toegewezen budget.",
+      "Rollover en totaal maandbudget zichtbaar, en een inkomensvoorstel op basis van eerdere maanden.",
+      "Bij het verwijderen van een subbudget behouden transacties hun categorie.",
+      "App, landingspagina, changelog en standaardcategorieën ook in het Engels.",
+    ],
+  },
 ];
