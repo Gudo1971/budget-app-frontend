@@ -7,6 +7,30 @@ export const en = {
     archive: "Archive",
   },
 
+  savings: {
+    title: "My savings goals",
+    errorLoading: "could not load savings goals.",
+    empty: "You haven't created any savings goals yet.",
+    goalName: "Savings goal name",
+    targetAmount: "Target amount",
+    initialAmount: "Initial balance",
+    deadline: "Target date",
+    createGoal: "Create savings goal",
+    saveChanges: "Save changes",
+    editGoal: "Edit savings goal",
+    freeSavings: "Free savings",
+    errors: {
+      INVALID_NAME: "Enter a name for the savings goal.",
+      INVALID_TARGET_AMOUNT:
+        "Enter a valid target amount greater than €0, with no more than two decimal places.",
+      INVALID_INITIAL_AMOUNT:
+        "Enter a valid initial balance of at least €0, with no more than two decimal places.",
+      CREATE_FAILED: "Could not create the savings goal. Please try again.",
+
+      UPDATE_FAILED: "The savings goal could not be updated.",
+    },
+  },
+
   landing: {
     title: "Budget App Under Development",
     tagline: "A modern, fast and smart way to manage your money.",

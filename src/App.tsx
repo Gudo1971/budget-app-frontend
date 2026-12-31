@@ -5,6 +5,7 @@ import DashboardPage from "./pages/dashboard/DashboardPage";
 import InsightsPage from "./pages/dashboard/DashboardInsights";
 import SplitPage from "./features/receipts/extract/pages/SplitPage";
 import TransactionsPage from "./features/transactions/components/create/list/pages/TransactionsPage";
+import { SavingsOverviewPage } from "./features/savings/pages/SavingsOverviewPage";
 import Layout from "./lib/layout/Layout";
 import { ReceiptListPage } from "./features/receipts/extract/pages/ReceiptListPage";
 import ReceiptSettingsPage from "./features/receipts/extract/pages/ReceiptSettingPage";
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="receipts" element={<ReceiptListPage />} />
         <Route path="upload-receipt" element={<UploadReceiptEntry />} />
         <Route path="receipts/archive" element={<ReceiptArchivePage />} />
+        <Route path="savings" element={<SavingsOverviewPage />} />
         <Route
           path="budget/settings/:year/:month"
           element={<BudgetSettingsPage />}

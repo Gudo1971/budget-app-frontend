@@ -7,6 +7,30 @@ export const nl = {
     archive: "Archief",
   },
 
+  savings: {
+    title: "Mijn spaardoelen",
+    errorLoading: "Spaardoelen konden niet worden geladen.",
+    empty: "Je hebt nog geen spaardoelen aangemaakt.",
+    goalName: "Naam van het spaardoel",
+    targetAmount: "Doelbedrag",
+    initialAmount: "Startsaldo",
+    deadline: "Streefdatum",
+    createGoal: "Spaardoel aanmaken",
+    editGoal: "Spaardoel bewerken",
+    saveChanges: "Wijzigingen opslaan",
+    freeSavings: "Vrij sparen",
+    errors: {
+      INVALID_NAME: "Vul een naam voor het spaardoel in.",
+      INVALID_TARGET_AMOUNT:
+        "Voer een geldig doelbedrag groter dan € 0 in, met maximaal twee decimalen.",
+      INVALID_INITIAL_AMOUNT:
+        "Voer een geldig startsaldo in van minimaal € 0, met maximaal twee decimalen.",
+      CREATE_FAILED:
+        "Het spaardoel kon niet worden aangemaakt. Probeer het opnieuw.",
+      UPDATE_FAILED: "Het spaardoel kon niet worden bijgewerkt.",
+    },
+  },
+
   landing: {
     title: "Budget App in ontwikkeling",
     tagline: "Een moderne, snelle en slimme manier om je geld te beheren.",
@@ -172,8 +196,7 @@ export const nl = {
     smartSuggestions: "Slimme categorie‑suggesties",
     spendingAnalysis: "Uitgavenanalyse",
     subBudgets: "Sub‑budgetten",
-    suggestedAmount:
-      "Dit is een voorgesteld bedrag. Sla op om te bevestigen.",
+    suggestedAmount: "Dit is een voorgesteld bedrag. Sla op om te bevestigen.",
     suggestionNote: "Op basis van je inkomen in de laatste 3 maanden",
     toggleCategory: "Categorie in- of uitklappen",
     totalLeft: "Totaal over",
@@ -214,7 +237,8 @@ export const nl = {
     addNew: "Nieuwe categorie toevoegen",
     categorize: "Categoriseer",
     choose: "Kies een categorie",
-    createError: "De categorie kon niet worden aangemaakt. Probeer het opnieuw.",
+    createError:
+      "De categorie kon niet worden aangemaakt. Probeer het opnieuw.",
     createdNotLinked:
       "De categorie is aangemaakt, maar niet gekoppeld. Kies de nieuwe categorie om opnieuw te proberen.",
     fixed: "Vaste kosten",
@@ -387,7 +411,7 @@ export const nl = {
     category: "Categorie",
     confidence: "AI‑vertrouwen",
     why: "Waarom?",
-    aiConfidence: "AI‑vertrouwen"
+    aiConfidence: "AI‑vertrouwen",
   },
 
   // 🔥 Nieuw: categorie‑namen voor CategoryBadge
@@ -406,12 +430,9 @@ export const nl = {
   },
 
   csv: {
-  uploadButton: "CSV uploaden",
-  selected: "Geselecteerd bestand",
-  errorInvalid: "Dit is geen geldig CSV‑bestand.",
-  errorParse: "Het CSV‑bestand kon niet worden gelezen.",
-}
-
-}
-
-
+    uploadButton: "CSV uploaden",
+    selected: "Geselecteerd bestand",
+    errorInvalid: "Dit is geen geldig CSV‑bestand.",
+    errorParse: "Het CSV‑bestand kon niet worden gelezen.",
+  },
+};
