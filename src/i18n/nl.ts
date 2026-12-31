@@ -19,6 +19,14 @@ export const nl = {
     editGoal: "Spaardoel bewerken",
     saveChanges: "Wijzigingen opslaan",
     freeSavings: "Vrij sparen",
+    goalsTab: "Spaardoelen",
+    transactionsTab: "Spaartransacties",
+    balanceAfter: "Saldo na transactie",
+    deposit: "Storting",
+    withdrawal: "Opname",
+    openingBalance: "Openingssaldo",
+    internalTransfer: "Interne verplaatsing",
+    noTransactions: "Er zijn nog geen spaartransacties.",
     errors: {
       INVALID_NAME: "Vul een naam voor het spaardoel in.",
       INVALID_TARGET_AMOUNT:

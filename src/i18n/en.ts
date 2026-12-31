@@ -19,6 +19,14 @@ export const en = {
     saveChanges: "Save changes",
     editGoal: "Edit savings goal",
     freeSavings: "Free savings",
+    goalsTab: "Savings goals",
+    transactionsTab: "Savings transactions",
+    balanceAfter: "Balance after transaction",
+    deposit: "Deposit",
+    withdrawal: "Withdrawal",
+    openingBalance: "Opening balance",
+    internalTransfer: "Internal transfer",
+    noTransactions: "There are no savings transactions yet.",
     errors: {
       INVALID_NAME: "Enter a name for the savings goal.",
       INVALID_TARGET_AMOUNT:
