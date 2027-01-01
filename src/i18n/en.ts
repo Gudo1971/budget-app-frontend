@@ -1,6 +1,7 @@
 export const en = {
   nav: {
     transactions: "Transactions",
+    savings: "Savings Goals",
     budgets: "Budgets",
     receipts: "Receipts",
     overview: "Overview",
@@ -34,6 +35,18 @@ export const en = {
     transferSubmit: "Transfer money",
     editComment: "Edit comment",
     saveComment: "Save comment",
+    archiveTab: "Archive",
+    archiveEmpty: "There are no archived savings goals yet.",
+    archiveGoal: "Archive",
+    availableBalance: "Available balance",
+    remainingToDistribute: "Remaining to distribute",
+    addDestination: "Add destination",
+    confirmArchiveTitle: "Archive savings goal?",
+    confirmArchiveMessage:
+      "Are you sure you want to archive this savings goal? The transaction history will be preserved.",
+    archiveError: "Failed to archive the savings goal. Please try again.",
+    archived: "Archived",
+
     errors: {
       INVALID_NAME: "Enter a name for the savings goal.",
       INVALID_TARGET_AMOUNT:

@@ -1,6 +1,7 @@
 export const nl = {
   nav: {
     transactions: "Transacties",
+    savings: "Spaardoelen",
     budgets: "Budgetten",
     receipts: "Bonnen",
     overview: "Overzicht",
@@ -34,6 +35,18 @@ export const nl = {
     transferSubmit: "Geld verplaatsen",
     editComment: "Opmerking bewerken",
     saveComment: "Opmerking opslaan",
+    archiveTab: "Archief",
+    archiveEmpty: "Er zijn nog geen gearchiveerde spaardoelen.",
+    archiveGoal: "Archiveren",
+    availableBalance: "Beschikbaar saldo",
+    remainingToDistribute: "Nog te verdelen",
+    addDestination: "Bestemming toevoegen",
+    confirmArchiveTitle: "Spaardoel archiveren?",
+    confirmArchiveMessage:
+      "Weet je zeker dat je dit spaardoel wilt archiveren? De transactiegeschiedenis blijft behouden.",
+    archiveError: "Het archiveren is mislukt. Probeer het opnieuw.",
+    archived: "Gearchiveerd",
+
     errors: {
       INVALID_NAME: "Vul een naam voor het spaardoel in.",
       INVALID_TARGET_AMOUNT:

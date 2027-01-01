@@ -20,16 +20,24 @@ import { useState, useEffect } from "react";
 import type { SavingsGoal } from "../types/SavingsGoal";
 import { FreeSavingsCard } from "../components/FreeSavingsCard";
 import { SavingsTransactionsPage } from "./SavingsTransactionsPage";
+import { ArchiveSavingsGoalForm } from "../components/ArchiveSavingsGoalForm";
 
 export function SavingsOverviewPage() {
   const { goals, loading, error, refreshGoals } = useSavingsGoals();
   const { t } = useI18n();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [editingGoal, setEditingGoal] = useState<SavingsGoal | null>(null);
+  const [archivingGoal, setArchivingGoal] = useState<SavingsGoal | null>(null);
 
   const freeSavings = goals.find((goal) => goal.goal_type === "free");
-  const targetGoals = goals.filter((goal) => goal.goal_type === "target");
 
+  const targetGoals = goals.filter(
+    (goal) => goal.goal_type === "target" && goal.status !== "archived",
+  );
+
+  const archivedGoals = goals.filter(
+    (goal) => goal.goal_type === "target" && goal.status === "archived",
+  );
   function handleGoalCreated() {
     void refreshGoals();
     onClose();
@@ -39,16 +47,22 @@ export function SavingsOverviewPage() {
     setEditingGoal(null);
   }
   useEffect(() => {
-    if (editingGoal) {
+    if (editingGoal || archivingGoal) {
       window.scrollTo({
         top: 0,
         behavior: "smooth",
       });
     }
-  }, [editingGoal]);
+  }, [editingGoal, archivingGoal]);
+
   function handleEditGoal(goal: SavingsGoal) {
     onClose();
     setEditingGoal(goal);
+  }
+  function handleArchiveGoal(goal: SavingsGoal) {
+    onClose();
+    setEditingGoal(null);
+    setArchivingGoal(goal);
   }
 
   return (
@@ -58,6 +72,7 @@ export function SavingsOverviewPage() {
         <TabList>
           <Tab>{t("savings.goalsTab")}</Tab>
           <Tab>{t("savings.transactionsTab")}</Tab>
+          <Tab>{t("savings.archiveTab")}</Tab>
         </TabList>
 
         <TabPanels>
@@ -74,6 +89,17 @@ export function SavingsOverviewPage() {
                 goal={editingGoal}
                 onSaved={handleGoalUpdated}
                 onCancel={() => setEditingGoal(null)}
+              />
+            )}
+            {archivingGoal && (
+              <ArchiveSavingsGoalForm
+                goal={archivingGoal}
+                goals={goals}
+                onArchived={() => {
+                  void refreshGoals();
+                  setArchivingGoal(null);
+                }}
+                onCancel={() => setArchivingGoal(null)}
               />
             )}
 
@@ -109,6 +135,7 @@ export function SavingsOverviewPage() {
                     key={goal.id}
                     goal={goal}
                     onEdit={handleEditGoal}
+                    onArchive={handleArchiveGoal}
                   />
                 ))}
               </SimpleGrid>
@@ -117,6 +144,29 @@ export function SavingsOverviewPage() {
 
           <TabPanel>
             <SavingsTransactionsPage />
+          </TabPanel>
+          <TabPanel>
+            {archivedGoals.length === 0 && (
+              <Text>{t("savings.archiveEmpty")}</Text>
+            )}
+
+            {archivedGoals.length > 0 && (
+              <SimpleGrid
+                columns={{ base: 1, md: 2, xl: 3 }}
+                spacing={4}
+                mt={4}
+                w="full"
+              >
+                {archivedGoals.map((goal) => (
+                  <SavingsGoalCard
+                    key={goal.id}
+                    goal={goal}
+                    onEdit={handleEditGoal}
+                    onArchive={handleArchiveGoal}
+                  />
+                ))}
+              </SimpleGrid>
+            )}
           </TabPanel>
         </TabPanels>
       </Tabs>

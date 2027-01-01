@@ -6,6 +6,7 @@ import {
   useColorMode,
   useTheme,
   Button,
+  Badge,
 } from "@chakra-ui/react";
 import { useI18n } from "@/i18n/useI18n";
 import { colors } from "@/theme/colors";
@@ -13,9 +14,14 @@ import { colors } from "@/theme/colors";
 type SavingsGoalCardProps = {
   goal: SavingsGoal;
   onEdit: (goal: SavingsGoal) => void;
+  onArchive: (goal: SavingsGoal) => void;
 };
 
-export function SavingsGoalCard({ goal, onEdit }: SavingsGoalCardProps) {
+export function SavingsGoalCard({
+  goal,
+  onEdit,
+  onArchive,
+}: SavingsGoalCardProps) {
   const currentAmount = Number(goal.current_amount);
   const targetAmount = Number(goal.target_amount);
   const progress =
@@ -49,8 +55,14 @@ export function SavingsGoalCard({ goal, onEdit }: SavingsGoalCardProps) {
       bg={surface}
       color={text}
       boxShadow="0 0 12px rgba( 0, 255, 255. 0.08)"
+      opacity={goal.status === "archived" ? 0.7 : 1}
     >
       {goal.name}
+      {goal.status === "archived" && (
+        <Badge colorScheme="gray" ml={2}>
+          {t("savings.archived")}
+        </Badge>
+      )}
       <Text>{progress.toFixed(0)}%</Text>
       <Text>
         {currencyFormater.format(currentAmount)} /{" "}
@@ -67,16 +79,31 @@ export function SavingsGoalCard({ goal, onEdit }: SavingsGoalCardProps) {
           )}
         </Text>
       )}
+
       <Progress value={progress} max={100} colorScheme="teal" size="sm" />
-      <Button
-        size="sm"
-        variant="outline"
-        colorScheme="teal"
-        mt={3}
-        onClick={() => onEdit(goal)}
-      >
-        {t("savings.editGoal")}
-      </Button>
+      {goal.status !== "archived" && (
+        <Button
+          size="sm"
+          variant="outline"
+          colorScheme="orange"
+          mt={3}
+          ml={2}
+          onClick={() => onArchive(goal)}
+        >
+          {t("savings.archiveGoal")}
+        </Button>
+      )}
+      {goal.status !== "archived" && (
+        <Button
+          size="sm"
+          variant="outline"
+          colorScheme="teal"
+          mt={3}
+          onClick={() => onEdit(goal)}
+        >
+          {t("savings.editGoal")}
+        </Button>
+      )}
     </Box>
   );
 }

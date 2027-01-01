@@ -40,6 +40,7 @@ export function Header() {
   const isDashboard = location.pathname === "/";
   const isTransactions = location.pathname === "/transactions";
   const isBudgets = location.pathname.startsWith("/budget");
+  const isSavings = location.pathname === "/savings";
 
   // Huidige maand voor budget link
   const currentBudgetPath = useMemo(() => {
@@ -114,6 +115,18 @@ export function Header() {
               }}
             >
               Transacties
+            </Link>
+            {/* Savings */}
+            <Link
+              to="/savings"
+              style={{
+                pointerEvents: isSavings ? "none" : "auto",
+                opacity: isSavings ? 0.5 : 1,
+                fontWeight: isSavings ? "bold" : "normal",
+                cursor: isSavings ? "default" : "pointer",
+              }}
+            >
+              Spaardoelen
             </Link>
 
             {/* Budgets */}
@@ -204,6 +217,19 @@ export function Header() {
                 }}
               >
                 Transacties
+              </Link>
+              {/* Savings */}
+              <Link
+                to="/savings"
+                onClick={isSavings ? undefined : onClose}
+                style={{
+                  pointerEvents: isSavings ? "none" : "auto",
+                  opacity: isSavings ? 0.5 : 1,
+                  fontWeight: isSavings ? "bold" : "normal",
+                  cursor: isSavings ? "default" : "pointer",
+                }}
+              >
+                Spaardoelen
               </Link>
 
               {/* Budgets */}
