@@ -19,6 +19,21 @@ export const nl = {
     editGoal: "Spaardoel bewerken",
     saveChanges: "Wijzigingen opslaan",
     freeSavings: "Vrij sparen",
+    goalsTab: "Spaardoelen",
+    transactionsTab: "Spaartransacties",
+    balanceAfter: "Saldo na transactie",
+    deposit: "Storting",
+    withdrawal: "Opname",
+    openingBalance: "Openingssaldo",
+    internalTransfer: "Interne verplaatsing",
+    noTransactions: "Er zijn nog geen spaartransacties.",
+    transferFrom: "Van spaarpot",
+    transferTo: "Naar spaarpot",
+    transferAmount: "Bedrag",
+    transferComment: "Opmerking (optioneel)",
+    transferSubmit: "Geld verplaatsen",
+    editComment: "Opmerking bewerken",
+    saveComment: "Opmerking opslaan",
     errors: {
       INVALID_NAME: "Vul een naam voor het spaardoel in.",
       INVALID_TARGET_AMOUNT:
@@ -28,6 +43,16 @@ export const nl = {
       CREATE_FAILED:
         "Het spaardoel kon niet worden aangemaakt. Probeer het opnieuw.",
       UPDATE_FAILED: "Het spaardoel kon niet worden bijgewerkt.",
+      INVALID_FROM_GOAL_ID: "Selecteer een geldige bronspaarpot.",
+      INVALID_TO_GOAL_ID: "Selecteer een geldige doelspaarpot.",
+      SAME_SAVINGS_GOAL: "Kies twee verschillende spaarpotten.",
+      INVALID_TRANSFER_AMOUNT:
+        "Voer een bedrag groter dan € 0 in, met maximaal twee decimalen.",
+      SAVINGS_GOAL_NOT_FOUND: "De geselecteerde spaarpot is niet gevonden.",
+      INSUFFICIENT_SAVINGS_BALANCE:
+        "Er staat onvoldoende geld in de bronspaarpot.",
+      INVALID_TRANSFER_COMMENT: "Voer een geldige opmerking in.",
+      UNKNOWN_ERROR: "Er is een onbekende fout opgetreden.",
     },
   },
 
