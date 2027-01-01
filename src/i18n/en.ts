@@ -27,6 +27,13 @@ export const en = {
     openingBalance: "Opening balance",
     internalTransfer: "Internal transfer",
     noTransactions: "There are no savings transactions yet.",
+    transferFrom: "From savings goal",
+    transferTo: "To savings goal",
+    transferAmount: "Amount",
+    transferComment: "Comment (optional)",
+    transferSubmit: "Transfer money",
+    editComment: "Edit comment",
+    saveComment: "Save comment",
     errors: {
       INVALID_NAME: "Enter a name for the savings goal.",
       INVALID_TARGET_AMOUNT:
@@ -36,6 +43,16 @@ export const en = {
       CREATE_FAILED: "Could not create the savings goal. Please try again.",
 
       UPDATE_FAILED: "The savings goal could not be updated.",
+      INVALID_FROM_GOAL_ID: "Select a valid source savings goal.",
+      INVALID_TO_GOAL_ID: "Select a valid destination savings goal.",
+      SAME_SAVINGS_GOAL: "Choose two different savings goals.",
+      INVALID_TRANSFER_AMOUNT:
+        "Enter an amount greater than €0, with no more than two decimal places.",
+      SAVINGS_GOAL_NOT_FOUND: "The selected savings goal was not found.",
+      INSUFFICIENT_SAVINGS_BALANCE:
+        "There is not enough money in the source savings goal.",
+      INVALID_TRANSFER_COMMENT: "Enter a valid comment.",
+      UNKNOWN_ERROR: "An unknown error occurred.",
     },
   },
 
