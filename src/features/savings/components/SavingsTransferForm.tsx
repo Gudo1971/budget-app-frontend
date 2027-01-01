@@ -17,18 +17,22 @@ import { SavingsGoal } from "../types/SavingsGoal";
 
 type SavingsTransferFormProps = {
   goals: SavingsGoal[];
+  initialFromGoalId?: number;
   onSaved: () => void;
   onCancel: () => void;
 };
 
 export function SavingsTransferForm({
   goals,
+  initialFromGoalId,
   onSaved,
   onCancel,
 }: SavingsTransferFormProps) {
   const { t } = useI18n();
 
-  const [fromGoalId, setFromGoalId] = useState("");
+  const [fromGoalId, setFromGoalId] = useState(
+    initialFromGoalId !== undefined ? String(initialFromGoalId) : "",
+  );
   const [toGoalId, setToGoalId] = useState("");
   const [amount, setAmount] = useState("");
   const [comment, setComment] = useState("");

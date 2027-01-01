@@ -9,6 +9,7 @@ import {
   VStack,
   HStack,
   Button,
+  IconButton,
   Select,
   Input,
   AlertDialog,
@@ -20,7 +21,7 @@ import {
   Grid,
 } from "@chakra-ui/react";
 import { apiPost } from "@/lib/api/api";
-import { useReducedMotionConfig } from "framer-motion";
+import { CloseIcon } from "@chakra-ui/icons";
 
 type ArchiveSavingsGoalFormProps = {
   goal: SavingsGoal;
@@ -142,7 +143,17 @@ export function ArchiveSavingsGoalForm({
 
   return (
     <>
-      <Box p={4} borderWidth="1px" borderRadius="lg">
+      <Box p={4} borderWidth="1px" borderRadius="lg" position="relative">
+        <IconButton
+          aria-label={t("common.cancel")}
+          icon={<CloseIcon />}
+          size="sm"
+          variant="ghost"
+          position="absolute"
+          top={2}
+          right={2}
+          onClick={onCancel}
+        />
         <VStack align="stretch" spacing={4}>
           {archieveError && (
             <Text color="red.500" role="alert">

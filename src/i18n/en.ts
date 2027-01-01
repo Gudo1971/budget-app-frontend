@@ -46,7 +46,12 @@ export const en = {
       "Are you sure you want to archive this savings goal? The transaction history will be preserved.",
     archiveError: "Failed to archive the savings goal. Please try again.",
     archived: "Archived",
-
+    archiveInfoTitle: "Close savings goal",
+    archiveInfoMessage:
+      "You want to archive {name}. This savings goal still contains {amount}. Before archiving, you must distribute the entire balance to other active savings goals or Free Savings. The money remains in your savings account.",
+    dontShowArchiveInfoAgain: "Don't show this explanation again",
+    remindArchiveLater: "Remind me later",
+    distributeBalance: "Distribute balance",
     errors: {
       INVALID_NAME: "Enter a name for the savings goal.",
       INVALID_TARGET_AMOUNT:

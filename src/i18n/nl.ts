@@ -46,7 +46,12 @@ export const nl = {
       "Weet je zeker dat je dit spaardoel wilt archiveren? De transactiegeschiedenis blijft behouden.",
     archiveError: "Het archiveren is mislukt. Probeer het opnieuw.",
     archived: "Gearchiveerd",
-
+    archiveInfoTitle: "Spaardoel afsluiten",
+    archiveInfoMessage:
+      "Je wilt {name} archiveren. Er staat nog {amount} in dit spaardoel. Voordat je kunt archiveren, moet je het volledige saldo verdelen over andere actieve spaardoelen of Vrij sparen. Het geld blijft op je spaarrekening staan.",
+    dontShowArchiveInfoAgain: "Deze uitleg niet meer tonen",
+    remindArchiveLater: "Herinner mij later",
+    distributeBalance: "Saldo verdelen",
     errors: {
       INVALID_NAME: "Vul een naam voor het spaardoel in.",
       INVALID_TARGET_AMOUNT:

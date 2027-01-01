@@ -119,4 +119,22 @@ export const changelogEn: Record<
       "The weekly amount only appears when more than 7 days are left.",
     ],
   },
+  17: {
+    title: "Savings Goals and Transactions",
+    description:
+      "The Budget App now includes a comprehensive savings module. Create savings goals, track your progress, transfer money between savings goals, and manage closed goals in a dedicated archive.",
+    changes: [
+      "Create and edit savings goals with a target amount and optional deadline.",
+      "View savings balances and progress for each goal.",
+      "Added Free Savings as a separate savings pot.",
+      "Transfer money directly between savings goals.",
+      "View savings transactions and edit transaction comments.",
+      "Archive savings goals while preserving their financial history.",
+      "Distribute remaining savings balances across multiple goals before archiving.",
+      "Added confirmation dialogs and explanations when archiving savings goals.",
+      "Options to temporarily or permanently hide archiving explanations.",
+      "Dedicated archive tab for closed savings goals.",
+      "Improved navigation and mobile experience.",
+    ],
+  },
 };

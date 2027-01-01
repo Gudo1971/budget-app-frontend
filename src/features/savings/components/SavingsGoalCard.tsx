@@ -15,12 +15,13 @@ type SavingsGoalCardProps = {
   goal: SavingsGoal;
   onEdit: (goal: SavingsGoal) => void;
   onArchive: (goal: SavingsGoal) => void;
+  onTransfer: (goal: SavingsGoal) => void;
 };
-
 export function SavingsGoalCard({
   goal,
   onEdit,
   onArchive,
+  onTransfer,
 }: SavingsGoalCardProps) {
   const currentAmount = Number(goal.current_amount);
   const targetAmount = Number(goal.target_amount);
@@ -102,6 +103,18 @@ export function SavingsGoalCard({
           onClick={() => onEdit(goal)}
         >
           {t("savings.editGoal")}
+        </Button>
+      )}
+      {goal.status !== "archived" && currentAmount > 0 && (
+        <Button
+          size="sm"
+          variant="outline"
+          colorScheme="blue"
+          mt={3}
+          ml={2}
+          onClick={() => onTransfer(goal)}
+        >
+          {t("savings.transferSubmit")}
         </Button>
       )}
     </Box>

@@ -163,4 +163,25 @@ export const changelog = [
       "Het bedrag per week verschijnt alleen nog als er meer dan 7 dagen over zijn.",
     ],
   },
+  {
+    id: 17,
+    type: "feature",
+    date: "2027-01-01",
+    title: "Spaardoelen en spaartransacties",
+    description:
+      "De Budget App heeft een uitgebreide spaarmodule gekregen. Maak spaardoelen aan, volg je voortgang, verplaats geld tussen spaarpotten en beheer afgesloten spaardoelen in een apart archief.",
+    changes: [
+      "Spaardoelen aanmaken en bewerken met doelbedrag en optionele streefdatum.",
+      "Spaarsaldo en voortgang per spaardoel inzichtelijk gemaakt.",
+      "Vrij sparen toegevoegd als aparte spaarpot.",
+      "Geld rechtstreeks verplaatsen tussen spaardoelen.",
+      "Spaartransacties bekijken en opmerkingen bewerken.",
+      "Spaardoelen archiveren met behoud van de financiële geschiedenis.",
+      "Resterend spaarsaldo verdelen over meerdere spaarpotten voordat een doel wordt afgesloten.",
+      "Bevestigingsvenster en uitleg bij het archiveren toegevoegd.",
+      "Opties om de archiveringsuitleg tijdelijk of permanent te verbergen.",
+      "Apart archieftabblad voor afgesloten spaardoelen.",
+      "Verbeterde navigatie en mobiele weergave.",
+    ],
+  },
 ];
