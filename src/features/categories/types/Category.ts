@@ -7,7 +7,8 @@ export interface Subcategory {
 export interface Category {
   id: number;
   name: string;
-  color: string | null; // ⭐ correcte definitie
+  color: string | null;
   type: string;
+  code?: string | null;
   subcategories?: Subcategory[];
 }

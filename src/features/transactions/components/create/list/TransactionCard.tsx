@@ -82,7 +82,7 @@ export function TransactionCard({
             variant="ghost"
             onClick={() => onOpenModal(transaction)}
           />
-          {transaction.category_id === 18 && (
+          {category?.code === "savings" && (
             <Button
               size="xs"
               variant="outline"
