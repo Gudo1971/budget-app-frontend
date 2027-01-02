@@ -16,6 +16,7 @@ type Props = {
   onOpenModal: (t: Transaction) => void;
   onUploadReceipt: (t: Transaction) => void;
   onOpenReceiptPreview: (t: Transaction) => void;
+  onOpenSavingsAllocation: (t: Transaction) => void;
 };
 
 export function TransactionCard({
@@ -24,6 +25,7 @@ export function TransactionCard({
   onOpenModal,
   onUploadReceipt,
   onOpenReceiptPreview,
+  onOpenSavingsAllocation,
 }: Props) {
   const hasReceipt = !!transaction.receipt;
 
@@ -65,7 +67,11 @@ export function TransactionCard({
 
         {/* RECHTERKOLOM */}
         <VStack spacing={2} align="flex-end">
-          <NeonText categoryName={rawCategoryName} fontWeight="bold" fontSize="md">
+          <NeonText
+            categoryName={rawCategoryName}
+            fontWeight="bold"
+            fontSize="md"
+          >
             {formatNumber(transaction.amount)} €
           </NeonText>
 
@@ -76,6 +82,15 @@ export function TransactionCard({
             variant="ghost"
             onClick={() => onOpenModal(transaction)}
           />
+          {transaction.category_id === 18 && (
+            <Button
+              size="xs"
+              variant="outline"
+              onClick={() => onOpenSavingsAllocation(transaction)}
+            >
+              {t("savings.linkToGoal")}
+            </Button>
+          )}
 
           <IconButton
             aria-label={t("receipt.upload")}

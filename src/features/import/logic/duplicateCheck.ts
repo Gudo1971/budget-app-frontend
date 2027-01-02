@@ -7,7 +7,8 @@ export function isDuplicate(existing: any[], tx: any) {
     (e) =>
       e.date === tx.date &&
       e.amount === tx.amount &&
-      e.merchant.toLowerCase() === tx.merchant.toLowerCase()
+      e.merchant.toLowerCase().replace(/\s+/g, "") ===
+        tx.merchant.toLowerCase().replace(/\s+/g, ""),
   );
 }
 

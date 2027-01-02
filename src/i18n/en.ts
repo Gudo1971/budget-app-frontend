@@ -52,6 +52,12 @@ export const en = {
     dontShowArchiveInfoAgain: "Don't show this explanation again",
     remindArchiveLater: "Remind me later",
     distributeBalance: "Distribute balance",
+    linkToGoal: "Link to savings goal",
+    selectGoal: "Select a savings goal",
+    allocationSuccess: "Bank transaction linked to savings goal",
+    allocationFailed: "Failed to link transaction to savings goal",
+    availableToAllocate: "Available to allocate",
+    confirmAllocation: "Confirm allocation",
     errors: {
       INVALID_NAME: "Enter a name for the savings goal.",
       INVALID_TARGET_AMOUNT:
@@ -195,6 +201,7 @@ export const en = {
     weeklyInsight:
       "With {weeks} weeks to go, that is about €{amount} per week.",
     whatToDo: "What would you like to do with €{amount}?",
+    savingsBalance: "Savings",
   },
 
   budget: {

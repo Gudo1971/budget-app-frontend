@@ -21,6 +21,7 @@ export async function saveTransaction(tx: ImportTransaction) {
     amount: tx.amount,
     date: tx.date ?? "",
     merchant: tx.merchant,
+    source: "csv",
     description: tx.description ?? tx.merchant,
     category: tx.category ?? "Overige",
     subcategory: tx.subcategory ?? "",
