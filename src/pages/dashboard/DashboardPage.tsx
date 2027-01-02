@@ -179,9 +179,11 @@ export default function DashboardPage() {
       ...t,
       id: String(t.id),
     }));
+
   const resolveCategoryName = (id: number | null) =>
     categoryList.find((category) => category.id === id)?.name ??
     getCategoryName(id);
+
   // --------------------------------------------------
   // ⭐ INKOMEN
   // --------------------------------------------------
