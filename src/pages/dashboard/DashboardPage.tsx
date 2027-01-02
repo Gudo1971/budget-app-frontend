@@ -31,9 +31,9 @@ import { useDateFilter } from "@/context/DateFilterContext";
 import { getCategoryName } from "@/shared/constants/categories";
 import { getLocale, formatNumber, t as translate } from "@/i18n/i18n";
 import { categoryName } from "@/i18n/names";
-
+import { apiGet } from "@/lib/api/api";
 // --------------------------------------------------
-// ⭐ TYPES
+//  TYPES
 // --------------------------------------------------
 
 type UITransaction = {
@@ -44,7 +44,7 @@ type UITransaction = {
 };
 
 // --------------------------------------------------
-// ⭐ HELPERS
+// HELPERS
 // --------------------------------------------------
 
 function extractAvailableMonths(transactions: { date: string }[]) {
@@ -99,15 +99,14 @@ function monthToRange(yearMonth: string) {
 }
 
 // --------------------------------------------------
-// ⭐ DASHBOARD PAGE 2.0
+//  DASHBOARD PAGE 2.0
 // --------------------------------------------------
-
-// ... imports en helpers zoals bij jou
 
 export default function DashboardPage() {
   const { colorMode } = useColorMode();
   const navigate = useNavigate();
   const [activeCard, setActiveCard] = useState(0);
+  const [savingsBalance, setSavingsBalance] = useState<number | null>(null);
 
   const { range, setRange } = useDateFilter();
   const { categories: categoryList } = useCategories();
@@ -133,6 +132,31 @@ export default function DashboardPage() {
   );
 
   const selectedYearMonth = formatYearMonth(fromDate);
+  useEffect(() => {
+    let cancelled = false;
+
+    setSavingsBalance(null);
+
+    apiGet<{ month: string; total_balance: number }>(
+      `/savings/balance?userId=demo-user&month=${selectedYearMonth}`,
+    )
+      .then((data) => {
+        if (!cancelled) {
+          setSavingsBalance(data.total_balance);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error("Failed to fetch savings balance:", error);
+          setSavingsBalance(null);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedYearMonth]);
+
   const selectedMonthValue = availableMonths.includes(selectedYearMonth)
     ? selectedYearMonth
     : (availableMonths[0] ?? selectedYearMonth);
@@ -185,7 +209,7 @@ export default function DashboardPage() {
     getCategoryName(id);
 
   // --------------------------------------------------
-  // ⭐ INKOMEN
+  //INKOMEN
   // --------------------------------------------------
 
   const incomeTransactions = uiTransactions.filter(
@@ -207,7 +231,7 @@ export default function DashboardPage() {
   );
 
   // --------------------------------------------------
-  // ⭐ UITGAVEN
+  // UITGAVEN
   // --------------------------------------------------
 
   const categories = uiTransactions.reduce<Record<string, number>>((acc, t) => {
@@ -227,7 +251,7 @@ export default function DashboardPage() {
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
 
   // --------------------------------------------------
-  // ⭐ FIXED COSTS
+  // FIXED COSTS
   // --------------------------------------------------
 
   const FIXED_COST_CATEGORY_IDS = [7, 6];
@@ -281,7 +305,7 @@ export default function DashboardPage() {
   });
 
   // --------------------------------------------------
-  // ⭐ REMAINING
+  // REMAINING
   // --------------------------------------------------
 
   const remainingBudget = budget - totalExpenses;
@@ -337,7 +361,7 @@ export default function DashboardPage() {
   };
 
   // --------------------------------------------------
-  // ⭐ CATEGORY STATS
+  //  CATEGORY STATS
   // --------------------------------------------------
 
   const categoryStats = sorted.map(([name, amount]) => {
@@ -435,6 +459,15 @@ export default function DashboardPage() {
               <Text fontSize="sm">€{formatNumber(amount)}</Text>
             </HStack>
           ))}
+
+          <HStack justify="space-between">
+            <Text fontSize="sm">{translate("dashboard.savingsBalance")}</Text>
+            <Text fontSize="sm">
+              {savingsBalance === null
+                ? "..."
+                : `€${formatNumber(savingsBalance)}`}
+            </Text>
+          </HStack>
         </VStack>
       </Box>
 

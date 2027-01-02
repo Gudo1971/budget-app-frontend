@@ -52,6 +52,12 @@ export const nl = {
     dontShowArchiveInfoAgain: "Deze uitleg niet meer tonen",
     remindArchiveLater: "Herinner mij later",
     distributeBalance: "Saldo verdelen",
+    linkToGoal: "Koppelen aan spaardoel",
+    selectGoal: "Selecteer een spaardoel",
+    allocationSuccess: "Banktransactie gekoppeld aan spaardoel",
+    allocationFailed: "Koppelen aan spaardoel mislukt",
+    availableToAllocate: "Beschikbaar om te koppelen",
+    confirmAllocation: "Koppeling bevestigen",
     errors: {
       INVALID_NAME: "Vul een naam voor het spaardoel in.",
       INVALID_TARGET_AMOUNT:
@@ -195,6 +201,7 @@ export const nl = {
     weeklyInsight:
       "Met nog {weeks} weken te gaan komt dat neer op ongeveer €{amount} per week.",
     whatToDo: "Wat wil je doen met €{amount}?",
+    savingsBalance: "Sparen",
   },
 
   budget: {

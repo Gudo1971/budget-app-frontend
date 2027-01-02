@@ -11,16 +11,19 @@ import { autoCategory } from "./autoCategory";
 function safeString(v: any) {
   return v === undefined || v === null ? "" : String(v).trim();
 }
+function normalizeAmount(raw: any) {
+  if (raw === undefined || raw === null || raw === "") return 0;
 
-function normalizeAmount(raw: any, isIncome: boolean) {
-  if (!raw) return 0;
-
-  const cleaned = String(raw).replace("€", "").replace(",", ".").trim();
+  const cleaned = String(raw)
+    .replace("€", "")
+    .replace(/\s/g, "")
+    .replace(",", ".");
 
   const value = Number(cleaned);
-  if (isNaN(value)) return 0;
 
-  return isIncome ? Math.abs(value) : -Math.abs(value);
+  if (!Number.isFinite(value)) return 0;
+
+  return value;
 }
 
 function detectIncome(description: string) {
@@ -62,13 +65,11 @@ function parseRabobankRow(row: any) {
     .join(" ")
     .trim();
 
-  const isIncome = detectIncome(description);
-
   return {
     date: safeString(row["Datum"]),
     description,
     merchant: safeString(row["Naam tegenpartij"]) || "Onbekend",
-    amount: normalizeAmount(row["Bedrag"], isIncome),
+    amount: normalizeAmount(row["Bedrag"]),
     categoryId: autoCategory(description),
     userId: "demo-user",
     receiptId: null,
@@ -77,13 +78,12 @@ function parseRabobankRow(row: any) {
 
 function parseGenericRow(row: any) {
   const description = safeString(row.description);
-  const isIncome = detectIncome(description);
 
   return {
     date: safeString(row.date),
     description,
     merchant: safeString(row.category_name) || "Onbekend",
-    amount: normalizeAmount(row.amount, isIncome),
+    amount: normalizeAmount(row.amount),
     categoryId: autoCategory(description),
     userId: "demo-user",
     receiptId: null,

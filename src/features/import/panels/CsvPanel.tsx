@@ -5,7 +5,7 @@ import { mapCsvRowToTransaction } from "../logic/mapCsvRowToTransaction";
 import { isDuplicate } from "../logic/duplicateCheck";
 import { saveTransactions } from "../logic/saveTransaction";
 import { useNavigate } from "react-router-dom";
-import { apiGet } from "@/lib/api/api";
+import { apiGet, apiPost } from "@/lib/api/api";
 import { t } from "@/i18n/i18n";
 
 export function CsvPanel({ onClose }: { onClose?: () => void }) {
@@ -20,11 +20,34 @@ export function CsvPanel({ onClose }: { onClose?: () => void }) {
   // ===============================
   async function handleCsvLoaded(rows: any[]) {
     const mapped = rows.map(mapCsvRowToTransaction);
+    const categorized = await Promise.all(
+      mapped
+        .filter((tx): tx is NonNullable<typeof tx> => tx !== null)
+        .map(async (tx) => {
+          const prediction = await apiPost<{
+            category_id: number;
+            confidence: number;
+            source: string;
+          }>("/categories/preview", {
+            userId: tx.userId,
+            merchant: tx.merchant,
+            description: tx.description,
+            amount: tx.amount,
+          });
 
-    // ⭐ Vervangt fetch(`${API}/transactions`)
+          return {
+            ...tx,
+            categoryId: prediction.category_id,
+          };
+        }),
+    );
+
+    //  Vervangt fetch(`${API}/transactions`)
     const existing = await apiGet<{ data: any[] }>("/transactions");
 
-    const filtered = mapped.filter((tx) => !isDuplicate(existing.data, tx));
+    const filtered = categorized.filter(
+      (tx) => !isDuplicate(existing.data, tx),
+    );
     setPreview(filtered);
 
     if (filtered.length === 0) {
