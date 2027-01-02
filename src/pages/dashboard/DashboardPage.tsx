@@ -163,8 +163,7 @@ export default function DashboardPage() {
 
   if (
     isPending ||
-    (availableMonths.length > 0 &&
-      !availableMonths.includes(selectedYearMonth))
+    (availableMonths.length > 0 && !availableMonths.includes(selectedYearMonth))
   ) {
     return (
       <VStack w="full" align="stretch" gap={4}>
@@ -187,11 +186,14 @@ export default function DashboardPage() {
   // ⭐ INKOMEN
   // --------------------------------------------------
 
-  const income = uiTransactions
-    .filter((t) => Number(t.amount) > 0)
-    .reduce((sum, t) => sum + Number(t.amount), 0);
+  const incomeTransactions = uiTransactions.filter(
+    (t) => Number(t.amount) > 0 && t.category_id !== 18,
+  );
 
-  const incomeTransactions = uiTransactions.filter((t) => Number(t.amount) > 0);
+  const income = incomeTransactions.reduce(
+    (sum, t) => sum + Number(t.amount),
+    0,
+  );
 
   const incomeByCategory = incomeTransactions.reduce<Record<string, number>>(
     (acc, t) => {

@@ -84,8 +84,14 @@ export default function TransactionsPage() {
 
     // TYPE FILTER
     let inType = true;
-    if (type === "income") inType = t.amount > 0;
-    if (type === "expenses") inType = t.amount < 0;
+
+    if (type === "income") {
+      inType = Number(t.amount) > 0 && Number(t.category_id) !== 18;
+    }
+
+    if (type === "expenses") {
+      inType = Number(t.amount) < 0;
+    }
 
     // CATEGORY FILTER — skip when modal open
     let inCategory = true;
@@ -109,7 +115,11 @@ export default function TransactionsPage() {
       title={translate("nav.transactions")}
       rightSection={
         <HStack spacing={0}>
-          <Tooltip label={translate("common.settings")} placement="top" hasArrow>
+          <Tooltip
+            label={translate("common.settings")}
+            placement="top"
+            hasArrow
+          >
             <IconButton
               aria-label={translate("common.settings")}
               icon={<FiSettings />}
